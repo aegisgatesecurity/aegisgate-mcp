@@ -142,14 +142,14 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Generate CycloneDX SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           format: cyclonedx-json
           output-file: sbom-cyclonedx.json
           upload-artifact: false
           upload-release-assets: false
       - name: Generate SPDX SBOM
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           format: spdx-json
           output-file: sbom-spdx.json
