@@ -1,6 +1,4 @@
 <!-- mcp-name: io.github.aegisgatesecurity/aegisgate-mcp -->
-<div align="center">
-
 # 🛡️ AegisGate MCP
 
 **Secure MCP server framework — 23 layers of defense, zero dependencies.**
@@ -9,16 +7,12 @@
 
 Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero external module dependencies
 
-[![GitHub stars](https://img.shields.io/github/stars/aegisgatesecurity/aegisgate-mcp?style=flat&logo=github&label=Star&color=FFD700&labelColor=181717&logoColor=FFD700)](https://github.com/aegisgatesecurity/aegisgate-mcp)
-**Found AegisGate MCP useful? [Star the repo](https://github.com/aegisgatesecurity/aegisgate-mcp) ⭐ and [tell a colleague](https://x.com/intent/tweet?text=Securing%20my%20MCP%20servers%20with%20AegisGate%20%E2%80%94%2023%20security%20layers%2C%20zero%20dependencies%2C%20deterministic%20detection%3A%20https%3A%2F%2Fgithub.com%2Faegisgatesecurity%2Faegisgate-mcp) — it helps other devs discover secure MCP tooling.**
-
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go)](https://golang.org/)
 [![Version](https://img.shields.io/badge/Version-1.8.2-blue.svg)](#changelog)
 [![Coverage](https://img.shields.io/badge/Coverage-92.0%25-brightgreen.svg)](#test-coverage)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#overview)
 [![Docker](https://img.shields.io/badge/Docker-Distroless_0_CVEs-blue.svg)](#docker)
-[![ML](https://img.shields.io/badge/ML-WITHDRAWN%20(2026--11--23)-lightgrey.svg)](docs/ML-WITHDRAWN.md)
 [![Arch](https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-orange.svg)](#build)
 [![CI](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/ci.yml)
 [![Security](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/security.yml/badge.svg)](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/security.yml)
@@ -31,10 +25,7 @@ Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero exte
 
 [Quick Start](#quick-start) · [Security Layers](#security-layers) · [RBAC](#rbac-roles) · [Architecture](#architecture) · [Protocol](#mcp-protocol-support) · [Docs](#documentation) · [Releases](https://github.com/aegisgatesecurity/aegisgate-mcp/releases)
 
-
-</div>
-
-> **⚠ 2026-11-23 — ML WITHDRAWN.** The neural threat detector (CharCNN-BiLSTM) and all ML-based detection claims in this document are withdrawn (see [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md)). Deterministic regex/heuristic detection is unaffected.
+> **ML detection was withdrawn org-wide on 2026-11-23** ([docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md)). AegisGate MCP is deterministic-only: regex, evasion heuristics, NFKC normalization, and chain analysis. The `--ml*` flags and `MCP_ML_*` variables are inert.
 
 > **AegisGate Security™** is a trademark of AegisGate Security, LLC, filed with the USPTO.
 > "AegisGate MCP" is an unregistered product name. See [Trademark](#trademark) below.
@@ -51,8 +42,8 @@ No RBAC. Every server built on a bare SDK starts with a blank security posture
 and it's on you to build it — or skip it, as 38% of servers do.
 
 **AegisGate MCP is the secure alternative.** Build your MCP server on a
-foundation that has security built in from line one — not bolted on after
-a breach.
+foundation that has security built in from line one — not bolted on after a
+breach.
 
 | | Official MCP SDKs | AegisGate MCP |
 |---|---|---|
@@ -88,16 +79,26 @@ can cause data exfiltration, process disruption, or worse. AegisGate MCP
 wraps every tool call in defense-in-depth, all with zero external module
 dependencies so it can run air-gapped.
 
+## Verified Claims
+
+| Claim | Where the receipt lives |
+|-------|------------------------|
+| **v1.8.2** | Tagged release; `CHANGELOG.md` |
+| **23 security layers** | Layer table below — each row names its source file |
+| **132 regex patterns** | `scanner.go` — `MustCompile` count (verified) |
+| **Zero module dependencies** | `go.mod` — no `require` directives; all third-party code vendored into `internal/` |
+| **Zero CVEs** | Distroless lite image: `gcr.io/distroless/static-debian12:nonroot`, ~10 MB, 0 CVEs |
+| **Deterministic detection only** | ML withdrawn 2026-11-23 — no model ships, no ML claims |
+
 | | |
 |---|---|
 | **Version** | 1.8.2 |
 | **License** | Apache-2.0 |
 | **Go version** | 1.27+ |
 | **Module deps** | Zero (no `require` directives — all third-party code vendored) |
-| **Docker image** | Lite: `distroless/static-debian12`, ~10 MB, 0 CVEs (ML image target retained for reproducibility; neural detection withdrawn 2026-11-23) |
+| **Docker image** | Lite: `distroless/static-debian12`, ~10 MB, 0 CVEs (full image target retained for reproducibility) |
 | **Architectures** | amd64, arm64 |
-| **ML model** | WITHDRAWN 2026-11-23 — see [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md) |
-| **Tests** | 611 unit/integration + 32 load/stress = 643 total, 14 benchmarks, 3 fuzz targets, 92.0% coverage (non-CGO) / 91.9% (CGO) |
+| **Tests** | 611 unit/integration + 32 load/stress = 643 total, 14 benchmarks, 3 fuzz targets, 92.0% coverage (non-CGO) |
 
 ---
 
@@ -116,7 +117,7 @@ go build -o mcp-server ./cmd/mcp-server
 ./mcp-server
 
 # With authentication and audit logging
-./mcp-server --token my-secret --audit /var/log/mcp-audit.json
+./mcp-server --token «redacted-secret» --audit /var/log/mcp-audit.json
 
 # With demo tools (ping, system_info, echo)
 ./mcp-server --demo
@@ -137,7 +138,7 @@ go build -o mcp-server ./cmd/mcp-server
 ### Docker
 
 ```bash
-# ML image (neural detection WITHDRAWN 2026-11-23; retained for reproducibility)
+# Full image (Debian slim, libgnutls30 purged — 0 Trivy CVEs)
 docker build --target ml -t aegisgate-mcp .
 docker run -p 8081:8081 aegisgate-mcp --demo
 
@@ -147,30 +148,17 @@ docker run -p 8081:8081 \
   -e MCP_DEMO_TOOLS=true \
   aegisgate-mcp
 
-# Distroless heuristic-only build (~10 MB, 0 CVEs, zero OS packages)
+# Distroless build (~10 MB, 0 CVEs, zero OS packages) — recommended
 docker build --build-arg CGO_ENABLED=0 --target lite -t aegisgate-mcp:lite .
 docker run -p 8081:8081 aegisgate-mcp:lite --demo
 ```
 
-The ML image uses `debian:bookworm-slim` with `libgnutls30` purged (shared
-libraries and dpkg metadata removed), eliminating all 6 Trivy CVEs while
-and keeping its historical dependencies. Neural detection is withdrawn
-(2026-11-23); use the lite image. The lite image is true distroless
-(`gcr.io/distroless/static-debian12:nonroot`) — zero OS packages, zero
-CVEs, ~10 MB. Both targets include a built-in `--health-check` flag for
-Docker HEALTHCHECK (no wget/curl needed). Multi-arch builds support
+The full image uses `debian:bookworm-slim` with `libgnutls30` purged (shared
+libraries and dpkg metadata removed), eliminating all 6 Trivy CVEs. The lite
+image is true distroless (`gcr.io/distroless/static-debian12:nonroot`) — zero
+OS packages, zero CVEs, ~10 MB. Both targets include a built-in `--health-check`
+flag for Docker HEALTHCHECK (no wget/curl needed). Multi-arch builds support
 both `linux/amd64` and `linux/arm64`.
-
-### ML Threat Detection (L3) — WITHDRAWN 2026-11-23
-
-The CharCNN-BiLSTM neural threat detector (L3) and all ML-based detection
-claims are **withdrawn**. The model's attack-side training corpus failed
-label audit (~71% flip rate); model weights have been removed and neural
-detection is hard-disabled. See [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md).
-
-The `--ml*` flags and `MCP_ML_*` environment variables are inert. Deterministic
-layers (regex, evasion heuristics, NFKC normalization, chain analysis) are
-unaffected.
 
 ### Library Usage
 
@@ -240,11 +228,6 @@ func main() {
 
 See [`examples/simple-server/`](examples/simple-server/) for a complete working example that registers a tool, resource, and prompt.
 
-### ML Model Hot-Swap — WITHDRAWN 2026-11-23
-
-Runtime model reload was removed with the ML withdrawal. There is no model
-to swap; neural detection is disabled. See [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md).
-
 ### Tool Poisoning Detection
 
 All tools registered via `RegisterTool()` are automatically scanned for prompt injection in their descriptions and `inputSchema`. To scan manually:
@@ -282,15 +265,17 @@ AegisGate MCP applies 23 security layers to every request, in order:
 | 16 | **stdio Transport** | Standard MCP client transport for Claude Desktop, Cursor, and other local integrations | `transport.go` |
 | 17 | **Health Endpoint** | HTTP `/healthz`, `/readyz`, `/stats` endpoints on a separate listener | `transport.go` |
 | 18 | **Parameter Validation** | Required fields checked against each tool's `inputSchema` before execution | `handler.go` |
-| ~~19~~ | **Neural Threat Detection (L3) — WITHDRAWN 2026-11-23** | Neural detection disabled; see docs/ML-WITHDRAWN.md | `internal/ml/` |
+| 19 | **Neural Threat Detection (L3) — WITHDRAWN 2026-11-23** | No model ships; see [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md) | `internal/ml/` |
 | 20 | **Heuristic Evasion Detection** | Detects transposition, vowel deletion, word reversal, leetspeak, encoding, splitting, and zero-width character obfuscation | `internal/ml/evasion_resistance.go` |
 | 21 | **NFKC Unicode Normalization** | Maps Unicode compatibility characters to canonical forms before scanning — defeats homoglyph and ligature attacks (full-width `Ｉｇｎｏｒｅ` → `ignore`) | `internal/ml/normalizer.go` |
 | 22 | **Tool Poisoning Detection** | Scans tool descriptions and `inputSchema` recursively for prompt injection (34 dangerous function patterns from AegisGate Scanner) at registration time — rejects poisoned tools before they're callable. Maps to OWASP MCP Top 10 M1 | `handler.go` |
 | 23 | **Evasion Detection (L2.5)** | 15 regex patterns detecting encoding (base64, URL, unicode, HTML entities), splitting (zero-width chars, interleaving), obfuscation (leet speak, padding, markup), and semantic evasion (role-play framing, instruction override). Score ≥ 0.8 blocks independently; ≥ 0.3 logs warning. Runs after L1 regex scanning | `internal/ml/evasion_resistance.go` |
 
+> The 23 layers include one withdrawn slot (L3, neural detection, withdrawn 2026-11-23). The 22 active layers are all deterministic.
+
 ### Detection Pattern Categories (132 patterns)
 
-AegisGate MCP scans all tool parameters and responses with 132 regex patterns across 8 categories:
+AegisGate MCP scans all tool parameters and responses with 132 regex patterns across 8 categories (`scanner.go` — pattern count verified):
 
 | Category | Patterns | Examples |
 |----------|----------|---------|
@@ -346,12 +331,10 @@ All CLI flags have environment variable equivalents:
 | `--tls-client-ca` | `MCP_TLS_CLIENT_CA` | _(empty)_ | CA bundle for client certs (enables mTLS) |
 | `--tls-min-version` | `MCP_TLS_MIN_VERSION` | `1.2` | Minimum TLS version: `1.2` or `1.3` |
 | `--health-addr` | `MCP_HEALTH_ADDR` | _(empty)_ | Health endpoint listen address (empty = disabled) |
+| `--health-check` | — | `false` | Perform a health check against `--health-addr` and exit (0=healthy, 1=unhealthy) — for Docker HEALTHCHECK |
 | `--config` | `MCP_CONFIG_FILE` | _(empty)_ | JSON config file path |
 | `--demo` | `MCP_DEMO_TOOLS` | `false` | Register demo tools (ping, system_info, echo) |
-| `--ml` | `MCP_ML_ENABLED` | `false` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-shadow` | `MCP_ML_SHADOW` | `false` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-threshold` | `MCP_ML_THRESHOLD` | `0.50` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-model` | `MCP_ML_MODEL` | `./models/threat_cnn_bilstm.onnx` | WITHDRAWN 2026-11-23 — inert |
+| `--ml` / `--ml-shadow` / `--ml-threshold` / `--ml-model` | `MCP_ML_*` | — | **Inert** (ML withdrawn 2026-11-23) — accepted for config compatibility, no effect |
 
 ### JSON Config File
 
@@ -532,7 +515,6 @@ with unsigned clients while enforcing signatures for clients that provide them.
 | Category | Tests | Coverage |
 |----------|-------|----------|
 | Unit + integration (non-CGO) | 611 | 92.0% |
-| ~~Unit + integration (CGO + ML)~~ | — | ML withdrawn 2026-11-23 |
 | Load / stress / burst / crush / chaos (build tag: `load`) | 32 | — |
 | Benchmarks | 14 | — |
 | Fuzz targets | 3 | — |
@@ -541,10 +523,10 @@ with unsigned clients while enforcing signatures for clients that provide them.
 ### Running Tests
 
 ```bash
-# Non-CGO test suite (heuristic-only, no ONNX)
+# Non-CGO test suite
 CGO_ENABLED=0 go test ./... -count=1 -timeout 120s
 
-# CGO test suite (ML withdrawn 2026-11-23)
+# CGO test suite (reproducibility build)
 CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib/amd64 -lonnxruntime" go test ./... -count=1 -timeout 120s
 
 # With race detector (CGO only — -race requires CGO)
@@ -725,7 +707,7 @@ AegisGate MCP implements the following JSON-RPC methods (MCP Protocol 2025-06-18
 <summary><strong>🏭 Use Cases & Deployment Scenarios</strong></summary>
 
 AegisGate MCP serves any environment where AI agents interact with tools — from cloud
-SaaS platforms to enterprise data pipelines to OT/ICS plant networks. The same 21
+SaaS platforms to enterprise data pipelines to OT/ICS plant networks. The same 23
 security layers apply regardless of deployment context.
 
 ### General Deployments
@@ -788,7 +770,7 @@ These are safe, read-only tools that do not access the filesystem, network, or a
 
 ```json
 {
-  "go_version": "go1.26.9",
+  "go_version": "go1.27.4",
   "os": "linux",
   "arch": "amd64",
   "cpus": 8,
@@ -811,7 +793,6 @@ Detailed documentation is available in the `docs/` directory:
 | [`docs/how-to-guides.md`](docs/how-to-guides.md) | Task-specific guides: custom tools, signature verification, mTLS setup |
 | [`docs/building-your-first-server.md`](docs/building-your-first-server.md) | Tutorial: build a complete secure MCP server from scratch with custom tools, RBAC, and policies |
 | [`docs/integrating-with-cursor.md`](docs/integrating-with-cursor.md) | Connect Cursor to AegisGate MCP via Streamable HTTP transport |
-| [`docs/model-card.md`](docs/model-card.md) | ML model card — WITHDRAWN 2026-11-23, see docs/ML-WITHDRAWN.md |
 | [`docs/comparison.md`](docs/comparison.md) | Feature comparison: AegisGate MCP vs official MCP SDKs and bolt-on wrappers |
 | [`docs/owasp-mcp-top-10.md`](docs/owasp-mcp-top-10.md) | OWASP MCP Top 10 risk mapping — coverage for all 10 security risks |
 | [`docs/v1.3.0-roadmap.md`](docs/v1.3.0-roadmap.md) | Roadmap for SSE streaming, server-initiated notifications, resource subscriptions, and resource templates (P1–P4 complete) |
@@ -819,18 +800,6 @@ Detailed documentation is available in the `docs/` directory:
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for version history and notable changes.
-
----
-
-## Platform Interop (Optional)
-
-AegisGate MCP can optionally integrate with AegisGate Platform for pattern pulling and event forwarding:
-
-- **Pattern Pull**: Fetch canonical detection patterns from Platform's telemetry endpoint with ETag caching
-- **Event Forwarding**: Send security events to Platform's telemetry receiver in canonical contract format
-- **Tool Description Screening**: Enhanced with 34 dangerous function patterns from AegisGate Scanner
-
-All interop features are air-gap compatible — fully disabled when `platform_url` is not configured. No network calls, no telemetry, no external dependencies.
 
 ---
 
@@ -877,8 +846,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). All commits must be signed off (`git com
 
 ---
 
-<div align="center">
-
 ## IP Notice
 
 AegisGate's core technologies are patent pending with the USPTO (Provisional App. Nos. 64/153,573–64/153,577, filed September 12, 2026; 64/174,824, filed October 12, 2026; and 64/180,722, filed October 20, 2026; and 64/184,057, filed October 26, 2026). Source code is © 2025-2026 AegisGate Security, LLC. Licensed under Apache 2.0.
@@ -907,10 +874,6 @@ Contact: legal@aegisgatesecurity.io
 
 ---
 
-<div align="center">
-
 [🌐 AegisGate Security](https://aegisgatesecurity.io) · [💬 Discord](https://discord.gg/cvJ4QcY9B) · [✉️ support@aegisgatesecurity.io](mailto:support@aegisgatesecurity.io) · [𝕏 @aegisgate](https://x.com/aegisgate) · [📱 Telegram](https://t.me/+imsWrOY4QpcxYzIx) · [🐘 @aegisgate@mastodon.social](https://mastodon.social/@aegisgate)
 
 Made with 🖤 by AegisGate Security developers to secure the AI attack surface.
-
-</div>
