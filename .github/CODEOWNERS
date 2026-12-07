@@ -6,15 +6,8 @@
 # Default owner for everything
 * @jcolvin1056
 
-# ML detection internals — ML WITHDRAWN 2026-11-23 (see docs/ML-WITHDRAWN.md); still security-critical
-internal/ml/              @jcolvin1056
-
-# ONNX Runtime bindings (vendored, security-critical)
-internal/onnxruntime_go/  @jcolvin1056
+# Evasion detection (L2.5, security-critical; relocated from internal/ml/)
+internal/evasion/         @jcolvin1056
 
 # Text normalization (vendored)
 internal/textnorm/        @jcolvin1056
-
-# Binary artifacts (supply chain)
-lib/                      @jcolvin1056
-models/                   @jcolvin1056
