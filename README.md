@@ -10,7 +10,7 @@ Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero exte
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go)](https://golang.org/)
 [![Version](https://img.shields.io/badge/Version-1.8.2-blue.svg)](#changelog)
-[![Coverage](https://img.shields.io/badge/Coverage-92.0%25-brightgreen.svg)](#test-coverage)
+[![Coverage](https://img.shields.io/badge/Coverage-90%25%2B_per--package-brightgreen.svg)](#test-coverage)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#overview)
 [![Docker](https://img.shields.io/badge/Docker-Distroless_0_CVEs-blue.svg)](#docker)
 [![Arch](https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-orange.svg)](#build)
@@ -25,7 +25,7 @@ Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero exte
 
 [Quick Start](#quick-start) · [Security Layers](#security-layers) · [RBAC](#rbac-roles) · [Architecture](#architecture) · [Protocol](#mcp-protocol-support) · [Docs](#documentation) · [Releases](https://github.com/aegisgatesecurity/aegisgate-mcp/releases)
 
-> **ML detection was withdrawn org-wide on 2026-11-23** ([docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md)). AegisGate MCP is deterministic-only: regex, evasion heuristics, NFKC normalization, and chain analysis. The `--ml*` flags and `MCP_ML_*` variables are inert.
+> **ML detection was withdrawn org-wide on 2026-11-23** ([docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md)) and the withdrawn code was fully excised on 2026-12-07: `internal/ml/`, the vendored ONNX Runtime (`lib/`, `internal/onnxruntime_go/`), and all `--ml*` flags / `MCP_ML_*` variables are **removed**. AegisGate MCP is deterministic-only: regex, evasion heuristics, NFKC normalization, and chain analysis.
 
 > **AegisGate Security™** is a trademark of AegisGate Security, LLC, filed with the USPTO.
 > "AegisGate MCP" is an unregistered product name. See [Trademark](#trademark) below.
@@ -98,7 +98,7 @@ dependencies so it can run air-gapped.
 | **Module deps** | Zero (no `require` directives — all third-party code vendored) |
 | **Docker image** | Lite: `distroless/static-debian12`, ~10 MB, 0 CVEs (full image target retained for reproducibility) |
 | **Architectures** | amd64, arm64 |
-| **Tests** | 611 unit/integration + 32 load/stress = 643 total, 14 benchmarks, 3 fuzz targets, 92.0% coverage (non-CGO) |
+| **Tests** | 700+ unit/integration + 32 load/stress, 14 benchmarks, 3 fuzz targets, **≥90% coverage in every package** (hard floor, CI-enforced per package) |
 
 ---
 
@@ -139,7 +139,7 @@ go build -o mcp-server ./cmd/mcp-server
 
 ```bash
 # Full image (Debian slim, libgnutls30 purged — 0 Trivy CVEs)
-docker build --target ml -t aegisgate-mcp .
+docker build -t aegisgate-mcp .
 docker run -p 8081:8081 aegisgate-mcp --demo
 
 # With authentication and audit logging
@@ -149,7 +149,7 @@ docker run -p 8081:8081 \
   aegisgate-mcp
 
 # Distroless build (~10 MB, 0 CVEs, zero OS packages) — recommended
-docker build --build-arg CGO_ENABLED=0 --target lite -t aegisgate-mcp:lite .
+docker build -t aegisgate-mcp:lite .
 docker run -p 8081:8081 aegisgate-mcp:lite --demo
 ```
 
@@ -265,11 +265,11 @@ AegisGate MCP applies 23 security layers to every request, in order:
 | 16 | **stdio Transport** | Standard MCP client transport for Claude Desktop, Cursor, and other local integrations | `transport.go` |
 | 17 | **Health Endpoint** | HTTP `/healthz`, `/readyz`, `/stats` endpoints on a separate listener | `transport.go` |
 | 18 | **Parameter Validation** | Required fields checked against each tool's `inputSchema` before execution | `handler.go` |
-| 19 | **Neural Threat Detection (L3) — WITHDRAWN 2026-11-23** | No model ships; see [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md) | `internal/ml/` |
-| 20 | **Heuristic Evasion Detection** | Detects transposition, vowel deletion, word reversal, leetspeak, encoding, splitting, and zero-width character obfuscation | `internal/ml/evasion_resistance.go` |
-| 21 | **NFKC Unicode Normalization** | Maps Unicode compatibility characters to canonical forms before scanning — defeats homoglyph and ligature attacks (full-width `Ｉｇｎｏｒｅ` → `ignore`) | `internal/ml/normalizer.go` |
+| 19 | **Neural Threat Detection (L3) — WITHDRAWN & EXCISED** | No model ships; withdrawn 2026-11-23, code removed 2026-12-07; see [docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md) | — |
+| 20 | **Heuristic Evasion Detection** | Detects transposition, vowel deletion, word reversal, leetspeak, encoding, splitting, and zero-width character obfuscation | `internal/evasion/detector.go` |
+| 21 | **NFKC Unicode Normalization** | Maps Unicode compatibility characters to canonical forms before scanning — defeats homoglyph and ligature attacks (full-width `Ｉｇｎｏｒｅ` → `ignore`) | `internal/textnorm/norm/` |
 | 22 | **Tool Poisoning Detection** | Scans tool descriptions and `inputSchema` recursively for prompt injection (34 dangerous function patterns from AegisGate Scanner) at registration time — rejects poisoned tools before they're callable. Maps to OWASP MCP Top 10 M1 | `handler.go` |
-| 23 | **Evasion Detection (L2.5)** | 15 regex patterns detecting encoding (base64, URL, unicode, HTML entities), splitting (zero-width chars, interleaving), obfuscation (leet speak, padding, markup), and semantic evasion (role-play framing, instruction override). Score ≥ 0.8 blocks independently; ≥ 0.3 logs warning. Runs after L1 regex scanning | `internal/ml/evasion_resistance.go` |
+| 23 | **Evasion Detection (L2.5)** | 15 regex patterns detecting encoding (base64, URL, unicode, HTML entities), splitting (zero-width chars, interleaving), obfuscation (leet speak, padding, markup), and semantic evasion (role-play framing, instruction override). Score ≥ 0.8 blocks independently; ≥ 0.3 logs warning. Runs after L1 regex scanning | `internal/evasion/detector.go` |
 
 > The 23 layers include one withdrawn slot (L3, neural detection, withdrawn 2026-11-23). The 22 active layers are all deterministic.
 
@@ -334,7 +334,7 @@ All CLI flags have environment variable equivalents:
 | `--health-check` | — | `false` | Perform a health check against `--health-addr` and exit (0=healthy, 1=unhealthy) — for Docker HEALTHCHECK |
 | `--config` | `MCP_CONFIG_FILE` | _(empty)_ | JSON config file path |
 | `--demo` | `MCP_DEMO_TOOLS` | `false` | Register demo tools (ping, system_info, echo) |
-| `--ml` / `--ml-shadow` / `--ml-threshold` / `--ml-model` | `MCP_ML_*` | — | **Inert** (ML withdrawn 2026-11-23) — accepted for config compatibility, no effect |
+| `--ml` / `--ml-shadow` / `--ml-threshold` / `--ml-model` | `MCP_ML_*` | — | **Removed** (ML withdrawn 2026-11-23, code excised 2026-12-07) — passing them is now a flag-parse error |
 
 ### JSON Config File
 
@@ -512,9 +512,24 @@ with unsigned clients while enforcing signatures for clients that provide them.
 
 ## Test Coverage
 
+**Every package is at or above a 90% per-package hard floor** — enforced in
+CI by `scripts/check-package-coverage.sh`, which parses every per-package
+coverage line from `go test -cover` output (including 0% lines from
+packages with no tests) and fails the build if any package is below 90%.
+There are no exemptions.
+
+| Package | Coverage (floor: 90% per package) |
+|---------|----------|
+| `github.com/aegisgatesecurity/aegisgate-mcp` (root) | 92.2% |
+| `cmd/mcp-server` | 93.3% |
+| `examples/simple-server` | 93.1% |
+| `internal/evasion` | 92.4% |
+| `internal/textnorm/norm` | 92.7% |
+| `internal/textnorm/transform` | 91.9% |
+
 | Category | Tests | Coverage |
 |----------|-------|----------|
-| Unit + integration (non-CGO) | 611 | 92.0% |
+| Unit + integration (pure Go) | 700+ | ≥90% in every package |
 | Load / stress / burst / crush / chaos (build tag: `load`) | 32 | — |
 | Benchmarks | 14 | — |
 | Fuzz targets | 3 | — |
@@ -523,14 +538,15 @@ with unsigned clients while enforcing signatures for clients that provide them.
 ### Running Tests
 
 ```bash
-# Non-CGO test suite
+# Test suite (pure Go build)
 CGO_ENABLED=0 go test ./... -count=1 -timeout 120s
 
-# CGO test suite (reproducibility build)
-CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib/amd64 -lonnxruntime" go test ./... -count=1 -timeout 120s
+# Per-package 90% coverage floor (same gate CI runs)
+CGO_ENABLED=0 go test -cover ./... 2>&1 | tee test-output.txt
+bash scripts/check-package-coverage.sh test-output.txt
 
-# With race detector (CGO only — -race requires CGO)
-CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib/amd64 -lonnxruntime" go test -race -count=1 -timeout 300s ./...
+# With race detector (-race requires a C toolchain)
+CGO_ENABLED=1 go test -race -count=1 -timeout 300s ./...
 
 # Load/stress/burst/crush/chaos tests (behind build tag)
 go test -tags=load -count=1 -timeout 600s -v ./...
@@ -598,8 +614,8 @@ go 1.27.4
 
 | Component | License | Location |
 |-----------|---------|----------|
-| onnxruntime_go (Go bindings) | MIT | `internal/onnxruntime_go/` (unused; retained for reproducibility) |
-| libonnxruntime.so (Microsoft) | MIT | `lib/amd64/`, `lib/arm64/` (unused; retained for reproducibility) |
+| ~~onnxruntime_go (Go bindings)~~ | MIT | **Removed 2026-12-07** (ML excision) |
+| ~~libonnxruntime.so (Microsoft)~~ | MIT | **Removed 2026-12-07** (ML excision) |
 | golang.org/x/text (Unicode norm) | BSD-3-Clause | `internal/textnorm/` |
 
 **Why this matters:**

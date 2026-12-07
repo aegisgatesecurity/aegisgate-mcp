@@ -2,7 +2,6 @@
 // MCP Security Server — main entry point.
 // Standalone secured MCP server with built-in security layers.
 // Zero external Go dependencies. Go standard library only. Air-gapped capable.
-// ML inference (optional, CGO_ENABLED=1) uses vendored onnxruntime_go.
 
 package mcpsecurity
 
@@ -14,11 +13,10 @@ import (
 	"net"
 	"os"
 	"os/signal"
-	"path/filepath"
 	"syscall"
 	"time"
 
-	"github.com/aegisgatesecurity/aegisgate-mcp/internal/ml"
+	"github.com/aegisgatesecurity/aegisgate-mcp/internal/evasion"
 )
 
 // SecuredMCPServer is the complete standalone MCP server with all security layers.
@@ -35,16 +33,9 @@ type SecuredMCPServer struct {
 	sessionMgr   *InMemorySessionManager
 	rbacMgr      *RBACManager
 	policyEngine *PolicyEngine
-	// L3: Neural threat detector (Char CNN-BiLSTM v13).
-	// Catches semantic attacks and evasion variants that regex (L1) misses.
-	// Nil when ML is disabled or CGO is unavailable.
-	threatDetector *ml.ThreatDetector
-	// ML inference throttle — rate-limits ML detection to prevent
-	// standalone server from being used as high-throughput ML API.
-	mlThrottle *ml.Throttle
 	// L2.5: Evasion detector — catches encoded/obfuscated content that
-	// bypasses L1 regex scanning. Runs between L1 and L3 in the pipeline.
-	evasionDetector *ml.EvasionDetector
+	// bypasses L1 regex scanning. Pure Go (regex-based).
+	evasionDetector *evasion.EvasionDetector
 }
 
 // NewSecuredMCPServer creates a new secured MCP server with all security layers.
@@ -107,58 +98,11 @@ func NewSecuredMCPServer(cfg *ServerConfigV2) (*SecuredMCPServer, error) {
 		handler.InputScanner = scanner
 	}
 
-	// L3: Neural threat detector (Char CNN-BiLSTM v13).
-	// Catches semantic attacks and evasion variants that regex (L1) misses.
-	// Falls back to heuristic-only when CGO is disabled (no ONNX runtime).
-	var threatDetector *ml.ThreatDetector
-	if cfg.MLEnabled || cfg.MLShadowMode {
-		mlCfg := ml.DefaultDetectorConfig()
-		mlCfg.Enabled = cfg.MLEnabled
-		mlCfg.ShadowMode = cfg.MLShadowMode
-		if cfg.MLThreshold > 0 {
-			mlCfg.Threshold = cfg.MLThreshold
-		} else {
-			mlCfg.Threshold = 0.50 // calibrated for 0% FPR
-		}
-		if cfg.MLModelPath != "" {
-			mlCfg.ModelPath = cfg.MLModelPath
-		} else {
-			// Default: vendored model in ./models/
-			absPath, _ := filepath.Abs("models/threat_cnn_bilstm.onnx")
-			mlCfg.ModelPath = absPath
-		}
-		threatDetector = ml.NewThreatDetector(mlCfg)
-		if err := threatDetector.LoadModel(mlCfg.ModelPath); err != nil {
-			slog.Warn("ML model load failed, falling back to heuristic-only",
-				"error", err, "path", mlCfg.ModelPath)
-			// Detector still works — heuristic fallback is active
-		} else {
-			slog.Info("ML threat detector loaded",
-				"model", mlCfg.ModelPath, "threshold", mlCfg.Threshold,
-				"shadow_mode", mlCfg.ShadowMode)
-		}
-	}
-
-	// Wire ML threat detector to handler for input parameter scanning
-	// ML inference throttle — caps ML detection throughput to prevent
-	// standalone server from being used as org-wide ML API. Graceful
-	// degradation: when throttled, ML is skipped and L1/L2 heuristics
-	// handle detection (same as non-CGO build).
-	var mlThrottle *ml.Throttle
-	if threatDetector != nil {
-		mlThrottle = ml.NewThrottle(ml.ThrottleConfig{
-			MaxPerMinute:   cfg.MLMaxPerMinute,
-			MaxBurstPerSec: cfg.MLMaxBurstPerSec,
-			MaxConcurrent:  cfg.MLMaxConcurrent,
-		})
-		handler.ThreatDetector = threatDetector
-	}
-
 	// L2.5: Evasion detector — catches encoded/obfuscated content that
 	// bypasses L1 regex scanning. Pure Go (regex-based), no CGO required.
-	var evasionDetector *ml.EvasionDetector
+	var evasionDetector *evasion.EvasionDetector
 	if cfg.EvasionDetection {
-		evasionDetector = ml.NewEvasionDetector()
+		evasionDetector = evasion.NewEvasionDetector()
 		handler.EvasionDetector = evasionDetector
 		slog.Info("evasion detector enabled", "layer", "L2.5")
 	}
@@ -179,8 +123,6 @@ func NewSecuredMCPServer(cfg *ServerConfigV2) (*SecuredMCPServer, error) {
 		sessionMgr:      sessionMgr,
 		rbacMgr:         rbacMgr,
 		policyEngine:    policyEngine,
-		threatDetector:  threatDetector,
-		mlThrottle:      mlThrottle,
 		evasionDetector: evasionDetector,
 	}
 
@@ -244,8 +186,7 @@ func (s *SecuredMCPServer) wireHandlerChain() {
 	slog.Info("security chain wired",
 		"execution_order", "auth → signature_verification → guardrails → response_scan → core_handler",
 		"layers", len(layers),
-		"evasion_detection", s.evasionDetector != nil,
-		"ml_threat_detection", s.threatDetector != nil)
+		"evasion_detection", s.evasionDetector != nil)
 
 	// Set on server
 	tlsCfg, err := s.config.BuildTLSConfig()
@@ -371,70 +312,6 @@ func (s *SecuredMCPServer) wrapWithResponseScan(inner HandlerFunc) HandlerFunc {
 			slog.Info("response scan findings (not blocked)",
 				"pii", result.PIICount, "secrets", result.SecretCount,
 				"xss", result.XSSCount, "prompt", result.PromptCount)
-		}
-
-		// L3: Neural threat detection (Char CNN-BiLSTM v13).
-		// Runs AFTER regex scanner (L1/L2) to catch semantic attacks and
-		// evasion variants that regex cannot detect. Only runs when L1/L2
-		// didn't already block — it's supplementary, not overriding.
-		// Two-tier blocking (same as Platform):
-		//   Tier 1 (score ≥ 0.95): Block independently, no corroboration needed.
-		//   Tier 2 (score ≥ 0.50): Block only with L1/L2 corroboration.
-		// In shadow mode, logs predictions but never blocks.
-		if s.threatDetector != nil && s.threatDetector.IsEnabled() {
-			// ML throttle: check if inference is allowed under scale gates.
-			// When throttled, gracefully skip ML (L3) and rely on L1/L2
-			// heuristics — same security posture as non-CGO build.
-			var mlResult *ml.ThreatScore
-			if s.mlThrottle != nil && s.mlThrottle.Allow(time.Now()) {
-				score := s.threatDetector.Detect(scanText)
-				mlResult = &score
-				s.mlThrottle.Release()
-			} else {
-				// ML throttled — log and meter the degradation
-				slog.Warn("ML inference throttled, falling back to L1/L2 heuristics",
-					"layer", "L3", "fallback", "L1+L2")
-				if s.auditLogger != nil {
-					_ = s.auditLogger.Log(context.Background(), &AuditEntry{
-						Type: "ml_throttled",
-					})
-				}
-				// Skip ML — L1/L2 results above already handle detection
-			}
-			if mlResult != nil && mlResult.IsThreat {
-				const l3HighConfidence = 0.95
-				if mlResult.Score >= l3HighConfidence {
-					slog.Warn("ML threat detector blocked response (high confidence)",
-						"score", mlResult.Score, "threshold", mlResult.Threshold,
-						"tier", "L3-high-confidence", "model", mlResult.ModelVersion)
-					return &JSONRPCResponse{
-						JSONRPC: JSONRPCVersion, ID: req.ID,
-						Result: CallToolResult{
-							Content: []ContentBlock{{Type: "text", Text: fmt.Sprintf(
-								"Response blocked by neural threat detector (score: %.3f, high confidence)", mlResult.Score)}},
-							IsError: true,
-						},
-					}
-				}
-				// Tier 2: requires L1/L2 corroboration
-				hasCorroboration := result.PIICount > 0 || result.SecretCount > 0 ||
-					result.XSSCount > 0 || result.PromptCount > 0
-				if hasCorroboration {
-					slog.Warn("ML threat detector blocked response (with corroboration)",
-						"score", mlResult.Score, "threshold", mlResult.Threshold,
-						"tier", "L3-corroborated", "model", mlResult.ModelVersion)
-					return &JSONRPCResponse{
-						JSONRPC: JSONRPCVersion, ID: req.ID,
-						Result: CallToolResult{
-							Content: []ContentBlock{{Type: "text", Text: fmt.Sprintf(
-								"Response blocked by neural threat detector (score: %.3f, corroborated)", mlResult.Score)}},
-							IsError: true,
-						},
-					}
-				}
-				slog.Info("ML threat detector alert (no corroboration, not blocked)",
-					"score", mlResult.Score, "tier", "L3-alert-only")
-			}
 		}
 
 		return resp
@@ -568,24 +445,6 @@ func (s *SecuredMCPServer) ScanToolForPoisoning(name, desc string, inputSchema m
 	return nil
 }
 
-// ReloadMLModel hot-swaps the ML threat detection model at runtime.
-// The new model is integrity-checked (SHA-256) before loading. If the
-// load fails, the existing model continues to serve — no disruption.
-// Returns an error if ML is not enabled or the model path is invalid.
-func (s *SecuredMCPServer) ReloadMLModel(path string) error {
-	if s.threatDetector == nil {
-		return fmt.Errorf("ML threat detector is not enabled")
-	}
-	if path == "" {
-		path = s.config.MLModelPath
-		if path == "" {
-			absPath, _ := filepath.Abs("models/threat_cnn_bilstm.onnx")
-			path = absPath
-		}
-	}
-	return s.threatDetector.ReloadModel(path)
-}
-
 // RegisterAgent registers an agent with RBAC.
 func (s *SecuredMCPServer) RegisterAgent(agentID, name string, role AgentRole, tools []ToolPermission) *Agent {
 	return s.rbacMgr.RegisterAgent(agentID, name, role, tools)
@@ -628,8 +487,6 @@ func (s *SecuredMCPServer) Start(ctx context.Context) error {
 		"response_scan", s.config.ScanResponses,
 		"redact_enabled", s.config.RedactEnabled,
 		"stdio_guard", s.config.EnableStdioValidation,
-		"ml_enabled", s.config.MLEnabled,
-		"ml_shadow_mode", s.config.MLShadowMode,
 		"tools_registered", s.handler.Registry.Count())
 	return s.server.StartContext(ctx)
 }
@@ -657,32 +514,7 @@ func (s *SecuredMCPServer) Stats() map[string]interface{} {
 		"stdio_checks":         s.stdioGuard.Stats(),
 		"trusted_keys":         s.sigVerifier.TrustedKeyCount(),
 		"policy_rules":         s.policyEngine.RuleCount(),
-		"ml_throttle":          s.mlThrottleStatsMap(),
 		"evasion_detection":    s.evasionStatsMap(),
-	}
-}
-
-// MLThrottleStats returns ML inference throttle statistics, or nil if
-// ML is not enabled. Useful for monitoring and determining when the
-// standalone server's ML capacity is exhausted (upgrade to Platform).
-func (s *SecuredMCPServer) MLThrottleStats() *ml.ThrottleStats {
-	if s.mlThrottle == nil {
-		return nil
-	}
-	stats := s.mlThrottle.Stats()
-	return &stats
-}
-
-// mlThrottleStatsMap returns throttle stats as a map for the Stats() dict.
-func (s *SecuredMCPServer) mlThrottleStatsMap() map[string]interface{} {
-	if s.mlThrottle == nil {
-		return nil
-	}
-	ts := s.mlThrottle.Stats()
-	return map[string]interface{}{
-		"total_allowed":     ts.TotalAllowed,
-		"total_throttled":   ts.TotalThrottled,
-		"current_in_flight": ts.CurrentInFlight,
 	}
 }
 

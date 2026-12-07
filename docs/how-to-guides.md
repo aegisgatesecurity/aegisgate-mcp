@@ -917,11 +917,8 @@ Tests can be run in two modes depending on build configuration.
 ### Run All Tests
 
 ```bash
-# Non-CGO (heuristic-only, no ONNX) — recommended
+# Pure Go test suite (deterministic detection only — ML withdrawn 2026-11-23)
 CGO_ENABLED=0 go test ./... -count=1
-
-# CGO (ML withdrawn 2026-11-23; requires libonnxruntime.so)
-CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib -lonnxruntime" go test ./... -count=1
 ```
 
 The `-count=1` flag disables test result caching, ensuring every test is re-executed.

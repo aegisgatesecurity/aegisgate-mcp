@@ -1,4 +1,12 @@
 # Changelog
+## [Unreleased] — ML Excision & 90% Per-Package Coverage Floor (2026-12-07)
+
+- **Excised the withdrawn ML code path** (doctrine: excision beats testing dead code). `internal/ml/`, the vendored ONNX Runtime (`lib/amd64`, `lib/arm64`, `internal/onnxruntime_go/`), and the empty `models/` directory are deleted. The neural detector had no shipped model, was default-off, and was unreachable per the 2026-11-23 withdrawal. All `--ml*` flags, `MCP_ML_*` variables, `MLEnabled`/`MLShadowMode`/`MLThreshold`/`MLModelPath`/`MLMax*` config fields, `ReloadMLModel`, `MLThrottleStats`, and the ML CI/release/Docker/Make jobs are removed. The build is now pure Go (CGO_ENABLED=0) — the CGO build mode no longer exists.
+- **Relocated the live EvasionDetector (L2.5, pure-Go regex, default-on)** from `internal/ml/evasion_resistance.go` to `internal/evasion/detector.go`; behavior unchanged. The `/metrics` endpoint now exports `aegisgate_mcp_evasion_scans_total` / `aegisgate_mcp_evasion_detections_total` instead of the removed ML throttle counters.
+- **Removed dead vendored code**: unused trie `lookupUnsafe`/`lookupStringUnsafe` functions (x/text norm tables) and unused `isHangulWithoutJamoT`.
+- **90% per-package coverage hard floor reached** — every package ≥ 90%: root 92.2%, `cmd/mcp-server` 93.3%, `examples/simple-server` 93.1%, `internal/evasion` 92.4%, `internal/textnorm/norm` 92.7%, `internal/textnorm/transform` 91.9%. New real assertion-based suites for evasion (normalize + detector), textnorm/norm (public API + white-box internals), textnorm/transform, the simple-server example (restructured into testable setup/lifecycle functions), and cmd/mcp-server (health-check extracted into a testable function).
+- **Fixed the illusory CI coverage gate**: the old gate grepped only the FIRST `ok ... coverage:` line (the main package). New `scripts/check-package-coverage.sh` parses ALL per-package coverage lines (including 0.0% `[no tests to run]` lines), fails on any package < 90%, and cross-checks `go list ./...` so a package missing from coverage output also fails. Wired into the single `test` CI job; the CGO test job is removed with the CGO build mode.
+
 ## [1.8.2] - 2026-11-27 — Dependency & Toolchain Security Bump
 
 - **Go 1.27.3 → 1.27.4** (GO-2026-6859: net/http MaxBytesReader race — security-relevant toolchain fix).

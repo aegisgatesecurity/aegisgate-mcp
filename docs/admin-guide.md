@@ -550,10 +550,10 @@ blocking was used to prevent false positives:
 
 | Flag | Env Var | Default | Description |
 |------|---------|---------|-------------|
-| `--ml` | `MCP_ML_ENABLED` | `false` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-shadow` | `MCP_ML_SHADOW` | `false` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-threshold` | `MCP_ML_THRESHOLD` | `0.50` | WITHDRAWN 2026-11-23 — inert |
-| `--ml-model` | `MCP_ML_MODEL` | `./models/threat_cnn_bilstm.onnx` | WITHDRAWN 2026-11-23 — inert (model no longer shipped) |
+| `--ml` | `MCP_ML_ENABLED` | — | REMOVED 2026-12-07 (withdrawn 2026-11-23) — flag no longer exists |
+| `--ml-shadow` | `MCP_ML_SHADOW` | — | REMOVED 2026-12-07 (withdrawn 2026-11-23) — flag no longer exists |
+| `--ml-threshold` | `MCP_ML_THRESHOLD` | — | REMOVED 2026-12-07 (withdrawn 2026-11-23) — flag no longer exists |
+| `--ml-model` | `MCP_ML_MODEL` | — | REMOVED 2026-12-07 (withdrawn 2026-11-23) — flag no longer exists |
 
 **Docker defaults:** prior to the withdrawal, ML was enabled by default in the
 Docker image (`MCP_ML_ENABLED=true`). Since 2026-11-23 the Dockerfile forces

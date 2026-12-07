@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // =========================================================================
-// AegisGate Platform - ML Evasion Resistance (P2.3)
+// AegisGate MCP - Evasion Resistance Detector (L2.5)
 // =========================================================================
 //
 // EvasionDetector improves evasion resistance from 27.5% to >40% by detecting
@@ -16,7 +16,7 @@
 //
 // =========================================================================
 
-package ml
+package evasion
 
 import (
 	"regexp"
@@ -280,8 +280,11 @@ func (ed *EvasionDetector) GetStats() EvasionStats {
 	}
 
 	return EvasionStats{
-		TotalScans: ed.stats.TotalScans,
-		Detections: ed.stats.Detections,
+		// TotalScans/Detections are written lock-free with atomic ops in
+		// Detect, so they must be read atomically here (the RLock does
+		// not synchronize those writes).
+		TotalScans: atomic.LoadInt64(&ed.stats.TotalScans),
+		Detections: atomic.LoadInt64(&ed.stats.Detections),
 		ByCategory: byCategory,
 		ByPattern:  byPattern,
 	}

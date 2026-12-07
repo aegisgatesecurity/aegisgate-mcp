@@ -61,19 +61,10 @@ func TestSecuredNotifyResourceUpdatedNoCallback(t *testing.T) {
 	srv.NotifyResourceUpdated("test://anything")
 }
 
-func TestMLThrottleStatsNil(t *testing.T) {
-	srv := newTestServer(t) // no ML enabled
-	stats := srv.MLThrottleStats()
-	if stats != nil {
-		t.Errorf("expected nil stats when ML not enabled, got %+v", stats)
-	}
-}
-
-func TestStatsCoversThrottleAndEvasion(t *testing.T) {
-	// Server with evasion detection enabled but no ML
+func TestStatsCoversEvasion(t *testing.T) {
+	// Server with evasion detection enabled
 	cfg := DefaultServerConfig()
 	cfg.EvasionDetection = true
-	cfg.MLEnabled = false
 	cfg.ScanResponses = true
 	srv, err := NewSecuredMCPServer(cfg)
 	if err != nil {
@@ -85,20 +76,15 @@ func TestStatsCoversThrottleAndEvasion(t *testing.T) {
 	if stats == nil {
 		t.Fatal("Stats() returned nil")
 	}
-	// mlThrottleStatsMap returns nil map when no ML — interface wraps nil map
-	if v, ok := stats["ml_throttle"].(map[string]interface{}); ok && v != nil {
-		t.Error("expected nil ml_throttle when no ML")
-	}
 	// evasionStatsMap should return populated map when EvasionDetection=true
 	if v, ok := stats["evasion_detection"].(map[string]interface{}); ok && v == nil {
 		t.Error("expected non-nil evasion_detection stats when EvasionDetection=true")
 	}
 }
 
-func TestStatsNoEvasionNoML(t *testing.T) {
+func TestStatsNoEvasion(t *testing.T) {
 	cfg := DefaultServerConfig()
 	cfg.EvasionDetection = false
-	cfg.MLEnabled = false
 	srv, err := NewSecuredMCPServer(cfg)
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
@@ -106,19 +92,8 @@ func TestStatsNoEvasionNoML(t *testing.T) {
 	defer srv.auditLogger.Close()
 
 	stats := srv.Stats()
-	if v, ok := stats["ml_throttle"].(map[string]interface{}); ok && v != nil {
-		t.Error("expected nil ml_throttle")
-	}
 	if v, ok := stats["evasion_detection"].(map[string]interface{}); ok && v != nil {
 		t.Error("expected nil evasion_detection")
-	}
-}
-
-func TestReloadMLModelNotEnabled(t *testing.T) {
-	srv := newTestServer(t) // no ML
-	err := srv.ReloadMLModel("")
-	if err == nil {
-		t.Error("expected error when reloading ML model with ML not enabled")
 	}
 }
 
@@ -713,15 +688,17 @@ func TestNewSecuredMCPServerWithRedaction(t *testing.T) {
 	defer srv.auditLogger.Close()
 }
 
-func TestNewSecuredMCPServerWithMLShadow(t *testing.T) {
+func TestNewSecuredMCPServerWithEvasionOff(t *testing.T) {
 	cfg := DefaultServerConfig()
-	cfg.MLShadowMode = true
+	cfg.EvasionDetection = false
 	srv, err := NewSecuredMCPServer(cfg)
 	if err != nil {
-		t.Fatalf("NewSecuredMCPServer with MLShadowMode: %v", err)
+		t.Fatalf("NewSecuredMCPServer with EvasionDetection off: %v", err)
 	}
 	defer srv.auditLogger.Close()
-	// In non-CGO build, threatDetector is created but LoadModel fails gracefully
+	if srv.evasionDetector != nil {
+		t.Error("expected nil evasion detector when EvasionDetection=false")
+	}
 }
 
 // ============================================================

@@ -45,7 +45,7 @@ jobs:
             fi
             PARENT_COUNT=$(git rev-list --parents -1 $COMMIT | wc -w) || true
             if [ "$PARENT_COUNT" -gt 2 ]; then
-              echo "⏭️ Skipping DCO for merge commit: $SUBJECT" >> $GITHUB_STEP_SUMMARY
+              echo "⏭️ Skipping DCO for merge commit: $SUBJECT ($AUTHOR)" >> $GITHUB_STEP_SUMMARY
               continue
             fi
             FULL_MSG=$(git log --format="%B" -1 $COMMIT)
@@ -55,7 +55,7 @@ jobs:
               MISSING=1
             else
               SIGNOFF=$(echo "$FULL_MSG" | grep "Signed-off-by:" | head -1)
-              echo "✅ Signed-off: $SUBJECT" >> $GITHUB_STEP_SUMMARY
+              echo "✅ Signed-off: $SUBJECT ($AUTHOR)" >> $GITHUB_STEP_SUMMARY
               echo "   $SIGNOFF" >> $GITHUB_STEP_SUMMARY
             fi
           done
@@ -85,7 +85,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - name: go vet (non-CGO)
+      - name: go vet
         run: CGO_ENABLED=0 go vet ./...
       - name: gofmt
         run: |
@@ -102,11 +102,11 @@ jobs:
           echo "✅ go.mod is tidy"
 
   # ========================================
-  # Test — non-CGO (heuristic-only, 335 tests)
+  # Test — pure Go build (deterministic detection; ML withdrawn 2026-11-23)
   # ========================================
-  test-lite:
+  test:
     needs: dco
-    name: Test (non-CGO / heuristic-only)
+    name: Test (per-package coverage gate)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -114,74 +114,28 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - name: Run tests (non-CGO)
+      - name: Run tests
         run: |
-          CGO_ENABLED=0 go test -v -coverprofile=coverage-lite.out -covermode=atomic ./... 2>&1 | tee test-output.txt
-      - name: Check coverage ≥ 90%
+          set -o pipefail
+          CGO_ENABLED=0 go test -v -coverprofile=coverage.out -covermode=atomic ./... 2>&1 | tee test-output.txt
+      - name: Check per-package coverage ≥ 90% (hard floor)
         run: |
-          # Extract main package coverage from go test output.
-          # Go ≤1.24 prints coverage on the same line as the package path.
-          # Go 1.25+ may print coverage on a separate line.
-          TOTAL=$(grep '^ok' test-output.txt | grep 'coverage:' | head -1 | sed 's/.*coverage: \([0-9.]*\)%.*/\1/')
-          if [ -z "$TOTAL" ]; then
-            TOTAL=$(grep 'coverage:' test-output.txt | head -1 | sed 's/.*coverage: \([0-9.]*\)%.*/\1/')
-          fi
-          echo "Coverage (non-CGO): ${TOTAL}%"
-          if [ -z "$TOTAL" ]; then echo "FAIL: could not compute coverage"; exit 1; fi
-          PASS=$(echo "$TOTAL >= 90" | bc)
-          if [ "$PASS" != "1" ]; then echo "FAIL: coverage ${TOTAL}% < 90%"; exit 1; fi
+          # Real per-package gate: every "ok ... coverage: X%" line AND
+          # every 0.0% "[no tests to run]" line must be >= 90%. A
+          # package missing from the coverage output entirely also
+          # fails. No exemptions. See scripts/check-package-coverage.sh.
+          bash scripts/check-package-coverage.sh test-output.txt
       - name: Upload coverage
         uses: actions/upload-artifact@v7
         with:
-          name: coverage-lite
-          path: coverage-lite.out
+          name: coverage
+          path: coverage.out
 
   # ========================================
-  # Test — CGO (full neural detection, 333 tests)
-  # ========================================
-  test-ml:
-    needs: [lint, test-lite]
-    name: Test (CGO / ML-enabled)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache: true
-      - name: Run tests (CGO)
-        env:
-          CGO_ENABLED: 1
-          CGO_CFLAGS: "-I${{ github.workspace }}/internal/onnxruntime_go"
-          CGO_LDFLAGS: "-L${{ github.workspace }}/lib/amd64 -lonnxruntime -ldl"
-          ONNXRUNTIME_SHARED_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64/libonnxruntime.so
-          LD_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64
-        run: |
-          go test -v -coverprofile=coverage-ml.out -covermode=atomic ./... 2>&1 | tee test-output-ml.txt
-      - name: Check coverage ≥ 90%
-        run: |
-          # Extract main package coverage from go test output.
-          # Go ≤1.24 prints coverage on the same line as the package path.
-          # Go 1.25+ may print coverage on a separate line.
-          TOTAL=$(grep '^ok' test-output-ml.txt | grep 'coverage:' | head -1 | sed 's/.*coverage: \([0-9.]*\)%.*/\1/')
-          if [ -z "$TOTAL" ]; then
-            TOTAL=$(grep 'coverage:' test-output-ml.txt | head -1 | sed 's/.*coverage: \([0-9.]*\)%.*/\1/')
-          fi
-          echo "Coverage (CGO): ${TOTAL}%"
-          if [ -z "$TOTAL" ]; then echo "FAIL: could not compute coverage"; exit 1; fi
-          PASS=$(echo "$TOTAL >= 90" | bc)
-          if [ "$PASS" != "1" ]; then echo "FAIL: coverage ${TOTAL}% < 90%"; exit 1; fi
-      - name: Upload coverage
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-ml
-          path: coverage-ml.out
-
-  # ========================================
-  # Race detector — concurrent access validation (CGO required)
+  # Race detector — concurrent access validation
   # ========================================
   race:
-    needs: [lint, test-lite]
+    needs: [lint, test]
     name: Race Detector
     runs-on: ubuntu-latest
     steps:
@@ -190,13 +144,9 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - name: Run race detector (CGO, all tests)
+      - name: Run race detector (all tests)
         env:
           CGO_ENABLED: 1
-          CGO_CFLAGS: "-I${{ github.workspace }}/internal/onnxruntime_go"
-          CGO_LDFLAGS: "-L${{ github.workspace }}/lib/amd64 -lonnxruntime -ldl"
-          ONNXRUNTIME_SHARED_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64/libonnxruntime.so
-          LD_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64
         run: |
           go test -race -count=1 -timeout 300s ./... 2>&1 | tee race-output.txt
           if grep -q "DATA RACE" race-output.txt; then
@@ -209,7 +159,7 @@ jobs:
   # Load tests — k6-style stress/burst/crush/chaos (build tag: load)
   # ========================================
   load-test:
-    needs: [lint, test-lite]
+    needs: [lint, test]
     name: Load / Stress / Crush
     runs-on: ubuntu-latest
     steps:
@@ -235,7 +185,7 @@ jobs:
   # Benchmark regression — track perf changes with benchstat
   # ========================================
   benchmark:
-    needs: [lint, test-lite]
+    needs: [lint, test]
     name: Benchmark Regression
     runs-on: ubuntu-latest
     steps:
@@ -246,7 +196,7 @@ jobs:
           cache: true
       - name: Install benchstat
         run: go install golang.org/x/perf/cmd/benchstat@latest
-      - name: Run benchmarks (non-CGO)
+      - name: Run benchmarks
         run: |
           CGO_ENABLED=0 go test -bench=. -benchmem -benchtime=3s -count=2 -timeout 600s ./... 2>&1 | tee bench-current.txt
       - name: Check for regressions
@@ -263,22 +213,18 @@ jobs:
           path: bench-current.txt
 
   # ========================================
-  # Build — verify binary compiles (both modes)
+  # Build — verify binary compiles
   # ========================================
   build:
-    needs: [lint, test-lite]
+    needs: [lint, test]
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        cgo: [0, 1]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - name: Build binary (non-CGO)
-        if: matrix.cgo == 0
+      - name: Build binary
         env:
           CGO_ENABLED: 0
         run: |
@@ -286,21 +232,7 @@ jobs:
           go build -ldflags="-s -w -X github.com/aegisgatesecurity/aegisgate-mcp.Version=${VERSION}" \
             -o mcp-server ./cmd/mcp-server/
           ls -lh mcp-server
-      - name: Build binary (CGO)
-        if: matrix.cgo == 1
-        env:
-          CGO_ENABLED: 1
-          CGO_CFLAGS: "-I${{ github.workspace }}/internal/onnxruntime_go"
-          CGO_LDFLAGS: "-L${{ github.workspace }}/lib/amd64 -lonnxruntime -ldl"
-          ONNXRUNTIME_SHARED_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64/libonnxruntime.so
-          LD_LIBRARY_PATH: ${{ github.workspace }}/lib/amd64
-        run: |
-          VERSION=$(cat VERSION)
-          go build -ldflags="-s -w -X github.com/aegisgatesecurity/aegisgate-mcp.Version=${VERSION}" \
-            -o mcp-server ./cmd/mcp-server/
-          ls -lh mcp-server
       - name: Verify binary runs
-        if: matrix.cgo == 0
         run: |
           ./mcp-server --help || true  # --help exits with code 1 by design
 
@@ -308,7 +240,7 @@ jobs:
   # Docker build + pentest
   # ========================================
   docker:
-    needs: [lint, test-lite]
+    needs: [lint, test]
     name: Docker Build + Pentest
     runs-on: ubuntu-latest
     steps:
@@ -324,7 +256,7 @@ jobs:
         continue-on-error: true
         run: |
           for attempt in 1 2 3; do
-            if docker build --target ml -t aegisgate-mcp:test .; then
+            if docker build -t aegisgate-mcp:test .; then
               echo "Docker build succeeded on attempt $attempt"
               break
             fi
@@ -340,7 +272,7 @@ jobs:
         run: |
           docker run -d --name mcp-test -p 8081:8081 -p 8082:8082 \
             -e MCP_AUTH_TOKEN=test-token-12345 \
-            aegisgate-mcp:test --addr :8081 --token test-token-12345
+            aegisgate-mcp:test --addr :8081 --token «redacted-secret»
       - name: Wait for healthcheck
         if: steps.docker-build.outcome == 'success'
         run: |
