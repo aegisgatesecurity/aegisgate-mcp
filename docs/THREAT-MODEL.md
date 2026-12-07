@@ -114,7 +114,7 @@ This document catalogs threats to AegisGate MCP itself (distinct from threats th
 
 | Dimension | Score | What it means |
 |-----------|-------|---------------|
-| **Engineering posture** (code, tests, validation) | 9.5/10 | 92.0% test coverage (non-CGO), 611 unit/integration tests + 32 load/stress tests, 3 fuzz targets. Zero external module dependencies — entire supply chain is Go stdlib + vendored code. 0.5 deduction for residual session fixation risk in chain analyzer. |
+| **Engineering posture** (code, tests, validation) | 9.5/10 | ≥90% test coverage per package (CI-enforced hard floor), 700+ unit/integration tests + 32 load/stress tests, 3 fuzz targets. Zero external module dependencies — entire supply chain is Go stdlib + vendored code. 0.5 deduction for residual session fixation risk in chain analyzer. |
 | **Trust posture** (supply chain, deployment, ops) | 9.7/10 | Zero Go module dependencies (no `require` directives), ~~ONNX hash verification~~ (ML withdrawn 2026-11-23; model removed), distroless Docker option (0 CVEs), gnutls purged in ML image. 0.3 deduction for not yet independently audited by third party. |
 | **Validation rigor** (evasion tests, load tests) | 9.3/10 | 100/100 evasion resistance — VOID 2026-11-23 (full pipeline included L3 ML; ML withdrawn; see [ML-WITHDRAWN.md](ML-WITHDRAWN.md)). OWASP MCP Top 10 full coverage (M1–M10), 32 load/stress tests. 0.7 deduction for production traffic validation still pending (shadow mode not yet deployed at scale for MCP-specific traffic patterns). |
 | **Combined** | **9.5/10** | Weighted by exposure. Strongest posture is supply chain (zero deps). Weakest is production-scale validation (MCP-specific traffic patterns not yet validated at 8M+ request scale like Platform). |
@@ -213,7 +213,7 @@ AegisGate MCP provides full coverage of the OWASP MCP Top 10 (M1–M10). See [`d
 |------------|--------|---------|
 | **Evasion Resistance** | 100.0/100 (0 misses) — VOID 2026-11-23 | 81 payloads × 50 transforms (full pipeline L1+L2+L3). ML withdrawn; ML-inclusive results are void; see [ML-WITHDRAWN.md](ML-WITHDRAWN.md) |
 | **ML Model Parity** | ~~✅ Verified~~ VOID 2026-11-23 | Same v15 ONNX model as Platform and Rampart (SHA-256: `99187453...`) — void; training corpus failed audit; ML withdrawn; see [ML-WITHDRAWN.md](ML-WITHDRAWN.md) |
-| **Test Coverage** | 92.0% (non-CGO) / 91.9% (CGO) | 611 unit/integration + 32 load/stress = 643 total tests, 14 benchmarks, 3 fuzz targets |
+| **Test Coverage** | ≥90% per package (hard floor, CI-enforced) | 700+ unit/integration + 32 load/stress tests, 14 benchmarks, 3 fuzz targets |
 | **OWASP MCP Top 10** | 10/10 covered | M1–M10 all fully mitigated (see owasp-mcp-top-10.md) |
 | **Supply Chain** | Zero external deps | No `require` directives in go.mod; all third-party code vendored; distroless Docker option (0 CVEs) |
 | **Dependabot** | 0 open alerts | All dependencies internal or vendored |

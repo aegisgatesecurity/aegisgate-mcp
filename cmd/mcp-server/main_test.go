@@ -4,8 +4,13 @@
 package main
 
 import (
+	"fmt"
+	"net"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/signal"
+	"strings"
 	"sync/atomic"
 	"syscall"
 	"testing"
@@ -167,5 +172,52 @@ func TestRunGracefulShutdown(t *testing.T) {
 
 	if !exited.Load() {
 		t.Fatal("run should have exited")
+	}
+}
+
+func TestHealthCheckExit(t *testing.T) {
+	// Healthy endpoint: 200 on /healthz → exit code 0.
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/healthz" {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+	host := strings.TrimPrefix(srv.URL, "http://")
+	if code := healthCheckExit(host); code != 0 {
+		t.Errorf("healthy endpoint: exit = %d, want 0", code)
+	}
+
+	// Unhealthy endpoint: non-200 status → exit code 1.
+	srv2 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusServiceUnavailable)
+	}))
+	defer srv2.Close()
+	host2 := strings.TrimPrefix(srv2.URL, "http://")
+	if code := healthCheckExit(host2); code != 1 {
+		t.Errorf("unhealthy endpoint: exit = %d, want 1", code)
+	}
+
+	// Unreachable endpoint → exit code 1.
+	if code := healthCheckExit("localhost:1"); code != 1 {
+		t.Errorf("unreachable endpoint: exit = %d, want 1", code)
+	}
+
+	// ":port" addresses are normalized to localhost.
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen: %v", err)
+	}
+	addr := ln.Addr().(*net.TCPAddr)
+	srv3 := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+	})}
+	go srv3.Serve(ln)
+	defer srv3.Close()
+	target := fmt.Sprintf(":%d", addr.Port)
+	if code := healthCheckExit(target); code != 0 {
+		t.Errorf("normalized :port address (%s): exit = %d, want 0", target, code)
 	}
 }

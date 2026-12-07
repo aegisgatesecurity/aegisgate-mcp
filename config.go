@@ -68,33 +68,6 @@ type ServerConfigV2 struct {
 	TLSClientCAFile string // CA bundle for client certs (enables mTLS)
 	TLSMinVersion   string // "1.2" or "1.3" (default "1.2")
 
-	// ML threat detection (Char CNN-BiLSTM, v13 model).
-	// When enabled, the neural detector runs as L3 behind the regex
-	// scanner (L1) and ATLAS compliance (L2). It catches semantic attacks
-	// and evasion variants that regex cannot detect.
-	// Requires CGO_ENABLED=1 build; falls back to heuristic-only when
-	// CGO is disabled.
-	MLEnabled bool
-	// MLShadowMode logs predictions but never blocks. Use for 7-day
-	// calibration before enabling blocking.
-	MLShadowMode bool
-	// MLThreshold is the score above which content is classified as
-	// adversarial. Default: 0.50 (calibrated for 0% FPR).
-	MLThreshold float64
-	// MLModelPath is the path to the ONNX model file. If empty, uses
-	// the vendored model at ./models/threat_cnn_bilstm.onnx.
-	MLModelPath string
-
-	// ML inference throttle — prevents the standalone server from being
-	// used as a high-throughput ML detection API. When caps are hit, ML
-	// gracefully degrades to L1/L2 heuristics (detection is skipped, not
-	// blocked). This preserves the ML differentiator for single-server use
-	// while making AegisGate Platform the natural upgrade for org-wide ML.
-	// Set MLMaxPerMinute to 0 for unlimited (not recommended).
-	MLMaxPerMinute   int
-	MLMaxBurstPerSec int
-	MLMaxConcurrent  int
-
 	// Evasion detection (L2.5): detects common evasion techniques that
 	// bypass L1 regex scanning — encoding (base64, URL, unicode, HTML
 	// entities), splitting (zero-width chars, interleaving, word splitting),
@@ -134,13 +107,6 @@ func DefaultServerConfig() *ServerConfigV2 {
 		// Evasion detection enabled by default — catches encoded/obfuscated
 		// content that bypasses L1 regex scanning.
 		EvasionDetection: true,
-		// ML throttle defaults — single-server envelope.
-		// These are above normal interactive agent usage but cap
-		// automated/scaled workloads. Upgrade to AegisGate Platform
-		// for unlimited ML threat detection across all AI traffic.
-		MLMaxPerMinute:   100,
-		MLMaxBurstPerSec: 10,
-		MLMaxConcurrent:  4,
 	}
 }
 

@@ -383,12 +383,6 @@ func isJamoVT(b []byte) bool {
 	return b[0] == jamoLBase0 && (b[1]&0xFC) == jamoLBase1
 }
 
-func isHangulWithoutJamoT(b []byte) bool {
-	c, _ := utf8.DecodeRune(b)
-	c -= hangulBase
-	return c < jamoLVTCount && c%jamoTCount == 0
-}
-
 // decomposeHangul writes the decomposed Hangul to buf and returns the number
 // of bytes written.  len(buf) should be at least 9.
 func decomposeHangul(buf []byte, r rune) int {

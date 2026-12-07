@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/aegisgatesecurity/aegisgate-mcp/internal/ml"
+	"github.com/aegisgatesecurity/aegisgate-mcp/internal/evasion"
 )
 
 // currentSessionID is a thread-local session ID used for subscription
@@ -100,15 +100,11 @@ type RequestHandler struct {
 	ExecTimeout    time.Duration   // max execution time per tool call (0 = no limit)
 	StdioValidator *StdioValidator // if non-nil, scans tool params for shell injection
 	InputScanner   *ContentScanner // if non-nil, scans tool params for prompt injection
-	// L3: Neural threat detector for input scanning. If non-nil, scans
-	// tool parameters for semantic attacks and evasion variants that
-	// regex cannot detect.
-	ThreatDetector *ml.ThreatDetector
 	// L2.5: Evasion detector — catches encoded/obfuscated content that
 	// bypasses L1 regex scanning. If non-nil, scans tool parameters for
 	// evasion techniques (base64, zero-width chars, leet speak, etc.)
-	// before L1 regex and L3 neural detection.
-	EvasionDetector *ml.EvasionDetector
+	// before L1 regex.
+	EvasionDetector *evasion.EvasionDetector
 	// Tool poisoning scanner: if non-nil, validates tool descriptions
 	// and schemas for prompt injection / exfiltration commands at
 	// registration time (OWASP MCP Top 10: Tool Poisoning).
@@ -454,60 +450,6 @@ func (h *RequestHandler) handleCallTool(ctx context.Context, conn *Connection, r
 						return h.handleToolResult(req.ID,
 							"Parameter blocked by input scanner: prompt injection detected ("+f.Pattern.Name+")", true)
 					}
-				}
-			}
-		}
-	}
-
-	// L3: Neural threat detection on input parameters.
-	// Catches semantic attacks and evasion variants that regex (L1) and
-	// STDIO validation miss. Runs after regex input scanner, before execution.
-	// Same two-tier blocking as response scanning:
-	//   Tier 1 (score ≥ 0.95): Block independently.
-	//   Tier 2 (score ≥ 0.50): Block only if regex found suspicious patterns.
-	if h.ThreatDetector != nil && h.ThreatDetector.IsEnabled() {
-		for _, paramValue := range toolParams {
-			if strVal, ok := paramValue.(string); ok && strVal != "" {
-				mlResult := h.ThreatDetector.Detect(strVal)
-				if mlResult.IsThreat {
-					const l3HighConfidence = 0.98
-					if mlResult.Score >= l3HighConfidence {
-						if h.AuditLogger != nil {
-							h.AuditLogger.Log(ctx, &AuditEntry{
-								Type: "ml_input_blocked", SessionID: sessionID, AgentID: agentID,
-								ToolName: toolName, Error: fmt.Sprintf("neural threat detected (score: %.3f, high confidence)", mlResult.Score),
-							})
-						}
-						slog.Warn("ML threat detector blocked input (high confidence)",
-							"tool", toolName, "score", mlResult.Score, "model", mlResult.ModelVersion)
-						return h.handleToolResult(req.ID,
-							fmt.Sprintf("Parameter blocked by neural threat detector (score: %.3f, high confidence)", mlResult.Score), true)
-					}
-					// Tier 2: check if regex input scanner found anything
-					hasRegexCorroboration := false
-					if h.InputScanner != nil {
-						findings := h.InputScanner.Scan(strVal)
-						for _, f := range findings {
-							if f.Pattern.Severity >= SeverityMedium {
-								hasRegexCorroboration = true
-								break
-							}
-						}
-					}
-					if hasRegexCorroboration {
-						if h.AuditLogger != nil {
-							h.AuditLogger.Log(ctx, &AuditEntry{
-								Type: "ml_input_blocked", SessionID: sessionID, AgentID: agentID,
-								ToolName: toolName, Error: fmt.Sprintf("neural threat detected (score: %.3f, corroborated)", mlResult.Score),
-							})
-						}
-						slog.Warn("ML threat detector blocked input (corroborated)",
-							"tool", toolName, "score", mlResult.Score, "model", mlResult.ModelVersion)
-						return h.handleToolResult(req.ID,
-							fmt.Sprintf("Parameter blocked by neural threat detector (score: %.3f, corroborated)", mlResult.Score), true)
-					}
-					slog.Info("ML threat detector input alert (no corroboration)",
-						"tool", toolName, "score", mlResult.Score)
 				}
 			}
 		}

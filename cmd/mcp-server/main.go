@@ -106,12 +106,6 @@ func run(args []string) error {
 	// --- Test agent (for pentesting) ---
 	testAgent := fs.Bool("test-agent", getenvBool("MCP_TEST_AGENT", false), "Register a test agent for pentesting (restricted role, demo tools only)")
 
-	// ML threat detection (Char CNN-BiLSTM v13)
-	mlEnabled := fs.Bool("ml", getenvBool("MCP_ML_ENABLED", false), "Enable neural threat detection (L3, requires CGO build)")
-	mlShadow := fs.Bool("ml-shadow", getenvBool("MCP_ML_SHADOW", false), "ML shadow mode: log predictions but never block")
-	mlThreshold := fs.Float64("ml-threshold", getenvFloat("MCP_ML_THRESHOLD", 0.50), "ML threat score threshold (0.0-1.0)")
-	mlModelPath := fs.String("ml-model", getenv("MCP_ML_MODEL", ""), "Path to ONNX model file (empty = ./models/threat_cnn_bilstm.onnx)")
-
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -125,24 +119,7 @@ func run(args []string) error {
 		if target == "" {
 			target = getenv("MCP_HEALTH_ADDR", ":8082")
 		}
-		// Normalize: if address starts with ":", prepend localhost
-		if len(target) > 0 && target[0] == ':' {
-			target = "localhost" + target
-		}
-		url := "http://" + target + "/healthz"
-		client := &http.Client{Timeout: 3 * time.Second}
-		resp, err := client.Get(url)
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "health check failed: %v\n", err)
-			os.Exit(1)
-		}
-		defer resp.Body.Close()
-		if resp.StatusCode == http.StatusOK {
-			fmt.Println("healthy")
-			os.Exit(0)
-		}
-		fmt.Fprintf(os.Stderr, "health check: HTTP %d\n", resp.StatusCode)
-		os.Exit(1)
+		os.Exit(healthCheckExit(target))
 	}
 
 	// Start with defaults
@@ -179,10 +156,6 @@ func run(args []string) error {
 	cfg.TLSMinVersion = *tlsMinVer
 	cfg.DemoTools = *demoTools
 	cfg.TestAgent = *testAgent
-	cfg.MLEnabled = *mlEnabled
-	cfg.MLShadowMode = *mlShadow
-	cfg.MLThreshold = *mlThreshold
-	cfg.MLModelPath = *mlModelPath
 
 	// Transport mode and health endpoint are CLI-only (not in ServerConfigV2)
 	opts := &mcp.ServeOptions{
@@ -215,6 +188,31 @@ func loadConfigFile(cfg *mcp.ServerConfigV2, path string) error {
 		return fmt.Errorf("parse config file: %w", err)
 	}
 	return nil
+}
+
+// healthCheckExit performs the Docker HEALTHCHECK probe against the
+// health endpoint and returns the process exit code: 0 healthy, 1 not.
+// The target is the health endpoint address (":8082" style addresses
+// are normalized to localhost).
+func healthCheckExit(target string) int {
+	// Normalize: if address starts with ":", prepend localhost
+	if len(target) > 0 && target[0] == ':' {
+		target = "localhost" + target
+	}
+	url := "http://" + target + "/healthz"
+	client := &http.Client{Timeout: 3 * time.Second}
+	resp, err := client.Get(url)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "health check failed: %v\n", err)
+		return 1
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusOK {
+		fmt.Println("healthy")
+		return 0
+	}
+	fmt.Fprintf(os.Stderr, "health check: HTTP %d\n", resp.StatusCode)
+	return 1
 }
 
 func main() {
@@ -251,17 +249,6 @@ func getenvBool(key string, fallback bool) bool {
 			return fallback
 		}
 		return b
-	}
-	return fallback
-}
-
-func getenvFloat(key string, fallback float64) float64 {
-	if v := os.Getenv(key); v != "" {
-		f, err := strconv.ParseFloat(v, 64)
-		if err != nil {
-			return fallback
-		}
-		return f
 	}
 	return fallback
 }

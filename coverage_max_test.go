@@ -197,32 +197,7 @@ func TestCovMaxIsToolResultErrorNonCallToolResult(t *testing.T) {
 	}
 }
 
-// ============================================================
-// secured_server.go: MLThrottleStats / mlThrottleStatsMap
-// ============================================================
-
-func TestCovMaxMLThrottleStatsNilNoThrottle(t *testing.T) {
-	srv, _ := NewSecuredMCPServer(DefaultServerConfig())
-	if srv.MLThrottleStats() != nil {
-		t.Error("expected nil when no ML throttle configured")
-	}
-	if srv.mlThrottleStatsMap() != nil {
-		t.Error("expected nil map when no ML throttle configured")
-	}
-}
-
-// ============================================================
-// secured_server.go: ReloadMLModel without ML
-// ============================================================
-
-func TestCovMaxReloadMLModelNoDetector(t *testing.T) {
-	srv, _ := NewSecuredMCPServer(DefaultServerConfig())
-	err := srv.ReloadMLModel("")
-	if err == nil {
-		t.Error("expected error when ML detector is not enabled")
-	}
-}
-
+// secured_server.go: Stats without ML
 // ============================================================
 // secured_server.go: Stop
 // ============================================================
@@ -1251,21 +1226,6 @@ func TestCovMaxWrapWithSignatureVerificationNoSig(t *testing.T) {
 	resp := chain(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil || resp.Error != nil {
 		t.Fatalf("expected pass-through without signature: %v", resp)
-	}
-}
-
-// secured_server.go: NewSecuredMCPServer with ML config but no model
-func TestCovMaxNewSecuredMCPServerWithMLConfig(t *testing.T) {
-	cfg := DefaultServerConfig()
-	cfg.MLEnabled = true
-	cfg.MLThreshold = 0.85
-	cfg.MLModelPath = "/nonexistent/model.onnx"
-	srv, err := NewSecuredMCPServer(cfg)
-	if err != nil {
-		t.Fatalf("NewSecuredMCPServer with ML config: %v", err)
-	}
-	if srv == nil {
-		t.Fatal("expected non-nil server")
 	}
 }
 

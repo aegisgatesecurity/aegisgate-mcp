@@ -24,7 +24,6 @@
 //   - Functional resources and prompts with registration handlers
 //   - Tool poisoning detection (scans descriptions/schemas at registration time)
 //   - Streamable HTTP transport (MCP Spec 2025-06-18)
-//   - ML model hot-swap (reload model at runtime without restart)
 //
 // Go standard library only. No external dependencies. Air-gapped capable.
 //

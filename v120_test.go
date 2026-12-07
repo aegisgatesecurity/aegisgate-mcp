@@ -1179,27 +1179,6 @@ func TestServeWithOptionsHTTPIntegration(t *testing.T) {
 }
 
 // ============================================================
-// ReloadMLModel (error path — no CGO in non-CGO builds)
-// ============================================================
-
-func TestReloadMLModelNoCGO(t *testing.T) {
-	cfg := DefaultServerConfig()
-	cfg.DemoTools = false
-	srv, err := NewSecuredMCPServer(cfg)
-	if err != nil {
-		t.Fatalf("NewSecuredMCPServer failed: %v", err)
-	}
-
-	// In non-CGO builds, ReloadMLModel should return an error
-	// because the ML detector is not available.
-	err = srv.ReloadMLModel("/nonexistent/model.onnx")
-	// We expect an error either way (file not found or ML not enabled)
-	if err == nil {
-		t.Log("ReloadMLModel returned nil — ML may be available")
-	}
-}
-
-// ============================================================
 // handleReadResource with registered resource (covers error paths)
 // ============================================================
 

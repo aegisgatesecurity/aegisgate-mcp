@@ -1,7 +1,7 @@
 # AegisGate MCP - Release Workflow
 # ============================================================================
 # Triggers: tag push (v*) or manual dispatch
-# Jobs: build-lite → build-ml → sbom → build-container → sign-container → release
+# Jobs: build → sbom → build-container → sign-container → release
 # Signing: keyless (Sigstore/Fulcio + Rekor) via GitHub OIDC
 # SBOM: CycloneDX + SPDX via anchore/sbom-action
 # ============================================================================
@@ -32,10 +32,10 @@ env:
 
 jobs:
   # ========================================
-  # Build binaries — non-CGO (heuristic-only)
+  # Build binaries — pure Go, static (deterministic detection)
   # ========================================
-  build-lite:
-    name: Build Lite (${{ matrix.goarch }})
+  build:
+    name: Build (${{ matrix.goarch }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -52,7 +52,7 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: true
-      - name: Build binary
+      - name: Build binary (pure Go, static — ML withdrawn 2026-11-23)
         env:
           GOOS: ${{ matrix.goos }}
           GOARCH: ${{ matrix.goarch }}
@@ -79,61 +79,11 @@ jobs:
             mcp-server-${{ matrix.suffix }}.bundle
 
   # ========================================
-  # Build binary — CGO (ML-enabled)
-  # ========================================
-  build-ml:
-    name: Build ML (${{ matrix.goarch }})
-    strategy:
-      matrix:
-        include:
-          - goarch: amd64
-            runner: ubuntu-latest
-            suffix: linux-amd64-ml
-          - goarch: arm64
-            runner: ubuntu-24.04-arm
-            suffix: linux-arm64-ml
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-go@v7
-        with:
-          go-version: ${{ env.GO_VERSION }}
-          cache: true
-      - name: Build (CGO, ${{ matrix.goarch }})
-        env:
-          CGO_ENABLED: 1
-          GOARCH: ${{ matrix.goarch }}
-          CGO_CFLAGS: "-I${{ github.workspace }}/internal/onnxruntime_go"
-          CGO_LDFLAGS: "-L${{ github.workspace }}/lib/${{ matrix.goarch }} -lonnxruntime -ldl"
-          ONNXRUNTIME_SHARED_LIBRARY_PATH: ${{ github.workspace }}/lib/${{ matrix.goarch }}/libonnxruntime.so
-          LD_LIBRARY_PATH: ${{ github.workspace }}/lib/${{ matrix.goarch }}
-        run: |
-          VERSION=${{ github.event.inputs.version || github.ref_name }}
-          go build -ldflags "-s -w -X github.com/aegisgatesecurity/aegisgate-mcp.Version=${VERSION}" \
-            -o mcp-server-${{ matrix.suffix }} ./cmd/mcp-server/
-      - name: Generate SHA256 checksum
-        run: |
-          sha256sum mcp-server-${{ matrix.suffix }} > mcp-server-${{ matrix.suffix }}.sha256
-      - name: Set up Cosign
-        uses: sigstore/cosign-installer@v3
-      - name: Sign binary (keyless)
-        run: |
-          cosign sign-blob --yes --bundle mcp-server-${{ matrix.suffix }}.bundle mcp-server-${{ matrix.suffix }}
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: mcp-server-ml-${{ matrix.suffix }}
-          path: |
-            mcp-server-${{ matrix.suffix }}
-            mcp-server-${{ matrix.suffix }}.sha256
-            mcp-server-${{ matrix.suffix }}.bundle
-
-  # ========================================
   # SBOM — CycloneDX + SPDX
   # ========================================
   sbom:
     name: Generate SBOM
-    needs: [build-lite, build-ml]
+    needs: [build]
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -168,7 +118,7 @@ jobs:
   # ========================================
   build-container:
     name: Build & Sign Container
-    needs: [build-ml]
+    needs: [build]
     runs-on: ubuntu-latest
     permissions:
       packages: write
@@ -212,7 +162,6 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          target: ml
           push: true
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
@@ -316,7 +265,7 @@ jobs:
   # ========================================
   create-release:
     name: Create GitHub Release
-    needs: [build-lite, build-ml, sbom, build-container, sbom-attest]
+    needs: [build, sbom, build-container, sbom-attest]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -340,5 +289,4 @@ jobs:
           fail_on_unmatched_files: false
           files: |
             release/mcp-server-lite-*/*
-            release/mcp-server-ml-*/*
             release/sbom-files/*

@@ -5,5 +5,6 @@ go 1.27.4
 // Zero external module dependencies (no `require` directives).
 // All third-party code is vendored into internal/ — see NOTICE for details.
 // Runs air-gapped without network connectivity.
-// CGO_ENABLED=1: full neural detection (ONNX Runtime vendored in lib/).
-// CGO_ENABLED=0: heuristic-only fallback (no ONNX, pure Go).
+// Pure Go (CGO_ENABLED=0): deterministic detection only — neural ML
+// detection withdrawn 2026-11-23; vendored ONNX Runtime and cgo
+// bindings removed 2026-12-07 (see docs/ML-WITHDRAWN.md).

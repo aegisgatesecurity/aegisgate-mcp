@@ -10,11 +10,8 @@ agreement with the [Developer Certificate of Origin](https://developercertificat
 ## Build
 
 ```bash
-# Non-CGO (heuristic-only, static binary)
+# Pure Go (deterministic detection only, static binary)
 make build
-
-# CGO (full ML, requires libonnxruntime.so)
-make build-cgo
 ```
 
 ## Test

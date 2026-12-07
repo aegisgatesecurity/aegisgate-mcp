@@ -6,9 +6,8 @@
 // Provides text normalization functions to counter adversarial evasion
 // techniques: Unicode homoglyphs, l33t speak, and character-level spacing.
 //
-// This package is shared between the regex scanner (mcpsecurity) and the
-// ML character normalizer (internal/ml) to ensure both detection layers
-// process text through the same evasion-resistant pipeline.
+// This package is shared with the regex scanner (mcpsecurity) so both
+// detection layers process text through the same evasion-resistant pipeline.
 //
 // Parity: Unified with Platform, Rampart, and Scanner normalization.
 //
@@ -197,7 +196,7 @@ func NormalizeDespaced(input string) string {
 }
 
 // NormalizeText applies all IDEMPOTENT evasion-resistant normalizations.
-// This is safe to apply to all text before regex matching or ML inference:
+// This is safe to apply to all text before regex matching:
 //  1. Apply homoglyphs (Cyrillic/Greek/fullwidth → ASCII)
 //  2. Deobfuscate l33t speak (context-aware, preserves standalone numbers)
 //  3. Normalize despaced text (collapse char-level spacing)

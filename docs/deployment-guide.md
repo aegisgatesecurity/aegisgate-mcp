@@ -60,19 +60,17 @@ AegisGate MCP can be imported as a Go package and embedded directly in another a
 git clone https://github.com/aegisgate/mcp-security.git
 cd mcp-security
 
-# Build the binary (non-CGO: regex/heuristic detection, no ONNX) — recommended
+# Build the binary (pure Go: regex/heuristic detection, fully static)
 CGO_ENABLED=0 go build -o mcp-server ./cmd/mcp-server
-
-# Or build with CGO (neural detection withdrawn 2026-11-23; requires libonnxruntime.so)
-CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib -lonnxruntime" go build -o mcp-server ./cmd/mcp-server
 
 # Verify the binary
 ./mcp-server --version
 ```
 
-The non-CGO binary is fully static and has zero external runtime dependencies.
-The CGO binary requires `libonnxruntime.so` at runtime (vendored in `lib/`). Neural detection is withdrawn; only deterministic layers run.
-Both can be copied to any Linux/amd64 machine.
+The binary is fully static and has zero external runtime dependencies.
+(Neural ML detection was withdrawn 2026-11-23 and the vendored ONNX
+Runtime was removed 2026-12-07; only deterministic layers run.)
+It can be copied to any Linux/amd64 machine.
 
 ### Install the Binary
 
@@ -725,12 +723,8 @@ Air-gapped deployment is a common requirement in environments where the server o
 git clone https://github.com/aegisgate/mcp-security.git
 cd mcp-security
 
-# Option A: Non-CGO static binary (heuristic-only, no ONNX) — recommended
+# Static pure-Go binary (deterministic detection only — ML withdrawn 2026-11-23)
 CGO_ENABLED=0 go build -ldflags="-s -w" -o mcp-server ./cmd/mcp-server
-
-# Option B: CGO binary (ML withdrawn 2026-11-23; requires libonnxruntime.so at runtime)
-CGO_ENABLED=1 CGO_LDFLAGS="-L$(pwd)/lib -lonnxruntime" \
-  go build -ldflags="-s -w" -o mcp-server ./cmd/mcp-server
 
 # Verify the binary
 file mcp-server
@@ -739,13 +733,10 @@ file mcp-server
 ### Step 2 — Prepare the Deployment Bundle
 
 ```bash
-mkdir -p aegisgate-bundle/{bin,lib,models,certs,config}
+mkdir -p aegisgate-bundle/{bin,certs,config}
 
 # Copy binary
 cp mcp-server aegisgate-bundle/bin/
-
-# For CGO builds: copy shared library (ML model no longer shipped — ML withdrawn 2026-11-23)
-cp lib/libonnxruntime.so aegisgate-bundle/lib/
 
 # Copy certificates
 cp certs/ca.pem certs/server.pem certs/server.key aegisgate-bundle/certs/
