@@ -24,7 +24,7 @@ Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero exte
 [![Patent Pending](https://img.shields.io/badge/IP-Patent_Pending-8B5CF6?logo=uspto)](#ip-notice)
 [![Published Research](https://img.shields.io/badge/Research-SSRN_Published-003399?logo=elsevier)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7652138)
 [![Security Policy](https://img.shields.io/badge/security-RFC%209116-blue.svg)](./SECURITY.md)
-[![AegisGate Security on AI Lounge](https://lounge.ai/api/badge/jcolvin1056)](https://lounge.ai/@jcolvin1056)
+[![AegisGate Security on AI Lounge](.github/badges/ai-lounge.svg)](https://lounge.ai/@jcolvin1056)
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/aegisgatesecurity/aegisgate-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-Published-0066CC)](https://registry.modelcontextprotocol.io/#/servers/io.github.aegisgatesecurity/aegisgate-mcp)
