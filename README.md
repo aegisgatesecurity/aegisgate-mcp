@@ -1,4 +1,6 @@
 <!-- mcp-name: io.github.aegisgatesecurity/aegisgate-mcp -->
+<div align="center">
+
 # 🛡️ AegisGate MCP
 
 **Secure MCP server framework — 23 layers of defense, zero dependencies.**
@@ -7,23 +9,32 @@
 
 Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero external module dependencies
 
+[![GitHub stars](https://img.shields.io/github/stars/aegisgatesecurity/aegisgate-mcp?style=flat&logo=github&label=Star&color=FFD700&labelColor=181717&logoColor=FFD700)](https://github.com/aegisgatesecurity/aegisgate-mcp)
+**Found AegisGate useful? [Star the repo](https://github.com/aegisgatesecurity/aegisgate-mcp) ⭐ — it helps other teams discover AI security tooling.**
+
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go)](https://golang.org/)
 [![Version](https://img.shields.io/badge/Version-1.8.2-blue.svg)](#changelog)
 [![Coverage](https://img.shields.io/badge/Coverage-90%25%2B_per--package-brightgreen.svg)](#test-coverage)
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#overview)
+[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#what-is-aegisgate-mcp)
 [![Docker](https://img.shields.io/badge/Docker-Distroless_0_CVEs-blue.svg)](#docker)
 [![Arch](https://img.shields.io/badge/Arch-amd64%20%7C%20arm64-orange.svg)](#build)
 [![CI](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/ci.yml)
 [![Security](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/security.yml/badge.svg)](https://github.com/aegisgatesecurity/aegisgate-mcp/actions/workflows/security.yml)
 [![Patent Pending](https://img.shields.io/badge/IP-Patent_Pending-8B5CF6?logo=uspto)](#ip-notice)
 [![Published Research](https://img.shields.io/badge/Research-SSRN_Published-003399?logo=elsevier)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7652138)
+[![Security Policy](https://img.shields.io/badge/security-RFC%209116-blue.svg)](./SECURITY.md)
+[![AegisGate Security on AI Lounge](https://lounge.ai/api/badge/jcolvin1056)](https://lounge.ai/@jcolvin1056)
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/aegisgatesecurity/aegisgate-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-Published-0066CC)](https://registry.modelcontextprotocol.io/#/servers/io.github.aegisgatesecurity/aegisgate-mcp)
 [![Glama](https://glama.ai/mcp/servers/aegisgatesecurity/aegisgate-mcp/badges/score.svg)](https://glama.ai/mcp/servers/aegisgatesecurity/aegisgate-mcp)
 
 [Quick Start](#quick-start) · [Security Layers](#security-layers) · [RBAC](#rbac-roles) · [Architecture](#architecture) · [Protocol](#mcp-protocol-support) · [Docs](#documentation) · [Releases](https://github.com/aegisgatesecurity/aegisgate-mcp/releases)
+
+</div>
+
+> **We follow [GitHub's recommended security practices](https://securitylab.github.com/resources/five-easy-steps-to-secure-your-open-source-project/) for open source projects.** CodeQL scanning · Secret scanning with push protection · Dependabot alerts & security updates · Protected branches · RFC 9116 security policy · [Report a vulnerability →](./SECURITY.md)
 
 > **ML detection was withdrawn org-wide on 2026-11-23** ([docs/ML-WITHDRAWN.md](docs/ML-WITHDRAWN.md)) and the withdrawn code was fully excised on 2026-12-07: `internal/ml/`, the vendored ONNX Runtime (`lib/`, `internal/onnxruntime_go/`), and all `--ml*` flags / `MCP_ML_*` variables are **removed**. AegisGate MCP is deterministic-only: regex, evasion heuristics, NFKC normalization, and chain analysis.
 
@@ -64,7 +75,7 @@ breach.
 
 ---
 
-## Overview
+## What is AegisGate MCP?
 
 AegisGate MCP is a hardened, zero-dependency MCP server written in pure Go.
 It sits between AI agents and the tools they call, applying **23 layers of
@@ -848,27 +859,8 @@ traffic across your organization — including MCP, HTTP, A2A, and ACP.
 
 ---
 
-## License
-
-Apache-2.0. See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for attribution.
-
-## Security
-
-See [SECURITY.md](SECURITY.md) for vulnerability reporting.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). All commits must be signed off (`git commit -s`) per the DCO.
-
----
-
-## IP Notice
-
-AegisGate's core technologies are patent pending with the USPTO (Provisional App. Nos. 64/153,573–64/153,577, filed September 12, 2026; 64/174,824, filed October 12, 2026; and 64/180,722, filed October 20, 2026; and 64/184,057, filed October 26, 2026). Source code is © 2025-2026 AegisGate Security, LLC. Licensed under Apache 2.0.
-
----
-
 ## Trademark
+
 
 **AegisGate Security™** is a trademark of AegisGate Security, LLC, filed with the
 United States Patent and Trademark Office (USPTO). The mark was published for
@@ -888,8 +880,20 @@ written permission from AegisGate Security, LLC.
 
 Contact: legal@aegisgatesecurity.io
 
----
+## Open-Source License
 
-[🌐 AegisGate Security](https://aegisgatesecurity.io) · [💬 Discord](https://discord.gg/cvJ4QcY9B) · [✉️ support@aegisgatesecurity.io](mailto:support@aegisgatesecurity.io) · [𝕏 @aegisgate](https://x.com/aegisgate) · [📱 Telegram](https://t.me/+imsWrOY4QpcxYzIx) · [🐘 @aegisgate@mastodon.social](https://mastodon.social/@aegisgate)
+AegisGate MCP is **open-source software** released under the Apache 2.0 license — see [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for attribution. All features are free to use, self-host, and modify. Enterprise support is available by contacting sales@aegisgatesecurity.io.
 
-Made with 🖤 by AegisGate Security developers to secure the AI attack surface.
+| Edition | License | Features |
+|---------|---------|----------|
+| **Community** | Apache 2.0 | 23 security layers, 132 regex patterns, 4-tier RBAC, tamper-evident audit hash chain, zero external dependencies |
+
+### IP Notice
+
+AegisGate's core technologies are patent pending with the USPTO (Provisional App. Nos. 64/153,573–64/153,577, filed September 12, 2026; 64/174,824, filed October 12, 2026; and 64/180,722, filed October 20, 2026; and 64/184,057, filed October 26, 2026). Source code is © 2025-2026 AegisGate Security, LLC. Licensed under Apache 2.0.
+
+## Roadmap-Adjacent Notes
+
+- **Pattern growth is corpus-first:** detection patterns are added only with benign-corpus adjudication.
+- **Detection stays deterministic.** ML was withdrawn org-wide 2026-11-23 and the withdrawn code was fully excised 2026-12-07 — no model ships.
+- **On the roadmap:** SSE streaming and server notifications (see docs/v1.3.0-roadmap.md).
