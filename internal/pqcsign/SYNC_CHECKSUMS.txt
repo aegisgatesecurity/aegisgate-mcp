@@ -1,0 +1,12 @@
+# Canonical sha256 of platform pkg/pqcsign .go files (sorted by name).
+# Regenerate with scripts/pqcsign-sync.sh after syncing the vendored copy.
+# Consumed by internal/pqcsign/sync_guard_test.go — do not hand-edit.
+b6b363399629a3fef6a6e39e80007e62dc973c7271b91c1338e65e5f73e06b89  alg_ed25519_test.go
+8445a12290f67958b4b13eb35109e45e7c5710349c38d380441a3968404a3916  alg.go
+cd7fd4b0ed30b1ab66e910b060a3e7028baa11d5c34a30005959886fb56ddc39  ceremony.go
+877dda9e5ba669fab8a5c30bc497700aecb049a203b2b7a1082c7a015ef6fa91  coverage_lift_test.go
+c0f45f54e11fb490d08613b8730c01e40cd3d9c6d056c57da9a19ccc1ec53a62  doc.go
+8f5d61199164f9b87a50c5f5ae0d7194d46197c3f9703139467d1e2277840d37  envelope.go
+420bb47553e9d731e02b68e3d66698f3c5fbe8344ddade203ff1b24e70b43e92  keyset.go
+7c464b6227f538ed47c49033ecee66747ed24ff868bfd13188bd2ee70e0dc5b6  policy.go
+9398b50cf128f8a904c114f0e67ca0d73db8cd62e7d7d35e858594fcab88d74c  pqcsign_test.go
