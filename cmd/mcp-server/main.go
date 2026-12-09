@@ -92,7 +92,7 @@ func run(args []string) error {
 	tlsCert := fs.String("tls-cert", getenv("MCP_TLS_CERT", ""), "Server certificate file (PEM)")
 	tlsKey := fs.String("tls-key", getenv("MCP_TLS_KEY", ""), "Server private key file (PEM)")
 	tlsClientCA := fs.String("tls-client-ca", getenv("MCP_TLS_CLIENT_CA", ""), "CA bundle for client certs (enables mTLS)")
-	tlsMinVer := fs.String("tls-min-version", getenv("MCP_TLS_MIN_VERSION", "1.2"), "Minimum TLS version: 1.2 or 1.3")
+	tlsMinVer := fs.String("tls-min-version", getenv("MCP_TLS_MIN_VERSION", "1.3"), "Minimum TLS version: 1.3 (default) or 1.2 (legacy clients)")
 
 	// --- Health endpoint ---
 	healthAddr := fs.String("health-addr", getenv("MCP_HEALTH_ADDR", ""), "Health endpoint listen address (empty = disabled)")
