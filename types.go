@@ -176,12 +176,13 @@ func (e *ToolPoisoningError) Error() string {
 // --- JSON-RPC Structures ---
 
 type JSONRPCRequest struct {
-	JSONRPC   string          `json:"jsonrpc"`
-	Method    string          `json:"method"`
-	Params    json.RawMessage `json:"params,omitempty"`
-	ID        interface{}     `json:"id,omitempty"`
-	KeyID     string          `json:"keyId,omitempty"`     // AegisGate extension: identifies the signing key
-	Signature string          `json:"signature,omitempty"` // AegisGate extension: hex-encoded ECDSA P-256 signature (ASN.1 DER)
+	JSONRPC     string          `json:"jsonrpc"`
+	Method      string          `json:"method"`
+	Params      json.RawMessage `json:"params,omitempty"`
+	ID          interface{}     `json:"id,omitempty"`
+	KeyID       string          `json:"keyId,omitempty"`       // AegisGate extension: identifies the signing key
+	Signature   string          `json:"signature,omitempty"`   // AegisGate extension: hex-encoded ECDSA P-256 signature (ASN.1 DER)
+	PQCEnvelope json.RawMessage `json:"pqcEnvelope,omitempty"` // AegisGate extension: versioned PQC dual-signature envelope (Phase 5, surface 3); legacy servers ignore this field
 }
 
 type JSONRPCResponse struct {

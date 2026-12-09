@@ -17,6 +17,8 @@ import (
 	"net"
 	"sync"
 	"time"
+
+	"github.com/aegisgatesecurity/aegisgate-mcp/internal/pqcsign"
 )
 
 // p256 returns the P-256 curve. Centralised so that if we migrate to
@@ -224,11 +226,24 @@ func (a *AuthManager) markAuthed(connID, agentID string) {
 // Signature Verification (anti-forgery)
 // ============================================================
 
-// SignatureVerifier verifies MCP message signatures using ECDSA P-256.
+// SignatureVerifier verifies MCP message signatures using ECDSA P-256
+// (legacy field format) and, since PQC Phase 5, the versioned PQC
+// dual-signature envelope (internal/pqcsign) carried in the
+// pqcEnvelope request field.
 type SignatureVerifier struct {
 	trustedKeys map[string][]byte // keyID → public key bytes (SEC1)
 	mu          sync.RWMutex
 	enabled     bool
+	// keyset anchors the PQC envelope keys (ECDSA-P256 + ML-DSA-65
+	// legs). Extends the existing key flow; nil until SetKeySet is
+	// called (envelope requests fail closed while nil).
+	keyset *pqcsign.KeySet
+	// sunset is the envelope classical-acceptance policy; nil means
+	// DefaultSunsetPolicy at verify time.
+	sunset *pqcsign.SunsetPolicy
+	// now is the injectable clock (legacy-path wall-clock cutoff
+	// and envelope expiry checks). nil means time.Now.
+	now func() time.Time
 }
 
 // NewSignatureVerifier creates a new signature verifier.
@@ -246,18 +261,40 @@ func (v *SignatureVerifier) AddTrustedKey(keyID string, pubKeySEC1 []byte) {
 	v.trustedKeys[keyID] = pubKeySEC1
 }
 
-// VerifyRequest verifies the ECDSA P-256 signature on an MCP request.
+// VerifyRequest verifies the ECDSA P-256 signature (and, since PQC
+// Phase 5, the pqcEnvelope dual-signature) on an MCP request.
 // The signature covers the canonical JSON of the request with the
-// Signature and KeyID fields zeroed out. This prevents tampering with
-// the request body after signing.
+// Signature, KeyID and PQCEnvelope fields zeroed out. This
+// prevents tampering with the request body after signing.
 //
-// If signature verification is disabled, or if no KeyID/Signature is
-// present on the request, verification is skipped (returns nil). This
-// allows the server to interoperate with unsigned clients while
-// enforcing signatures for clients that provide them.
+// Verification semantics (design doc §3 surface 3, G2 window):
+//
+//   - pqcEnvelope present: STRICT dual verification. The envelope
+//     must verify against the anchored keyset (every leg, fail-closed
+//     — inherited from pqcsign.Verify) AND the legacy keyId/signature
+//     leg must be present and verify. Classical-only envelopes are
+//     accepted only when ISSUED at or before the sunset cutoff
+//     (issuance-date-keyed G2 rule).
+//
+//   - legacy keyId/signature only (every pre-Phase-5 SDK): kept
+//     VERIFYING through the dual-verify window (field SDKs must
+//     not break; MCP classical sunset 2027-06-30), then rejected
+//     by the wall-clock cutoff. The legacy format carries no
+//     issuance timestamp, so verification-date keying is the only
+//     option available to it (documented deviation; the envelope
+//     path is issuance-keyed). A deprecation warning is logged for
+//     every accepted classical-only request during the window.
+//
+// If signature verification is disabled, or if no KeyID/Signature
+// is present on the request, verification is skipped (returns nil).
+// This allows the server to interoperate with unsigned clients
+// while enforcing signatures for clients that provide them.
 func (v *SignatureVerifier) VerifyRequest(req *JSONRPCRequest, connAddr net.Addr) error {
 	if !v.Enabled() {
 		return nil
+	}
+	if len(req.PQCEnvelope) > 0 {
+		return v.verifyEnvelope(req, connAddr)
 	}
 	if req.KeyID == "" || req.Signature == "" {
 		// No signature present — skip verification.
@@ -265,6 +302,25 @@ func (v *SignatureVerifier) VerifyRequest(req *JSONRPCRequest, connAddr net.Addr
 		return nil
 	}
 
+	// PQC Phase 5: the legacy field format's wall-clock classical
+	// cutoff. Before the cutoff requests keep verifying (dual-verify
+	// window — SDKs in the field); after it they are rejected.
+	nowFn := v.clock()
+	if nowFn().After(ClassicalCutoff()) {
+		slog.Warn("signature rejected: classical-only request auth past cutoff",
+			"keyId", req.KeyID, "connAddr", connAddr, "cutoff", classicalCutoffISO)
+		return fmt.Errorf("classical-only request signatures retired %s — upgrade the SDK to PQC dual-signed requests (docs/mcp-pqc-migration.md)", classicalCutoffISO)
+	}
+	slog.Warn("classical-only request signature (deprecated) — PQ upgrade deadline "+classicalCutoffISO,
+		"keyId", req.KeyID, "connAddr", connAddr)
+
+	return v.verifyLegacyECDSA(req, connAddr)
+}
+
+// verifyLegacyECDSA performs the classical ECDSA P-256 field-format
+// verification of req (keyId + signature), shared by the classical-
+// only path and the dual-signed legacy leg.
+func (v *SignatureVerifier) verifyLegacyECDSA(req *JSONRPCRequest, connAddr net.Addr) error {
 	v.mu.RLock()
 	pubKeyBytes, ok := v.trustedKeys[req.KeyID]
 	v.mu.RUnlock()
@@ -320,6 +376,16 @@ func (v *SignatureVerifier) TrustedKeyCount() int {
 	v.mu.RLock()
 	defer v.mu.RUnlock()
 	return len(v.trustedKeys)
+}
+
+// clock returns the injected wall clock (or time.Now).
+func (v *SignatureVerifier) clock() func() time.Time {
+	v.mu.RLock()
+	defer v.mu.RUnlock()
+	if v.now == nil {
+		return time.Now
+	}
+	return v.now
 }
 
 // AuthMiddleware wraps a HandlerFunc with authentication checks.
@@ -399,16 +465,23 @@ func publicKeyFromSEC1(sec1 []byte) (*ecdsa.PublicKey, error) {
 }
 
 // canonicalRequestForSigning produces a canonical JSON representation
-// of the request with the Signature and KeyID fields zeroed out. This
-// is the byte sequence that the client must sign and the server must
-// verify. The canonical form ensures that semantically identical
-// requests produce identical signatures regardless of key ordering
-// or whitespace in the original JSON.
+// of the request with the Signature, KeyID, and PQCEnvelope fields
+// zeroed out. This is the byte sequence that the client must sign
+// and the server must verify. The canonical form ensures that
+// semantically identical requests produce identical signatures
+// regardless of key ordering or whitespace in the original JSON.
+//
+// Zeroing PQCEnvelope matters for dual-signed requests: the legacy
+// ECDSA Signature field must cover the same bytes on the signing
+// client, the new verifier, and pre-Phase-5 (downlevel) servers,
+// whose struct has no PQCEnvelope field at all — so the envelope
+// must never appear inside the canonical signed bytes.
 func canonicalRequestForSigning(req *JSONRPCRequest) ([]byte, error) {
 	// Make a shallow copy with signature fields zeroed
 	signed := *req
 	signed.KeyID = ""
 	signed.Signature = ""
+	signed.PQCEnvelope = nil
 
 	// Marshal with sorted keys for canonical form
 	data, err := json.Marshal(signed)
