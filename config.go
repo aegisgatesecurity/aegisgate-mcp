@@ -66,7 +66,7 @@ type ServerConfigV2 struct {
 	TLSCertFile     string // server certificate (PEM)
 	TLSKeyFile      string // server private key (PEM)
 	TLSClientCAFile string // CA bundle for client certs (enables mTLS)
-	TLSMinVersion   string // "1.2" or "1.3" (default "1.2")
+	TLSMinVersion   string // "1.3" (default — post-quantum hybrid X25519MLKEM768) or "1.2" (legacy-client escape hatch)
 
 	// Evasion detection (L2.5): detects common evasion techniques that
 	// bypass L1 regex scanning — encoding (base64, URL, unicode, HTML
@@ -155,11 +155,12 @@ func (c *ServerConfigV2) BuildTLSConfig() (*tls.Config, error) {
 		return nil, fmt.Errorf("load server cert/key: %w", err)
 	}
 
-	minVer := tls.VersionTLS12
+	// PQC Phase B: default min TLS 1.3 — the post-quantum hybrid
+	// X25519MLKEM768 key exchange is negotiated by default (Go 1.24+).
+	// "1.2" remains a supported explicit opt-in for legacy clients.
+	minVer := tls.VersionTLS13
 	switch c.TLSMinVersion {
-	case "1.3":
-		minVer = tls.VersionTLS13
-	case "1.2", "":
+	case "1.2":
 		minVer = tls.VersionTLS12
 	}
 

@@ -1123,14 +1123,14 @@ func TestBuildTLSConfigDefaultMinVersion(t *testing.T) {
 		TLSEnabled:  true,
 		TLSCertFile: certFile,
 		TLSKeyFile:  keyFile,
-		// TLSMinVersion empty → should default to 1.2
+		// TLSMinVersion empty → PQC Phase B: should default to 1.3
 	}
 	tlsCfg, err := cfg.BuildTLSConfig()
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if tlsCfg.MinVersion != tls.VersionTLS12 {
-		t.Error("empty min version should default to TLS 1.2")
+	if tlsCfg.MinVersion != tls.VersionTLS13 {
+		t.Error("empty min version should default to TLS 1.3 (PQC Phase B)")
 	}
 }
 
