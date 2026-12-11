@@ -1,4 +1,16 @@
 # Changelog
+## [1.10.0] - 2026-12-11 — MCP Guards Itself: Vendored Protocol-Class IOC Guard (iocguard)
+
+- **`internal/iocguard` — vendored MCP-protocol IOC subset + expiry-aware guard** (#95, 6da0a9b): the MCP/HTTP-protocol-class rows of the platform adjudicated bundle (`pkg/ioc/data/artex-adjudicated-2026-12-11.json`, platform main @ 302fc622, 2,224 adjudicated) vendored as a checksum-guarded copy — **350 rows** (hexstrike 329: 150 `@mcp.tool` names, 156 `@app.route` paths, agent-class/port/env/header rows; loop 18: 15 graphd protocol keys + `X-Loop-Tool-Token` + lease URIs; strix 3: `X-Strix-Workspace`/`X-Strix-Authorization` + billing route). Deterministic in-repo extraction (`ExtractSubset`), expiry-aware exact-match guard (expired rows ignored at check time).
+- **Monitor-first telemetry + `-ioc-enforce` (default OFF)** — server wiring: `handleCallTool` checks tool name + params; matches surface as monitor-severity `slog.Warn` + `ioc_detected` audit entry. Enforce mode (`IOCGuardEnforce` config / `-ioc-enforce` flag / `AEGISGATE_IOC_ENFORCE`, default OFF) denies only blocking-tier rows — medium rows are alert-only per the founder 2026-12-11 adjudication.
+- **pqcsign-mirrored sync guard** — `SYNC_CHECKSUMS.txt` + `sync_guard_test.go` fail on drift in either direction (byte-identical regeneration proof when the platform checkout is present); `scripts/iocguard-sync.sh` regeneration. Sync-tool writes 0600 (gosec G306).
+- **FP-proven benign corpus** — hexstrike tool name + loop protocol key + strix header/route detected; expired row ignored; benign standard MCP/JSON-RPC traffic unflagged; enforce blocks blocking-tier only. Corpus payloads use ~-relative paths (OPSEC local-path rule).
+- **Coverage work riding #95**: `platform_forwarder.go` 68.9% → 99.3% (root package 91.9% → 93.5%); **batch JSON-RPC session-header bug found and fixed** — batch requests containing an `initialize` item never surfaced the created session to the client (single-request path set `Mcp-Session-Id`, the batch path did not), leaving batch clients unable to authenticate subsequent requests; `streamable_http.go` 87.1% → 98.5% (9/9 packages ≥ 90%, root 95.0%).
+- **Go 1.27.4 → 1.27.5 CVE chain** (in #95): GO-2026-7051 (net/http) + GO-2026-7052 (http2), workflow Go pins bumped to 1.27.5.
+- **Post-release badge pass for v1.9.0** (#92, 163339a) — version badge, verified-claims row, platform table swept to 1.9.0.
+
+Gate: `CGO_ENABLED=0 go test -count=1 -cover ./...` green; per-package coverage gate: 9 packages checked, floor 90%, PASS; gofmt/go vet clean. 2 commits since v1.9.0.
+
 ## [1.9.0] - 2026-12-10 — 90% Coverage Floor, ML Excision, PQC TLS 1.3 + ML-DSA-65 Request Auth
 
 - **PQC Phase B — default TLS min 1.3** (#88, f6e5c74): hybrid X25519MLKEM768 negotiated by default; `--tls-min-version` / `MCP_TLS_MIN_VERSION` 1.2 escape hatch kept for legacy clients; regression guards for MLKEM768-only handshakes, escape-hatch 1.2 service, and default rejection of 1.2-only clients.
