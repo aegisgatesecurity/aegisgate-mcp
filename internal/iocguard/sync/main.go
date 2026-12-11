@@ -51,7 +51,7 @@ func Sync(bundlePath, pkgDir string) error {
 	}
 	out := iocguard.MustMarshal(sub)
 	dataPath := filepath.Join(pkgDir, iocguard.SubsetFile)
-	if err := os.WriteFile(dataPath, out, 0o644); err != nil {
+	if err := os.WriteFile(dataPath, out, 0o600); err != nil {
 		return fmt.Errorf("write subset: %w", err)
 	}
 
@@ -67,7 +67,7 @@ func Sync(bundlePath, pkgDir string) error {
 `, hex.EncodeToString(bundleSum[:]), iocguard.SourceBundlePath,
 		hex.EncodeToString(subSum[:]), iocguard.SubsetFile, sub.RowCount)
 	manifestPath := filepath.Join(pkgDir, manifestFile)
-	if err := os.WriteFile(manifestPath, []byte(manifest), 0o644); err != nil {
+	if err := os.WriteFile(manifestPath, []byte(manifest), 0o600); err != nil {
 		return fmt.Errorf("write manifest: %w", err)
 	}
 	fmt.Printf("wrote %s (%d rows: hexstrike=%d loop=%d strix=%d)\n",
