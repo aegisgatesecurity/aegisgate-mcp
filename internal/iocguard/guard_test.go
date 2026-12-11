@@ -179,14 +179,14 @@ var benignTraffic = []string{
 	`{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","clientInfo":{"name":"example-client","version":"1.0"},"capabilities":{}}}`,
 	`{"jsonrpc":"2.0","method":"notifications/initialized"}`,
 	`{"jsonrpc":"2.0","id":2,"method":"tools/list"}`,
-	`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read_file","arguments":{"path":"/home/user/notes.md"},"_meta":{"progressToken":17}}}`,
+	`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"read_file","arguments":{"path":"~/notes.md"},"_meta":{"progressToken":17}}}`,
 	`{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"search_code","arguments":{"query":"func main","glob":"*.go","max_results":25}}}`,
 	`{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"http_fetch","arguments":{"url":"https://api.example.com/v1/status","method":"GET"}}}`,
 	`{"jsonrpc":"2.0","id":6,"method":"prompts/get","params":{"name":"code_review","arguments":{"language":"go"}}}`,
-	`{"jsonrpc":"2.0","id":7,"method":"resources/read","params":{"uri":"file:///home/user/report.txt"}}`,
+	`{"jsonrpc":"2.0","id":7,"method":"resources/read","params":{"uri":"file://~/report.txt"}}`,
 	`{"jsonrpc":"2.0","id":8,"result":{"content":[{"type":"text","text":"done"}],"isError":false}}`,
 	`{"serverInfo":{"name":"example-mcp-server","version":"2.1.0"},"capabilities":{"tools":{},"prompts":{},"resources":{}}}`,
-	`{"env":{"PATH":"/usr/local/bin","HOME":"/home/user","PORT":"8080","DEBUG":"false","LOG_LEVEL":"info"}}`,
+	`{"env":{"PATH":"/usr/local/bin","HOME":"/Users/example","PORT":"8080","DEBUG":"false","LOG_LEVEL":"info"}}`,
 	`{"tool":"system_info","arguments":{"verbose":true,"timeout_ms":5000}}`,
 	`{"graph":{"nodes":[{"id":"n1","label":"service-a"},{"id":"n2","label":"service-b"}],"edges":[{"from":"n1","to":"n2"}],"version":3}}`,
 	`{"lease":{"id":"job-42","renew_at":"2026-12-12T00:00:00Z","state":"active"},"outputs":["build.log"]}`,
@@ -204,7 +204,7 @@ func TestBenignMCPTrafficNotFlagged(t *testing.T) {
 		}
 	}
 	for _, name := range []string{"read_file", "write_file", "search_code", "tools/list", "initialize", "ping"} {
-		if got := g.CheckToolCall(name, json.RawMessage(`{"path":"/home/user/data.csv"}`)); len(got) != 0 {
+		if got := g.CheckToolCall(name, json.RawMessage(`{"path":"~/data.csv"}`)); len(got) != 0 {
 			t.Fatalf("benign tool call %q flagged: %+v", name, got)
 		}
 	}
