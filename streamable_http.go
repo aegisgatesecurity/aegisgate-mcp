@@ -316,6 +316,7 @@ func (t *streamableHTTPTransport) handleMCP(w http.ResponseWriter, r *http.Reque
 		}
 		// Process each request through the handler chain
 		responses := make([]*JSONRPCResponse, 0, len(batch))
+		var batchInitSessionID string // session ID from an initialize item, surfaced via header
 		for i := range batch {
 			// Each request needs its own session validation
 			batchReq := &batch[i]
@@ -326,6 +327,9 @@ func (t *streamableHTTPTransport) handleMCP(w http.ResponseWriter, r *http.Reque
 			var batchSessionID string
 			if isInit {
 				sess := t.createSession()
+				if batchInitSessionID == "" {
+					batchInitSessionID = sess.id
+				}
 				bconn = sess.conn
 				batchSessionID = sess.id
 			} else {
@@ -351,6 +355,11 @@ func (t *streamableHTTPTransport) handleMCP(w http.ResponseWriter, r *http.Reque
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("MCP-Protocol-Version", ProtocolVersion)
+		if batchInitSessionID != "" {
+			// Mirror the single-request path: surface the session ID created
+			// by an initialize item so batch clients can use it afterwards.
+			w.Header().Set("Mcp-Session-Id", batchInitSessionID)
+		}
 		if len(responses) == 0 {
 			// All notifications — no response
 			w.WriteHeader(http.StatusAccepted)

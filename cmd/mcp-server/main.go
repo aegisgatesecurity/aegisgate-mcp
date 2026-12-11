@@ -102,6 +102,7 @@ func run(args []string) error {
 
 	// --- Demo tools ---
 	demoTools := fs.Bool("demo", getenvBool("MCP_DEMO_TOOLS", false), "Register demo tools (ping, system_info, echo)")
+	iocEnforce := fs.Bool("ioc-enforce", getenvBool("AEGISGATE_IOC_ENFORCE", false), "Enforce mode for the IOC protocol-marker guard (default off: monitor/telemetry only; when on, blocking-tier matches deny the tool call)")
 
 	// --- Test agent (for pentesting) ---
 	testAgent := fs.Bool("test-agent", getenvBool("MCP_TEST_AGENT", false), "Register a test agent for pentesting (restricted role, demo tools only)")
@@ -155,6 +156,7 @@ func run(args []string) error {
 	cfg.TLSClientCAFile = *tlsClientCA
 	cfg.TLSMinVersion = *tlsMinVer
 	cfg.DemoTools = *demoTools
+	cfg.IOCGuardEnforce = *iocEnforce
 	cfg.TestAgent = *testAgent
 
 	// Transport mode and health endpoint are CLI-only (not in ServerConfigV2)

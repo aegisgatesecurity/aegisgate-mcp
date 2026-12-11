@@ -1,0 +1,7 @@
+# Canonical checksums of the platform IOC bundle and the vendored
+# MCP-protocol-class subset. Regenerate with scripts/iocguard-sync.sh
+# (or go run ./internal/iocguard/sync). Consumed by
+# internal/iocguard/sync_guard_test.go — do not hand-edit.
+b18405a4cb4e2990f44dd8750a1910bfb8772d2dcac2adf3e285a88ed9d0d21a  platform-bundle  pkg/ioc/data/artex-adjudicated-2026-12-11.json
+0a0b80180d9e636e3d3b13364a01cd12235ceeb18624b76d6753073e2e5c9034  vendored-subset  data/mcp-protocol-subset-2026-12-11.json
+350  vendored-rows  total

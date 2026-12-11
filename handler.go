@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"github.com/aegisgatesecurity/aegisgate-mcp/internal/evasion"
+	"github.com/aegisgatesecurity/aegisgate-mcp/internal/iocguard"
 )
 
 // currentSessionID is a thread-local session ID used for subscription
@@ -109,6 +110,14 @@ type RequestHandler struct {
 	// and schemas for prompt injection / exfiltration commands at
 	// registration time (OWASP MCP Top 10: Tool Poisoning).
 	ToolPoisoningScanner *ContentScanner
+	// IOC protocol-marker guard (internal/iocguard): if non-nil, checks
+	// every tools/call (tool name + params) against the vendored
+	// MCP-protocol-class IOC subset. TELEMETRY-FIRST: matches surface
+	// as monitor-severity logs + "ioc_detected" audit entries; blocking
+	// only when the guard's enforce mode is on AND the row is
+	// blocking-tier (high severity — medium rows are alert-only by the
+	// founder 2026-12-11 adjudication).
+	IOCGuard *iocguard.Guard
 	// NotifyCallback is called when the server needs to push a
 	// notification to connected clients (e.g. tools/list_changed).
 	// If nil, notifications are silently dropped.
@@ -321,6 +330,34 @@ func (h *RequestHandler) handleCallTool(ctx context.Context, conn *Connection, r
 	if conn != nil && conn.Session != nil {
 		sessionID = conn.Session.ID
 		agentID = conn.Session.AgentID
+	}
+
+	// IOC protocol-marker guard (telemetry-first): monitor-severity log
+	// + audit entry on every match; blocks only in enforce mode AND on
+	// blocking-tier rows (behavioral P0 doctrine).
+	if h.IOCGuard != nil {
+		if matches := h.IOCGuard.CheckToolCall(toolName, req.Params); len(matches) > 0 {
+			top := matches[0]
+			if h.AuditLogger != nil {
+				h.AuditLogger.Log(ctx, &AuditEntry{
+					Type: "ioc_detected", SessionID: sessionID, AgentID: agentID,
+					ToolName: toolName,
+					Error:    top.Framework + "/" + top.IOCType + "/" + top.Severity + ": " + top.Value,
+				})
+			}
+			slog.Warn("ioc guard: adversary MCP/HTTP protocol marker in tool call",
+				"session_id", sessionID, "tool", toolName,
+				"framework", top.Framework, "ioc_type", top.IOCType,
+				"severity", top.Severity, "value", top.Value, "matches", len(matches))
+			if h.IOCGuard.Enforce() {
+				for _, m := range matches {
+					if m.BlockingTier() {
+						return h.handleToolResult(req.ID,
+							"Tool call denied: known adversary protocol marker ("+m.Framework+")", true)
+					}
+				}
+			}
+		}
 	}
 
 	// Authorize

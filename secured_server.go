@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/aegisgatesecurity/aegisgate-mcp/internal/evasion"
+	"github.com/aegisgatesecurity/aegisgate-mcp/internal/iocguard"
 )
 
 // SecuredMCPServer is the complete standalone MCP server with all security layers.
@@ -106,6 +107,20 @@ func NewSecuredMCPServer(cfg *ServerConfigV2) (*SecuredMCPServer, error) {
 		handler.EvasionDetector = evasionDetector
 		slog.Info("evasion detector enabled", "layer", "L2.5")
 	}
+
+	// IOC protocol-marker guard (vendored MCP-protocol-class subset of
+	// the platform adjudicated bundle). Telemetry-first: monitor logs +
+	// "ioc_detected" audit entries always; blocking only when
+	// cfg.IOCGuardEnforce is set (default off) and only on blocking-tier
+	// rows.
+	iocGuard, err := iocguard.Load()
+	if err != nil {
+		return nil, fmt.Errorf("failed to load IOC protocol-marker guard: %w", err)
+	}
+	iocGuard.SetEnforce(cfg.IOCGuardEnforce)
+	handler.IOCGuard = iocGuard
+	slog.Info("ioc protocol-marker guard enabled (vendored subset)",
+		"rows", iocGuard.RowCount(), "enforce", iocGuard.Enforce())
 
 	// Guardrails
 	guardrails := NewGuardrailMiddleware(cfg.ToGuardrailConfig(), handler.Registry)
