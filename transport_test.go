@@ -7,7 +7,9 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
+	"log/slog"
 	"net"
 	"net/http"
 	"os"
@@ -602,4 +604,393 @@ func loadConfigFileForTest(cfg *ServerConfigV2, path string) error {
 		return err
 	}
 	return json.Unmarshal(data, cfg)
+}
+
+// ============================================================
+// transport.go coverage: stdio frame dispatch legs, thread-local
+// wiring, and health-server error branches (Forge-W2 2026-12-11)
+// ============================================================
+
+// timeoutReadError is a net.Error reporting Timeout()==true, mimicking a
+// deadline-exceeded read on the stdin pipe.
+type timeoutReadError struct{}
+
+func (timeoutReadError) Error() string   { return "timeout waiting for frame" }
+func (timeoutReadError) Timeout() bool   { return true }
+func (timeoutReadError) Temporary() bool { return true }
+
+// failReader always fails Read with the configured error.
+type failReader struct{ err error }
+
+func (r *failReader) Read([]byte) (int, error) { return 0, r.err }
+
+// failWriter always fails Write with the configured error.
+type failWriter struct{ err error }
+
+func (w *failWriter) Write([]byte) (int, error) { return 0, w.err }
+
+// captureSlog records messages emitted through the default logger.
+type captureSlog struct {
+	mu   sync.Mutex
+	msgs []string
+}
+
+func (h *captureSlog) Enabled(context.Context, slog.Level) bool { return true }
+
+func (h *captureSlog) Handle(_ context.Context, r slog.Record) error {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.msgs = append(h.msgs, r.Message)
+	return nil
+}
+
+func (h *captureSlog) WithAttrs([]slog.Attr) slog.Handler { return h }
+func (h *captureSlog) WithGroup(string) slog.Handler      { return h }
+
+func (h *captureSlog) count(substr string) int {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	n := 0
+	for _, m := range h.msgs {
+		if strings.Contains(m, substr) {
+			n++
+		}
+	}
+	return n
+}
+
+// waitFor polls until substr appears in captured messages or timeout elapses.
+func (h *captureSlog) waitFor(substr string, timeout time.Duration) bool {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if h.count(substr) > 0 {
+			return true
+		}
+		time.Sleep(2 * time.Millisecond)
+	}
+	return h.count(substr) > 0
+}
+
+// captureLogs installs a test-scoped default slog handler and restores the
+// previous one at cleanup. The package has no t.Parallel tests, so the
+// global swap is race-free.
+func captureLogs(t *testing.T) *captureSlog {
+	t.Helper()
+	h := &captureSlog{}
+	prev := slog.Default()
+	slog.SetDefault(slog.New(h))
+	t.Cleanup(func() { slog.SetDefault(prev) })
+	return h
+}
+
+// TestStdioTransportEncoderFailure covers the encoder-failure legs: the
+// elicitation closure ("elicitation: failed to send request"), readLoop's
+// response-encode error, and run's "stdio transport error" log.
+func TestStdioTransportEncoderFailure(t *testing.T) {
+	logs := captureLogs(t)
+
+	var elicitErr error
+	writeErr := errors.New("pipe closed")
+
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			fn := currentElicitFn.Get()
+			if fn == nil {
+				t.Error("currentElicitFn not set by transport")
+				return nil
+			}
+			_, elicitErr = fn(&ElicitationParams{Message: "probe"})
+			return &JSONRPCResponse{JSONRPC: JSONRPCVersion, ID: req.ID, Result: map[string]interface{}{"ok": true}}
+		}),
+		encoder: json.NewEncoder(&failWriter{err: writeErr}),
+		decoder: json.NewDecoder(strings.NewReader(`{"jsonrpc":"2.0","method":"tools/list","id":1}` + "\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	// run always returns nil; the encode failure surfaces via the error log.
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	if elicitErr == nil || !strings.Contains(elicitErr.Error(), "elicitation: failed to send request") {
+		t.Errorf("elicitation error = %v, want it to contain %q", elicitErr, "elicitation: failed to send request")
+	}
+	if logs.count("stdio transport error") == 0 {
+		t.Error("expected 'stdio transport error' log after encode failure")
+	}
+}
+
+// TestStdioTransportTimeoutContinue covers readLoop's net.Error timeout
+// branch: a reader that always reports a timeout must spin the loop without
+// dispatching anything, and run must exit promptly on context cancellation.
+func TestStdioTransportTimeoutContinue(t *testing.T) {
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			t.Error("handler must not be called when stdin never delivers a frame")
+			return nil
+		}),
+		encoder: json.NewEncoder(io.Discard),
+		decoder: json.NewDecoder(&failReader{err: timeoutReadError{}}),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	done := make(chan error, 1)
+	go func() { done <- tr.run(ctx) }()
+
+	select {
+	case <-done:
+		t.Fatal("run returned before context cancellation; timeout-continue branch not exercised")
+	case <-time.After(100 * time.Millisecond):
+	}
+
+	cancel()
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatalf("run returned %v, want nil after cancellation", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("run did not return after context cancellation")
+	}
+}
+
+// TestStdioTransportElicitationMalformedResponse covers the elicitation
+// closure's decoder-error leg: a malformed frame on stdin makes the pending
+// elicitation fail with "elicitation: failed to read response".
+func TestStdioTransportElicitationMalformedResponse(t *testing.T) {
+	logs := captureLogs(t)
+
+	var elicitErr error
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			fn := currentElicitFn.Get()
+			if fn == nil {
+				t.Error("currentElicitFn not set by transport")
+				return nil
+			}
+			_, elicitErr = fn(&ElicitationParams{Message: "probe"})
+			return &JSONRPCResponse{JSONRPC: JSONRPCVersion, ID: req.ID}
+		}),
+		encoder: json.NewEncoder(io.Discard),
+		decoder: json.NewDecoder(strings.NewReader(`{"jsonrpc":"2.0","method":"tools/list","id":1}` + "\n!!!\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	if elicitErr == nil || !strings.Contains(elicitErr.Error(), "elicitation: failed to read response") {
+		t.Errorf("elicitation error = %v, want it to contain %q", elicitErr, "elicitation: failed to read response")
+	}
+	// The malformed frame poisons the decoder; readLoop exits on the sticky
+	// error and run logs it.
+	if logs.count("stdio transport error") == 0 {
+		t.Error("expected 'stdio transport error' log after malformed frame")
+	}
+}
+
+// TestStdioTransportElicitationErrorResponse covers parseElicitationResponse's
+// error leg: an error response frame must surface as the exact wrapped error.
+func TestStdioTransportElicitationErrorResponse(t *testing.T) {
+	var elicitErr error
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			fn := currentElicitFn.Get()
+			if fn == nil {
+				t.Error("currentElicitFn not set by transport")
+				return nil
+			}
+			_, elicitErr = fn(&ElicitationParams{Message: "probe"})
+			return &JSONRPCResponse{JSONRPC: JSONRPCVersion, ID: req.ID}
+		}),
+		encoder: json.NewEncoder(io.Discard),
+		decoder: json.NewDecoder(strings.NewReader(`{"jsonrpc":"2.0","method":"tools/list","id":1}` + "\n" +
+			`{"jsonrpc":"2.0","id":1,"error":{"code":-32000,"message":"client refused"}}` + "\n")),
+		conn: &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	want := "elicitation error: client refused (code -32000)"
+	if elicitErr == nil || elicitErr.Error() != want {
+		t.Errorf("elicitation error = %v, want %q", elicitErr, want)
+	}
+}
+
+// TestStdioTransportNotificationDelivery covers readLoop's notifyFn closure:
+// a handler that calls currentNotifyFn must see the notification written to
+// the transport's encoder before its own response.
+func TestStdioTransportNotificationDelivery(t *testing.T) {
+	var buf bytes.Buffer
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			fn := currentNotifyFn.Get()
+			if fn == nil {
+				t.Error("currentNotifyFn not set by transport")
+				return nil
+			}
+			fn("notifications/progress", map[string]interface{}{"progress": 50})
+			return &JSONRPCResponse{JSONRPC: JSONRPCVersion, ID: req.ID, Result: map[string]interface{}{"ok": true}}
+		}),
+		encoder: json.NewEncoder(&buf),
+		decoder: json.NewDecoder(strings.NewReader(`{"jsonrpc":"2.0","method":"tools/list","id":7}` + "\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+
+	dec := json.NewDecoder(&buf)
+	var note JSONRPCNotification
+	if err := dec.Decode(&note); err != nil {
+		t.Fatalf("decode notification: %v", err)
+	}
+	if note.Method != "notifications/progress" {
+		t.Errorf("notification method = %q, want notifications/progress", note.Method)
+	}
+	params, ok := note.Params.(map[string]interface{})
+	if !ok || params["progress"] != float64(50) {
+		t.Errorf("notification params = %v (%T), want progress=50", note.Params, note.Params)
+	}
+	var resp JSONRPCResponse
+	if err := dec.Decode(&resp); err != nil {
+		t.Fatalf("decode response: %v", err)
+	}
+	if resp.ID != float64(7) {
+		t.Errorf("response id = %v, want 7", resp.ID)
+	}
+}
+
+// TestStdioTransportBatchParseError covers readLoop's batch-unmarshal failure
+// leg: an unparseable batch must produce a parse-error response without
+// invoking the handler.
+func TestStdioTransportBatchParseError(t *testing.T) {
+	var buf bytes.Buffer
+	called := false
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			called = true
+			return nil
+		}),
+		encoder: json.NewEncoder(&buf),
+		decoder: json.NewDecoder(strings.NewReader("[1,2,3]\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	if called {
+		t.Error("handler must not be called for an unparseable batch")
+	}
+	var resp JSONRPCResponse
+	if err := json.NewDecoder(&buf).Decode(&resp); err != nil {
+		t.Fatalf("decode parse-error response: %v", err)
+	}
+	if resp.Error == nil || resp.Error.Code != ErrorParseError || !strings.Contains(resp.Error.Message, "batch parse error") {
+		t.Errorf("error response = %+v, want code %d with 'batch parse error' message", resp.Error, ErrorParseError)
+	}
+}
+
+// TestStdioTransportSingleParseError covers readLoop's single-request
+// unmarshal failure leg: a non-object frame must produce a parse-error
+// response without invoking the handler.
+func TestStdioTransportSingleParseError(t *testing.T) {
+	var buf bytes.Buffer
+	called := false
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			called = true
+			return nil
+		}),
+		encoder: json.NewEncoder(&buf),
+		decoder: json.NewDecoder(strings.NewReader("12345\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	if called {
+		t.Error("handler must not be called for an unparseable frame")
+	}
+	var resp JSONRPCResponse
+	if err := json.NewDecoder(&buf).Decode(&resp); err != nil {
+		t.Fatalf("decode parse-error response: %v", err)
+	}
+	if resp.Error == nil || resp.Error.Code != ErrorParseError || !strings.Contains(resp.Error.Message, "parse error") {
+		t.Errorf("error response = %+v, want code %d with 'parse error' message", resp.Error, ErrorParseError)
+	}
+}
+
+// TestStdioTransportNilResponseContinues covers readLoop's nil-response leg:
+// a handler returning nil (notification-style) must skip encoding and keep the
+// loop running until stdin closes.
+func TestStdioTransportNilResponseContinues(t *testing.T) {
+	var buf bytes.Buffer
+	tr := &stdioTransport{
+		handler: HandlerFunc(func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
+			return nil
+		}),
+		encoder: json.NewEncoder(&buf),
+		decoder: json.NewDecoder(strings.NewReader(`{"jsonrpc":"2.0","method":"notifications/initialized"}` + "\n")),
+		conn:    &Connection{ID: "stdio", Session: &Session{ID: "stdio"}},
+	}
+
+	if err := tr.run(context.Background()); err != nil {
+		t.Fatalf("run returned %v, want nil", err)
+	}
+	if buf.Len() != 0 {
+		t.Errorf("output buffer = %q, want empty when handler returns nil", buf.String())
+	}
+}
+
+// TestHealthServerStartListenFailure covers start()'s listener-error leg.
+func TestHealthServerStartListenFailure(t *testing.T) {
+	hs := newHealthServer("256.256.256.256:99999", nil)
+	err := hs.start(context.Background())
+	if err == nil {
+		t.Fatal("start with invalid address returned nil error")
+	}
+	if !strings.Contains(err.Error(), "health endpoint listen") {
+		t.Errorf("error = %v, want it to contain %q", err, "health endpoint listen")
+	}
+}
+
+// TestStartHealthListenerListenFailure covers startHealthListener's
+// listener-error leg.
+func TestStartHealthListenerListenFailure(t *testing.T) {
+	hs := newHealthServer("256.256.256.256:99999", nil)
+	ln, err := startHealthListener(hs)
+	if err == nil {
+		if ln != nil {
+			ln.Close()
+		}
+		t.Fatal("startHealthListener with invalid address returned nil error")
+	}
+	if ln != nil {
+		ln.Close()
+		t.Errorf("listener = %v, want nil on listen failure", ln)
+	}
+}
+
+// TestStartHealthListenerServeErrorLogging covers startHealthListener's
+// Serve-error log leg: closing the listener externally makes Accept fail with
+// a non-temporary error, which http.Server.Serve returns verbatim.
+func TestStartHealthListenerServeErrorLogging(t *testing.T) {
+	logs := captureLogs(t)
+	hs := newHealthServer("127.0.0.1:0", nil)
+	ln, err := startHealthListener(hs)
+	if err != nil {
+		t.Fatalf("startHealthListener: %v", err)
+	}
+	if err := ln.Close(); err != nil {
+		t.Fatalf("close listener: %v", err)
+	}
+	if !logs.waitFor("health endpoint error", 5*time.Second) {
+		t.Error("expected 'health endpoint error' log after listener close")
+	}
 }
