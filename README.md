@@ -14,7 +14,7 @@ Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero exte
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go)](https://golang.org/)
-[![Version](https://img.shields.io/badge/Version-1.9.0-blue.svg)](#changelog)
+[![Version](https://img.shields.io/badge/Version-1.10.0-blue.svg)](#changelog)
 [![Coverage](https://img.shields.io/badge/Coverage-90%25%2B_per--package-brightgreen.svg)](#test-coverage)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#what-is-aegisgate-mcp)
 [![Docker](https://img.shields.io/badge/Docker-Distroless_0_CVEs-blue.svg)](#docker)
@@ -94,7 +94,7 @@ dependencies so it can run air-gapped.
 
 | Claim | Where the receipt lives |
 |-------|------------------------|
-| **v1.9.0** | Tagged release; `CHANGELOG.md` |
+| **v1.10.0** | Tagged release; `CHANGELOG.md` |
 | **23 security layers** | Layer table below — each row names its source file |
 | **132 regex patterns** | `scanner.go` — `MustCompile` count (verified) |
 | **Zero module dependencies** | `go.mod` — no `require` directives; all third-party code vendored into `internal/` |
@@ -103,7 +103,7 @@ dependencies so it can run air-gapped.
 
 | | |
 |---|---|
-| **Version** | 1.9.0 |
+| **Version** | 1.10.0 |
 | **License** | Apache-2.0 |
 | **Go version** | 1.27+ |
 | **Module deps** | Zero (no `require` directives — all third-party code vendored) |
