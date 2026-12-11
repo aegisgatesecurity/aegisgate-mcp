@@ -1,0 +1,2954 @@
+{
+  "sourceBundle": "pkg/ioc/data/artex-adjudicated-2026-12-11.json",
+  "bundleId": "50dd8dc0-088a-48a7-a104-6dc048694cfd",
+  "bundleIssuedAt": "2026-12-11T14:44:55.964557266Z",
+  "extractionRule": "hexstrike: all rows of adjudication instance aegisgate-adjudicated-20261211-003 whose context mentions hexstrike (150 @mcp.tool protocol keys, 156 @app.route paths, agent-class/port/UA/env/header rows); loop: protocol_key/http_header/uri_string rows whose context cites the loop source repo (github.com/R3DRUN3/loop) — 15 graphd MCP protocol keys, X-Loop-Tool-Token, lease URIs; strix: protocol_key/http_header/uri_string rows whose context mentions strix but not nyxstrike (X-Strix-Workspace, X-Strix-Authorization, protocol-class URIs). Framework identification is by bundle context; type identification by iocType.",
+  "rowCount": 350,
+  "rows": [
+    {
+      "fingerprint": "81469677ae80a42b8efdc5067613fcdb44e1e93e34916ba57d767e5233c0180a",
+      "framework": "hexstrike",
+      "iocType": "env_var",
+      "severity": "medium",
+      "value": "DEBUG_MODE",
+      "context": "Env var enabling HexStrike server debug mode (hexstrike_server.py:6663) — generic token, corroborate with other HexStrike signals (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4c1acc9c6b00baca1cda171cfb0eae7404b0c1d9eb4c66a4600fec6ba19faf56",
+      "framework": "hexstrike",
+      "iocType": "env_var",
+      "severity": "high",
+      "value": "HEXSTRIKE_HOST",
+      "context": "Env var setting the HexStrike server host the MCP client connects to (hexstrike_mcp.py) — hexstrike-specific toggle (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "cff6e11eab75514fa8c691a5dca74d2260f3b47ffa4263e80a1d0c8a0739a8f8",
+      "framework": "hexstrike",
+      "iocType": "env_var",
+      "severity": "high",
+      "value": "HEXSTRIKE_PORT",
+      "context": "Env var setting the HexStrike Flask server port, default 8888 (hexstrike_server.py:98) — hexstrike-specific toggle, no legitimate host sets it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "988d3db6dbf72fb1b888ace74ff6ac7857409cfc4d369990f2d1269232657505",
+      "framework": "hexstrike",
+      "iocType": "file_path",
+      "severity": "high",
+      "value": "hexstrike_mcp.py",
+      "context": "HexStrike FastMCP client module path (repo root, registers 150+ @mcp.tool tools) — hexstrike repo-internal path, no legit traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f406d8f0ffb906ed46cbbbafc08f0fd98ee5925fbaf22f23cfe2d0f940d7b036",
+      "framework": "hexstrike",
+      "iocType": "file_path",
+      "severity": "high",
+      "value": "hexstrike_server.py",
+      "context": "HexStrike Flask server module path (repo root, 156 REST routes on :8888) — hexstrike repo-internal path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5cd3efde5bfddb9c2c375ed713e3fb503f09179ae5352c5f0ecdee0f78b94a1c",
+      "framework": "hexstrike",
+      "iocType": "http_header",
+      "severity": "high",
+      "value": "User-Agent: HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)",
+      "context": "Verbatim User-Agent sent by HexStrike's HTTP testing framework (hexstrike_server.py:13287) — hexstrike-branded UA string, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "fd0bdd73ce542ae6e9d05c6c76d7e2d60ab7ed6a568a76057278ab80a8dd0e25",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "advanced_payload_generation",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "007cea8800614a4fe63db6d2a01f5fb26efb00d84e12ef4db0d64aa89d8259ad",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ai_generate_attack_suite",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "bd5e5545380db7c13e282526beb7cf7d999b04bfa7bb67177db401de852b0f5c",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ai_generate_payload",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "468cd3f2be47c88cb8a6e40cf8bff74abae55b947c87f4a0456d81df220e2bc6",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ai_reconnaissance_workflow",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "af7ba0ada7700628131b69b7a4f48336951ba115cdb2c190e15d8d230094e75a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ai_test_payload",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6067d2754e7fe778f9bdebffbb3d519386de1dd8b0c7b5e27482514bd587cf84",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ai_vulnerability_assessment",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "53c7c0a355454982c10113ad2518d76c178f9aef6e8366d7098c6831e207b6b6",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "amass_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared amass-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0462ee1d76e129b540758e28f6fe47730293d9ae555ad6033bb030d555e97c63",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "analyze_target_intelligence",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "0fb83f16e69d3936f04da9713f3a7aa1c034dc2349e9657011ac222e9bec20d7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "anew_data_processing",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "10a0f3b9e5dfdf7074952179ded8ec099bbd762397fa7e538a6b14da6904f294",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "angr_symbolic_execution",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c845e6c176126d9e940e4aac966dd3bb0f752cf81c76385885941d3a30e47c71",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "api_fuzzer",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "92714805c5abd1fead25042a748c3d45f6ab01c5f199dc6a7ce9923d689021fa",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "api_schema_analyzer",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f91df2f7ebc9fe47a28dd0536967487ed39a4148a68a1fc7395c5a597e6d2c25",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "arjun_parameter_discovery",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared arjun-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "66c9b3d05d88ecb1872db5cc26803d52d39177ceaf9ad0c20044984d019b1b5e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "arjun_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared arjun-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "e8a5e0238a302c6f2397a59bcaa5f568b7b48a00189cd22b5a0c89e00d4882af",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "arp_scan_discovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "96c1002350e0dbf4b9cbe0f607d11ee5e629d652514e8965e26c3b38713ebf88",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "autorecon_comprehensive",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared autorecon-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0d889e61591a52dd1c813085b064380eed5d8e5bef6eaf20c02bf1e7c788e272",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "autorecon_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared autorecon-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "052d244a988a380f72da0cc18cc1e8b7fb117c25220e50212abbba4acc51dce2",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "binwalk_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "8bbb83d7e9c4abba6f645698b10c67011b246c0f291ac1af1263b5a0f4dc6771",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "browser_agent_inspect",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7f4eaa504ea91c81836e6da89c8e9ef8aec1efaff30707e8929b96ed9a22fe45",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_authentication_bypass_testing",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5c4d2fe2a475739e199d6de089bf00daee2a955c3b44362395de500825a9d1a4",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_business_logic_testing",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "1b6faf1b6a677e9d54a552e9e29b9f2055b3a020cf4985a25d99b9d159278b29",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_comprehensive_assessment",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "bf76a4392215340a5699084df8f3a1f4cc7a0e618f32f92d23c3227c7ba367db",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_file_upload_testing",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7a9d5f47537e2f646a2d81d22e58b314309fecf1e72181aae0ae1dafe2980c03",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_osint_gathering",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "01620be92dbaf83d12ffb91d2acde120e3f9b78a9e07a27067db63e245a0fde1",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_reconnaissance_workflow",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d7875a744e1c91f6b77ceac080bf3d1c10400b02ffb6ebcbb7d50028ae501cc9",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "bugbounty_vulnerability_hunting",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "78f79887a4644409e62b6753616d44787e568adf675e6d3f53f221d8d5f14214",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "burpsuite_alternative_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9951666361872a2e83f98f2567fa1738f564c84ddeb02e20b68eb996e370e0fd",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "burpsuite_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "2731f884186cee7a56bd367ba57f2472c2f3154bff8668126e7aa2a8901345d8",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "checkov_iac_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared checkov-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "651bb367c4e2227c014ee4967b960bc1868dd3b03789d374dbdb0cea6b7299eb",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "checksec_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "fad6873f9278d972c6e073cde3404621efbfdce2d6d3a44208cc386a03b7cccd",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "clair_vulnerability_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared clair-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1c1adc471f1fbd67a0e38a6a304dfacd13db8e001045733dff065a72547b50d5",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "clear_cache",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "1aa1e5821636d4d1c36bc8f2e9dc33f4f3404d8ace8324e2acdec1115ac60d8b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "cloudmapper_analysis",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared cloudmapper-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6fb8d1f40947c173e2a911183e98d5a737abf66c087904f34316eac3342555e3",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "comprehensive_api_audit",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "13881dd90f18ea6d14589d238b1b4c439f10cd44d7a7bc9fa401731d864ef045",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "correlate_threat_intelligence",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "aa16ed9dcf56bb72859721d294484d77f638d36f878b349d4d50c2a64480f9d6",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "create_attack_chain_ai",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "025edef270f8f292280ce7a5f7046fa1c3f706a746e8b66b405362ef25829d99",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "create_file",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9818f4fff1484303c452af2028c89dc6c4993d2a512a8279da1fc7cf4e0e7375",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "create_scan_summary",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3a544fa472109dd1c4f21eadeb9b89f429f3292d063d77d55f08b998f95a43f7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "create_vulnerability_report",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b553e432e6b235122d4fc5184c74954ce7c1a2191515f9b82ae52445f6212adc",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "dalfox_xss_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "46ef4301f655e8c3c27304c29b7fe96c46b91b6a6805dfa4b5bd28e36abbab29",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "delete_file",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "38b7718203f8ff9c958f65f0872dc3b907e4c39b323d2fdf8d555839c9ef714c",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "detect_technologies_ai",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "dc7f74d7c4a37c51681429c885f0ecc229b73c95464f051d93e56c7efbb8fb5e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "dirb_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared dirb-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "e9e15e06deea77896d383688cdddc814aed0dd0af3a2ba038316dccf15413ff7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "dirsearch_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "432ca6fde073ffa05578d9f0e5136d6c27523eedc825d02ab4dd2141ae638358",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "discover_attack_chains",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "8b49ef6a1056a9f6ca4ae5b94b2b3b19228538edf782ad8cf6f0ab99f5dd5b13",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "display_system_metrics",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "69e40b5f7abcdc9e6e73ca88265fa67c97ddd5d52479ddbbeb1d659831c2f2ab",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "dnsenum_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6f998fdda6533985325542ccd1b38b17f5ad0d176570bd8a4b06a2b724562a8a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "docker_bench_security_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "38639cbe5a17b68435381e443002b5317bcd158caab9ecaf6c3d937c761c7ad8",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "dotdotpwn_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "cd2975e7e5dbe5e274bdf5709a177bd4ded3b161775c02c75bb3f5e252ff792a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "enum4linux_ng_advanced",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared enum4linux-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "e3b8a7d38ad059e5572acfa56bbcc0cb752382807b8bb2821272ddac4933864e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "enum4linux_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared enum4linux-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7e649fa7e6eb1e853a69f838b6e0ea4084e2168f2fbcd7bb57f77d63c33cef18",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "error_handling_statistics",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6aa4ebec82a01749e66b27487a09731c4818b18f0961d7520fb003cbf33c066c",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "execute_command",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "46c81c79ef62822400bba8ce73b76b1af41dda56b46f68d931c3bb0c650dbda6",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "execute_python_script",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b50468e1294c57a1a6d9ee1c2a6b6f5fa7b4de76684aaa3bc7641ebfa51dfc21",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "exiftool_extract",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "922d82b98c6a870b7095e2fdee3bbdd33876fc78f003167d2c9965aae33a67b7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "falco_runtime_monitoring",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared falco-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7d7987159a692e6d78a4962203b3b27e4293460bb4064b8ed79181bc3d29f149",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "feroxbuster_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5c35eec59709bcf444b3ff865acd254f89c354941499ea19da3263b336d06069",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "ffuf_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared ffuf-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "66b391dab73955b534bb0dc65f33bdda317c89bb6fdd623f021130a141c46ae7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "fierce_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "eca9c53ce3cb1e6f1fa84641724c962d0c2071aec9e40b0f9a8737cad00d8b51",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "foremost_carving",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5c44c7c09b0ee03ea98f292888be1d887926102cf560351d144291d97bb3735a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "format_tool_output_visual",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "54b15267177d76030e24ddcd06c330752702286451c9b12865dfe2067eaf661a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "gau_discovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7ba88cd8d40ec9fb437d06141332d634bf196f1438429e5e136b6dded81f4013",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "gdb_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3b75a32a937778d0ccab24d3bf0aa266d8ef5a52a0e34aad75e130295dfee177",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "gdb_peda_debug",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6486f1ed00bf311c6f6d10db719542ec64f316e1b0b6bb624166eb1c550953a0",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "generate_exploit_from_cve",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e184110f4fecff398373d5e6af0ec212fcabdf31759cca958db3df57aef0978d",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "generate_payload",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "bea8d0e7d09f2a86f4fc71994616dbc4b40ed5d7c63709d88bace87f13dbd2e0",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_cache_stats",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "aa780e704c3d09a52f84ed4b87bbd22a6a6ff21c4a5b0872c5fad58bd748de5a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_live_dashboard",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f9a9ef0e0c025ce14965f2f8462b0c7b4f8745928055fb9875ab8af551710de3",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_process_dashboard",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b0dd3650c7cf8f69295a0b45f2430e5e687f990af895cf88e53f578bac85e0c8",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_process_status",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6944a1d410e127af20708693967dfa0fab9291c19ac21780cc5e34b352e356ed",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_telemetry",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "673f1c3e6203d3352f033c098c87f42b73137cb1e52f67f3057252bddf287b2c",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ghidra_analysis",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "1ea1b5ce2a32d1699a650b3aa03f40baf591bc2d83b6be2ad73d0608cbf4a0d4",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "gobuster_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared gobuster-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "fe073f6305052eee83aa36d327ef466118ce6ceead9a3f65dc307709c0f3e3e8",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "graphql_scanner",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d50532f47a1dedbaa5bc2f9c565e20b72fc34205c55401547a1972d20cb78ffc",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "hakrawler_crawl",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "549291d3ec35476aa9c8f848f22309663c78ca01a345fad5f6f669a34242db6b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "hashcat_crack",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared hashcat-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "f86e58ce8b360e3769f6c2e2d2a450ade881d3599f557b1491584fba0164e832",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "hashpump_attack",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c32992c81e55d6f1fb6a62a7039aee82f973b0525fe7063820abc3a048732104",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "http_framework_test",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9c4ab2ac24c34233a2e21304c5833ee51c31d51bc2641fa7ce6f2ca2ba221b84",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "http_intruder",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "db1500b5b365b81d991a551ecc220f8080565628415007f85756f82c0271336b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "http_repeater",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "581f7112eb107845c6f97cce99dffce303b2e2a9f9179651a0d9c149952ca760",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "http_set_rules",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d891e40326add0d6469ef6eda60881632388302018a8bf0fe0fd0ba0912c0bb7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "http_set_scope",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ae08c92c59d79e37dcd03cbf437ffbde79b8b667ccf5fc472dbb2c81a65a45ed",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "httpx_probe",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared httpx-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "60f5ca7c5ff6b1e2b68901a1302af6e27fb05eedc142fd87080f68e92bf1fe10",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "hydra_attack",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared hydra-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "33757d4af856d48dbb86b2056dbe7e950f6f5453a593e3fa2c76592d937da0eb",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "install_python_package",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "26940f7f6b3392bb071017c37d1fd3aa5b96404cd462c35abe4107c0f5c769cc",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "intelligent_smart_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9a0fcb9b30d98089ca6826923f40d05f1c43f4a676c72d839b374877f8015e81",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "jaeles_vulnerability_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "289dcbaec1f75dcf5608c205235a212b109804451a7fea3c7bb10c09c2d341ac",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "john_crack",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared john-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "f2d5c3e0fdc6acfba532867189d091d4a5897e3ae11563e206d63ae2789ec4d5",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "jwt_analyzer",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "053942253e3d6ea84fee3da655f4c4442811cf8099a6d780a5163b2eafd59b4e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "katana_crawl",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "cd7cdf2423330eec7584f129230692ca2f7d0dc1c47bdf6eb21e111bff3460e9",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "kube_bench_cis",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared kube-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4379d5c64f4b0812560ba1d103894c11c9723e0b6745e7550317b335b986a472",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "kube_hunter_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared kube-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6b16b3eb1ac516ea549df7f7eb89e4a5d777586c4c9bd89f825b92b719274a58",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "libc_database_lookup",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5cd02d9ae77a47e73a90782f5dd52810e4c40eeff5b626708560cc7a64008095",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "list_active_processes",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b31689291171a9a6f186696d0bec36b0d9b5cc051f5ab8550e16503ca89348a7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "list_files",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "0e429c0a6cf5e40052068162370650b334715201c238232b11f6410aa21c972d",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "masscan_high_speed",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared masscan-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1f0d3db1d4bad4232d582ed6ede5dc2fc92cb6aca58af2317eab16bde3eeea84",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "metasploit_run",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared metasploit-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a7c95fa2b814d64a3e503cddfaf677cde1ca8399134d9a3b040ca9f3ba8a8cfb",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "modify_file",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "26c747389819cce77dea27d9803d5f2d69768443b83185cb99c101dc7a3f9dba",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "monitor_cve_feeds",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5b13f45014e50c6f4fb1d9ef1bb542daf40b784b0142f56183c82c2c011ac80e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "msfvenom_generate",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e63b65d6046244e5620a9c345c30fcf32475fb51f4507e014c146ac95749914f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "nbtscan_netbios",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7e13267d1ad8f92a6be64bd8fa63c84d819ec1e9ebe855a3b5124ee1cb595a1f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "netexec_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared netexec-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "36ad3955b35fe393e739fbf10c286b2454c07a4132be3415e2c654ec0191365b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "nikto_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared nikto-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "70356182fc63e4dc9bf89ed36a260645bd56c24b5f38c3f5158894abd366903f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "nmap_advanced_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared nmap-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c9cedbde013b81e010ecf92379fc21cba62f88e74df34a328996d0a5b0bce7b2",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "nmap_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared nmap-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6d489593306746be5566d303443281de4bffb78ee93b84c2866c928b1c89eab0",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "nuclei_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared nuclei-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "cf6110787fc8632a72da3f2b31d3dc5e23219b155ae7d28ac83ce930aee8d83e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "objdump_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "837bb2cea557e993b1cfea02d593e7f79ae4a341751b726549fdb8c95b905c1c",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "one_gadget_search",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b212ede28a872853dcab34eafb05b4bfee59cf7d3736844e4283c336e89a91e4",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "optimize_tool_parameters_ai",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e4b8085eafb7d61a13f118e7d44fd2929dcbe461ea0e94e1e78504b9b7cc0e18",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "pacu_exploitation",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared pacu-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1e8d38b92cab13b4bf590537a3a227f80ce45958675211bda7059771a21ad112",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "paramspider_discovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "904efc7903d814a491c420806183ef0a68215067bb0f7c5250586e5fe367eec3",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "paramspider_mining",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c12d456610495ba67e0a56c943f2a1ba89fd8d26b77dc54fd62b6e7e4b726ff6",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "pause_process",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7a1ae3a665c981321560dc73a128f7b9bf5eb6129d61c2fec68966d778804125",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "prowler_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared prowler-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ce2bdef4f1f5c58b39482290a48c695a59fad23fa821b206fbc8ce20fc95c3b9",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "pwninit_setup",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "313ffa13741e944b3f6e6a93ad925b470a9f2b141c9c8216a7332c01af68182b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "pwntools_exploit",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6f30cb2dc4ec5bd8e118b226bd3e6d9a52926b1a84860ad0227fad91e0bc596b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "qsreplace_parameter_replacement",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9692a486576c41f8338897f6f76bf37cb6a82e0147360eeace21429ca9bee8c7",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "radare2_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "392f6e22652f071c4b4474b72f310c5483df865e0e5679b4e0b096dc7177e71d",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "research_zero_day_opportunities",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c7df4218798a23ed33c960f5d44582a1f440d0316e3fb11dd51fbf2ab7a9195d",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "responder_credential_harvest",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ab9a164b572a4d48a68f4d5d49789cf1b21fa748246c404adff63d65a9bba378",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "resume_process",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "324fce6376b9df215d7fd441ef2dd87777cb2ea6ff2d65dca69674a9ad3fafb2",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ropgadget_search",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "bf5ce6a53135adec5b4eb92c2f9ef803ad9c231d499bdf5b8de54a86826d0b9b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "ropper_gadget_search",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d07bb9ba4caa8796aa56212324b2a7599d5163a1d8be6c5ba2a879a52eaabbae",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "rpcclient_enumeration",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "8d4d2de064ddd510f859fd45b942dabda5eb0213b00a8f320264a3756feb01cd",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "rustscan_fast_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared rustscan-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "b69cbeb069bd55fb64e1ae69f04c67ef677fd5d7ff1d91156d1162ed1e996142",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "scout_suite_assessment",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared scout-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "879998d198907eb24ced55d248724da30c378ed9b735121d05e0274089611875",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "select_optimal_tools_ai",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e6aebadc2becad3ea9365bb57199aa8c954767e2981e72832695c15cc6e0d32f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "server_health",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "149038c18fc493ef966144250b75071ac71f349f45a9f9a02abc3d0ddf5d772e",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "smbmap_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared smbmap-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c7cfaac6d5cb4e3dda503be6f7e966a70c7ef72f414934b5e4caace049dc2a2d",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "sqlmap_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared sqlmap-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "50c47bcd390a6f81afbe04fbda291b82b2cdf765e1513ef1567fdfe21dafd385",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "steghide_analysis",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c3ca88d2ab48cce9351d90151d1c47040d9566959016bf2935be70268a2a0c4a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "strings_extract",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b94de8e3b88044b0708fbc5de7965a93cae8720a7d5de20c6811117466a292e4",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "subfinder_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared subfinder-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a601113cf5bbe09b668d477bf0256d7d35f0388d335be33acee8d9797f7ce825",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "terminate_process",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "1088527d65e3e1245f201469a51a8c12693bb0ed912273cd222c6d3521f4264a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "terrascan_iac_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared terrascan-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "62db5167ac9fcd0d34893c2abcc8709b2347472a7d93fdcf20c382ff7639a44b",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "test_error_recovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "834ebdf1e2a4e879ffa09126da4923a6d1d356fab96023d2cbefe917c1d93410",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "threat_hunting_assistant",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "87c7cbad5ce341660353d4d23227639cdafdfaa453cc395d3a1ddcaaee39336f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "trivy_scan",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared trivy-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8d550448a26c11a7d16ddff0a5458fb6286e3cdf2de347790b55f816af27691f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "uro_url_filtering",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "8e61ba139321778dd68217e07f472e34bf724ff1009f8d28c3c19bc6a68ecd16",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "volatility3_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a13fec98c97270cc10014c72b57dc14d48c4be946a526ebac715406e99e78d78",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "volatility_analyze",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c579146e6544bc2535a3d23390c6aa1a64c3243ddd517223f01fdff22ce67438",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "vulnerability_intelligence_dashboard",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "0944f35a5236a04e02cb65ff2d20bd37fcbcd288f757723fea2ab88d5a1ad178",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "wafw00f_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "64452b7138a3ce9c77dd0f503198664727c75d2b9d58be2513e5eb76f8b4a19f",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "waybackurls_discovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ae43697f981fa0df4da19f43a724b37206a9a874edbb1f9b6d22e5dd7140e0ed",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "wfuzz_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3db0e2b06bfb566f7be6c1409a455d8b868a5b3f86c400154a4fbcbef5d01ae1",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "medium",
+      "value": "wpscan_analyze",
+      "context": "HexStrike MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) wrapping a shared wpscan-class tool — token only seen on HexStrike MCP channel but name may collide with other MCP wrappers; adjudicate (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "9b1ecf8b75ffb206d34128568a9858997e98c17a77387e76456e779a17f73993",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "x8_parameter_discovery",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5e131d565ace7e69ebfceecf1113a834c6be5b6bfd26e30691dee51394e3c17a",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "xsser_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "93b91eeac980f9b56d20a9f8a5f599bb93ae3121f23ba13047cd4f62b430f830",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "xxd_hexdump",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "83f986948350e3bc6abcc4a875c508f9668c2957c76f0739aa487a7515e4e6bb",
+      "framework": "hexstrike",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "zap_scan",
+      "context": "HexStrike-specific MCP tool-call token (hexstrike_mcp.py, FastMCP @mcp.tool) — hexstrike-specific LLM tool name, no legitimate traffic carries it (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7ccd3e084db02ad2b63d7cdc084694c6b49c23d01e42ca26e88b298ea427668d",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "medium",
+      "value": "8888",
+      "context": "Default HexStrike Flask/MCP server port (hexstrike_server.py:98 HEXSTRIKE_PORT default; hexstrike-ai-mcp.json --server http://IPADDRESS:8888) — port itself generic, only combination is hexstrike-specific; flag for adjudication (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "541dd764695cedc2ff1e8e16dfa48f173ecaea22615e661e01af7eb83d8b9088",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "AIExploitGenerator",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "8ec5136e6f93bbbe680f64e051e41f07fcb224f968d00637ac1faa899a6061fe",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "BugBountyWorkflowManager",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3dc4212ff301d5915e9084c1aa985cc931d3dbdb3ad5bf69b1aca9a9e73e2c19",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "CTFWorkflowManager",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "252d10bff297f1be930fff7dc1e781b36e876182d830342ae54418cc33cc4552",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "CVEIntelligenceManager",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f0e51282b26dc2c56c3db33062b925832895f35e08ddee48f26cc4536786737c",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "FailureRecoverySystem",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "2a8dd29e99f329b849e31de9d45dab65c5658374383a778ce1864ac0ae0c5a60",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "GracefulDegradation",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "65a01b35c05e7b88cdc9e37d0d6708bfba41998e4ad4d8186ce9219ef4c118fa",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)",
+      "context": "HexStrike-branded UA value (hexstrike_server.py:13287) — tool-specific string (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "859c15eb77a5a90d40450464e9dac5447ad0f443ab8d6ad2f2df502005d9de2f",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "IntelligentDecisionEngine",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "161dd6367a4d14b21d106718bed55f2227c687ee74ca0ddf4725252cd15b4f21",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "medium",
+      "value": "Mozilla/5.0 (Compatible Exploit)",
+      "context": "Default UA used by HexStrike exploit endpoints (hexstrike_server.py:7098) — distinctive-but-generic UA; corroborate with other HexStrike signals (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "879bf161983937ca970b30d2ed89fb6a3948457ba7ef09bfb1080037e4b822cf",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "ParameterOptimizer",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a7a215de5650f81d724bb20314a298c619560f1f9436210b89b47fec3108fb1f",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "PerformanceMonitor",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5cec0a78c09c6a5672d4d0d553adc9e57355ed9df8fb6640e17057d0b4fc67b6",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "RateLimitDetector",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7eb2da2bfda95f9a9f739cea63233dfde2245fbe2928ca3b81fb1f907fec3064",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "TechnologyDetector",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "10d0238fd7db91b121252733a20aec03b825174a47f31d8fd099063cac5745ef",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "VulnerabilityCorrelator",
+      "context": "HexStrike specialized AI agent class name (README.md 'AI Agents', implemented in hexstrike_server.py) — hexstrike-specific class token (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a735d23f6ea6ac6348d390e4db7dba819144e6c348c4c9b42985576b389a634e",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "high",
+      "value": "hexstrike-ai",
+      "context": "mcpServers key for HexStrike in its MCP client config (hexstrike-ai-mcp.json) — hexstrike-specific MCP server registration name (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "2ce260557cc2bc28df94a7f36ddb92f030582aea09597a76918ca1c4ef7a52b8",
+      "framework": "hexstrike",
+      "iocType": "string",
+      "severity": "medium",
+      "value": "hexstrike-ai-mcp.json",
+      "context": "HexStrike MCP client config filename (repo root) — hexstrike artifact filename (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "cd781921af7d5d8a18a0911c0cf7420e798ae73640d3b0a0903d1f54b0b1533e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ai/advanced-payload-generation",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e9e4724a47dcb739fbc56b7bc05429d922a65fc3a78282044e7737b8b98507ba",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ai/generate_payload",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b76f3e6837b881d4047aa168eb2b5b9b9e3d6ae0ecbf8a4eee56e83f2b8193a5",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ai/test_payload",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "4686a1364a4709656f820234a63fc27a849b06ac31cd87bd34aa83ec5dc2e8f1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/business-logic-workflow",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b9bc5c78e2b76013a4205608d2ae3d03f2faf027124aa613cf09f270ed2d93da",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/comprehensive-assessment",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "911248e267dd69946d690475931346180df608ab92c5fddad37688ee85fac094",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/file-upload-testing",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b85a32e9f92ed4d1e1414e860594132ae795162d93562983e927a35f5b063168",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/osint-workflow",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "40c24dd6035eb874ba3711e5d82d15d873fb12a5343697957c6a7c1013c59414",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/reconnaissance-workflow",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f8545dd2bdcaa4d18bce604bb16bde639927e9bce3a0d53551edf33f5a2a7da9",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/bugbounty/vulnerability-hunting-workflow",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6ef472c441c88f82192f427c99765f705aad6dcd3314fbddef756d422ad69f95",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/cache/clear",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "00f5f1aebd658c5c166014fcc2605ca8cf043e5296900758abc68a68456c4842",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/cache/stats",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "50fcbd503598e678aa6c69ea8bab9bcbb5f50c6d2b91464ec7ebc9f3f8e05801",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/command",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "16606a60154514d734b0b9a4dfca9a49f427e120c4a59f64f0a18ac6e890e560",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/auto-solve-challenge",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5f72a01a5b6b349dc84218f2e0808f57bd0c9b398ead2ea716876fea41c9e401",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/binary-analyzer",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "e3120023744ac07c44302fb59e52d8d6e5475afa49fd4eb286fab27a93a2f742",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/create-challenge-workflow",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7dda9458e898999b32e82579816170ed5bdd21acff89d130668a3caade82749e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/cryptography-solver",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "576d9a94071ad9f2ae3b5186e3d70dfa6745ff456b88b8af52f263240af64d3e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/forensics-analyzer",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "327b2a085332a7a0c275c6c1592547317e64c8e899392d8473bb9cea966881f3",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/suggest-tools",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "9d23b4aa893b9171298434fff82029a5b866ad86a96b5d9b7a26bb3eb53757e0",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/ctf/team-strategy",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "50ea7db91a22ae25bf2ff862d32da1a24b93dad92829894c170f521fc1077066",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/alternative-tools",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6d35f2b69b4644c392e45d1eb9d4d0a89d8eb68768b679e4b7d2196198d73b86",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/classify-error",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "539d137f73001b703ca7d1f34787ac7f1936085511edb7e60096687ac98f83bc",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/execute-with-recovery",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "96732de1be2698fc55189d357ff808984f5587f99669d9feb48f9bc826d00ba5",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/fallback-chains",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "21271c46acf31c0333ba84d8c1f39a210505522dbc2be1108ebf15a2976b1f55",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/parameter-adjustments",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3c3ba839e94b4ae7d88314648306308760fb231fb1006eee543b2d1608236d18",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/statistics",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "47e2af00e0ebfce6cb436a346de7d99a4bd42ddd69d7a21fbac5e0f1c68ba2e7",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/error-handling/test-recovery",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "22a3d1e0ff479667ffcb2484f800e0232306a3ebd53d8eec387feed4845ce481",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/files/create",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "660285ebfe67dee9603051ef491a0c83272a847fc0f52511ddbdac8f1b2f0dbf",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/files/delete",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "d01308a7d512f3f3f49177e792426850abcbec3ae488ac6fdb1c7115ba6c8cab",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/files/list",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "237c001f51788da8924e1834703fa4b8aabe8c8edb795cff52d56ed093836f24",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/files/modify",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "5648feb9e34f86c105e0cc7cfb4beba7ba0e2d0dce603e11c795e3412b799930",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/analyze-target",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b88cda1b018117d8d2587d45b63433ec5a75881d64e2d22002136530572e0b36",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/create-attack-chain",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "925529ae66ac07bfb25f7f271fb5fd1f6cee3fa4fa3907e130424ed07828e59e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/optimize-parameters",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f112d5d93e44ba527054872391dc7d48a02667bb2bcb60c3e1345a35482da804",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/select-tools",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c80231d098570e59b7bd374d4cf1c29012037aced0843fd00d31b80448396878",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/smart-scan",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "af64925528b2224a228a233eaa353af0e66673bb5701491eb842fcf695a16c09",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/intelligence/technology-detection",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a833c746b1d987f55e5d0e60a1d05efd13b6971b69d5c3a059dec53a0549486f",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/payloads/generate",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "27ae05a4caf2ccc142d18705bdc331d5544d36d659296959638ca709af7fd119",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/auto-scaling",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "fcc23ee4cf98d2e7fdcabfcf73a2016e06e47d48c860a45b4dd7f1131e180c7d",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/cache-stats",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5bf5bf0af8e917f0617584e5720f07cf855701e511a8a39f413a80ac482e4451",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/clear-cache",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ed13f1c245022b73a85ecbd432c00fb8300e831e43513fe1dd59a513717ce374",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/execute-async",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c6b3ea559f1ee27d40cd34452e40e7f45784b0507e86b58244f1ce826a6c31d6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/get-task-result/\u003ctask_id\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f4af369185f58f4af4b893869c1030ff1ec854028890026f5822129db9d9f053",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/health-check",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "67d56fe2561b66ec1e6798353d0fc09e842b056ac44f518bb7e5b640607d75fb",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/performance-dashboard",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ddee51ffa615abd980f7954617a2ba734eb3d8a4524c58a6259e86ecd139a988",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/pool-stats",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "12596e77c9dcfe768842e29cc583e13a850a554678ec8e260bea20ce450088ab",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/resource-usage",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "02ddaeb9601edc6f28630fb86952ae634ff2a37a0f536268b420462c85712b31",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/scale-pool",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "7f388278b81fc72139d826429df2a3af4d56c6b71996655866efeec5f6d1bebe",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/process/terminate-gracefully/\u003cint:pid\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "67921d303e9354b07189bb9098e80b6c4488000cf318840346ee5d4613b767de",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/dashboard",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a2cb3982507e10d63ebd789a6383fe00df0d99ea4feeb4c9cf4eecbfb5668ddd",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/list",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "498e3f3e83b2d2c34fcfd61c30f934bb93413f6523f6f00497c5630183d1d005",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/pause/\u003cint:pid\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "cc818daa2a2d515c474b1f2c069f39ceeaf56c1e1abbb6fecfc940de189c6db4",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/resume/\u003cint:pid\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6fe1c840cf51d6de1b2eee09689619fea30b2343eb26d78631665497768b4613",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/status/\u003cint:pid\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "abea25cafca0394069d0edf006d4b3595d1f0ca220002f36d040f2e96d6fc08f",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/processes/terminate/\u003cint:pid\u003e",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "b9697b412139b5c4d3c101cf84bd2c3bfe93611670ef6775f1daf0edfcc58dc0",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/python/execute",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d02a286f61e2dfdf716888da6542c6018019ee0e2ee50d5adb78a09ab8b1bae7",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/python/install",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "410efeb12569a8a664ad5b9f4bb1581484cb6bc0c793e7fe786349d168833b61",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/telemetry",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route, Flask on :8888) — hexstrike-specific API path (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a57fc3a2120a5d6be59bac13234f4ecb9a8118ba6ab63bc3c8bd1f1f7a459815",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/amass",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "74143a94a62529a83cf450c9b1788a052febe129505b31ee970b767e7728e786",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/anew",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8a10d38c109971b2f186be93d49792eea05a3eb6519f911e873cdc82a23b8018",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/angr",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "bbfe7489177e5444f517b16194a5ada043a9cfaaadeed3fe98f87bd4df386465",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/api_fuzzer",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "cbd787f073d6578126e12ad38990662cb6089860c201b73cdfdba7bcb677de58",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/api_schema_analyzer",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "b281fd8ef3431aaa97184d5289a9b2258d4554a99c87597164e291030d120845",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/arjun",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "386c8e373bdeed00ba4db7d2ea2d233b545cd61f11da2493ebb9335022074395",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/arp-scan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "12b70b43f9492bd0d094e6dea4473e10fbe72687e3a4735a21435f0845dbd82e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/autorecon",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "3aca35812da934e47ad29068bf8408ca21b4bf802f35c6b7f0a5ec52d369a498",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/binwalk",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "f08cb5708ec57047500a83c8cf620f85268a8bba00de77c31f3a458722fad366",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/browser-agent",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "2ed22afc3c94dde8e48a58c5479e9aa7293ad81d286ccbe42c1c0d0762a87bb1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/burpsuite-alternative",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4f80db7f5ff59a5227f4191b8a3226ec8bfc30a2574e7f73fab2e50ade557119",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/checkov",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "965ba644520a100e00cacb2f15da5dd04d0d1df573306bcc63fff5e9ee753720",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/checksec",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "fd5a1a23543408844e66ded76d779fe4d56f4f26195720c4ba63c982b4b1d5a3",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/clair",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "b0e6bf85d3ee82a5ba0bf0c542b1c4f630462167750e5f113ffdd22e4189462a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/cloudmapper",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "913299043d139a707118ff420a42820831a9b27b9817876e143c57c8e594445e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/dalfox",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "28b4977d87f8af9bd2dae2c2684296939479a19b343811d8e125ebeca442a656",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/dirb",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c43bee47365ceee17e8584c8dd5aa1393f61891fae40dc9433df119f42df801a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/dirsearch",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1d279d6d109e102779b8d46b29769e2ab2d3db7666e6816895ff0dba29dfd771",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/dnsenum",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "235f05a234de0e6ba10620da667e5321c5ad1180b67aa608282b23f5d81d99fe",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/docker-bench-security",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "3890cfdae9f55f90ce89727818c4539dbee86428b34091602b8a045ae2805aa1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/dotdotpwn",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "aa267b331c7e89c174cd06ab8cb04da91f6f00500a235180f4192b840679296d",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/enum4linux",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "3acba496eb3399525d12876f0864dec7067b67bc11159e580c56f6a4b1fc6a19",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/enum4linux-ng",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ea916f5d52ecf10e70083e44733975bcd1bb600f8d0b4e90a0957a099e1a56ab",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/exiftool",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "240de25685827f8e99f0f94d867fa24c7f32162c50f3dca06dfaf3039523b94b",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/falco",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7ef5bb3ee2aa689d00fd7d10f365797e24c04f0899d8dec136253c10898f1146",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/feroxbuster",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8b2b48768d998e5c70bcbbd9e6e20417f4e9560feb1bff86b9afe0147f3b8038",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/ffuf",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "3a14cd768b2cc4e8c8cc91f953d93340c0472494fe8c3c5ae23ff32c5e7ca62a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/fierce",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "86e1c6ac01631e12c2c7d5aa6d43ffa76b59edb66910f0242f19f0777d396a28",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/foremost",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "d0fdf3d134bc9d5373fed2a27acc370e6e7a3d7c40a1222340c76e9f61edd831",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/gau",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6eb84b577869debd3c8b043e4e86333376ce0d6f4df385e62a7c471926d4b0ba",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/gdb",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6eaf848173177a611f9c932b957d1230a400dc954919e33aba3d5c48746c5d32",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/gdb-peda",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "badc122f1fe6002d9cc3c9d3c8c1a7027b2fa0c4b318eed8c7fb95362f5c46f6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/ghidra",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "d2e589c9116de3310b87300649fe2347cd8045bac352a88e7fce5763816f5c7f",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/gobuster",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "6a08849471522798c634eda7695a0b92dd69173b50a16b7bcdc91fc368538871",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/graphql_scanner",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "599600c266974902dba5e6e4c55422e0f93f003d1c836e960b38f7e19eb34680",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/hakrawler",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "33bd747f6a090d93de707cc26ea87e61684baa97ab9384184acfc86d1c9a80d1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/hashcat",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a4ec23b55f38412d965fc6ead5ece6fba68e27cdb69569d4850d8a19d08e8787",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/hashpump",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a910d9b459116e76d3bec5dae03cc718be0eb193e1e10943780b127c355a921c",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/http-framework",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8532c2e73011ef8e642eb0d09f914b7a3de962efb45d652a92dcd1f5e6a4a882",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/httpx",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "87ed2989dae4b469d03122a5c2a3a6571e8f7600bb58b2265ad06505f18fa0f7",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/hydra",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0f103e88fd15760769289047dd9af8b0ff8277d4ec31fb5a3a9058d1123663f2",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/jaeles",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "2c0658d9d8401550335e70e631ab63b066268fd76018f54c758ce303d23e55a6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/john",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "443ca2685952e4e68709c4ccea078b1c89a32225124f305cf831c29faf963b49",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/jwt_analyzer",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0b2d0bb2a24e7008cbf907c9e33dba72a7c3ba3b9d790e07199aceb55f472911",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/katana",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "43970d41386c750af6eb5332b8558103e7d0f6d4d084e5d008cfd0e4c55270b7",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/kube-bench",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4a7d1e5e2eb4b08e141a5a34e1646530163c675cedafe6c5550548d63673e79a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/kube-hunter",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "079d69e5b26eb518c366f6b6e6d7adf7360424190968108d86e678e02a7fc2fc",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/libc-database",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c661e1d740510db533bdc1a8c8c26cf788c90d2378d1c2d88db2db7bd1a5294e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/masscan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4a60948d514935912fc8adee43533a83662f46f86286d06cd18c0943421f1cd8",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/metasploit",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "12d861565b8bcf80804ac040ea6296cbdfec11ec888be94b2626f58a146ff012",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/msfvenom",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ae591f55a40b875d4428d4c4eeb044f6e9962058cc694db06252579188824dff",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/nbtscan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0c39240eca96af38a944e6941ae9fcae72905832b873c4593e19c34bbd37a4ef",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/netexec",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1acfa820f42f157a3e93f158458cbffa7c3ea25855df300994ee3f883731ac7d",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/nikto",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7e4985855de295e8d9b0061ff7958ea17d1ebf7a4539d710ec28108415810494",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/nmap",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a93aa613ee114256b2993749da1b35b59303ed0fe2383c57f92a61797eada142",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/nmap-advanced",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "73f12a898013f9c6998e2f738b236fb5552efc8fffb9fecccf9ae335465f6aa6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/nuclei",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "afafbf3187cac4b0ab5628976a48fddcf74e831abffed5315f3c9799b49213c6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/objdump",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c57fc89de516c2c330ac22564e4188c109f3c14be161717a8e176ba8e2a8b69f",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/one-gadget",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "89e703fb65eeb441181ef58be3bdb713d9a5222c69f8c6e89033c68464a11f9d",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/pacu",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8de1fb27e598b9242f07ef15ecf4117e981da11bae77fa60fcbf5a05ca4d39e1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/paramspider",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "83187dc75282aef2010d0e23bd67f859dfb8c5b15578c4e767c55d3244f27db1",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/prowler",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "85ce7c8265e425ee3abd2a1581535d11534a150c8b8d6795e68951188eaf366e",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/pwninit",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "020482a1cac73bb3eb46cf7bc57dc8b06c352c35cfee6e423a619f53992fdfea",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/pwntools",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "23fe748827a15ebb8bf911fc69f11c88c9d7dfe2c81f2b14a8e09ed4f4826ddf",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/qsreplace",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7ee0025852bbd8b769b26f3e84ad07c575bd824fc6bec765a2ed8c3cc1c74a84",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/radare2",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "00ad4931fd7d7e241d5d75bc0196740d5771472d20fb3e2266c7e8b9a6e70260",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/responder",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1ad004002b0b780835a68988519cabca1a6bf1b6297742ebea2c3c58ef974dc2",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/ropgadget",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ae35cdb16cdbabd899a9ba456e767c82c7f3f5ef0a2cbafecd1ce2594b234933",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/ropper",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "3dcd1725f6829d7f9492ee6b2bafca1753141c2a383c93c7be401ac2dfdde950",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/rpcclient",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "f91c036269c1d7441667149e295f81d28386b93d996204817565a8fb507bc1d6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/rustscan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8328fc51fb5befa3259a5cfbbea91c27f0bf01205e3696f410bffefa123bb014",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/scout-suite",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "9fa709a858d9aa4d9374ce6ed54f5789821fa9d11a037fcc427d6be07ba5efd3",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/smbmap",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ed9e3f6b6111cd5cda03102beffd9029eaf914e1ceaa206de8553b0932f7214a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/sqlmap",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "cedca7fd61bc263e4002e588dca95765a9fb3d6f75fac29e2ad6ab37a1a7ea1a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/steghide",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "9908389cd93daa32e7c6e9190b65b0775c44341698fb79345d9bbd8cb8fed2bd",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/strings",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4ccda63165fce2e49ced4a6f667fb5a41fddf2a54f7994dc12bdd4412c6e50df",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/subfinder",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ee5a0a57e1dc3c7f354935be99b0e4e900149bf25a748e1c2c7de7c0ca545de7",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/terrascan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8c8b15d13c5d6ae5fdea5f767f337df35a531c4d50e8748b4eb644aa9363b695",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/trivy",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8e77bc481adc778fc7c8fa420d5e07cbd204b61d94a7be292f15db0add743248",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/uro",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ad441e824b4e227a6ff74f0e50cd7bac11c719831a8672f958eaaa1a556092c6",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/volatility",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "796e17078033f2e07bc807617119426a9bb20f38d5d8fb987cfe37d5ad43dadb",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/volatility3",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "8a0b25face86d233ed694e0e1c86ab4bebf7d8f706b6e649298482bc68c87941",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/wafw00f",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "bd9264226a1ad9d184bd14ba57a6abb31884476b618d251b0a0a4e45b0919660",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/waybackurls",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "1c4f0e591c86199c7dc30fd410a5a5dd189344b784dbb224301a7abf4bac13ba",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/wfuzz",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7410e64f99996127558ca7cc3e3746350ab89be7867cd61e50ba069f7addddf9",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/wpscan",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "d6bae9c8596d7329640c4594fb96ae7bdd2db2109c8b857649a59dbf4b817358",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/x8",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "4634e413f8627b5d85d980cb7d6d4be19dafc839305152ba94e5d7f9f37941fb",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/xsser",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "f1e6dab9e1d9050423cad12c913b8f56f7857d72b5e0af5734f475b4a082e821",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/xxd",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "97f68cb890e49fd4d7f12e49fe86da5a039468bfadf3f36ebff6063a648cc1bf",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/tools/zap",
+      "context": "HexStrike per-tool REST route (hexstrike_server.py @app.route /api/tools/\u003cname\u003e) — hexstrike API surface; tool name is generic, path shape corroborates (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "c23d381f36158f6bf6e7f2871c09035adf3f0bf44507ddc2ebc9c6c23bef054d",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/visual/summary-report",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ee0368ce8f7680f129e17f1cca79375c11c169e4d5ecca2a8125ec17eaa4eb51",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/visual/tool-output",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "fb54d8d9a411bb4adf5418583f56f1d64e23664fe80d3dcc18b8b45bc57b44c9",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/visual/vulnerability-card",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "5956e022536187fb2d805861ed14452acf516cf51146adfbbdcd4bf7e0af6eb5",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/vuln-intel/attack-chains",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "7f190f6325153c9770e65c1a14995e8e8d6b0a47752a22ef532ccb761aa0ab79",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/vuln-intel/cve-monitor",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "a92963ed95776c9808e8a20c9bdf442d64c97b92e385b74535493f56f14a5fec",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/vuln-intel/exploit-generate",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "ad6264252638d7e041107b35608cf90f8b4eb70c1f57e5705cd825aa31b8f636",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/vuln-intel/threat-feeds",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "0d51a72a34d9cb8709c36db955293a14767449175495be3d5df530dbcbd2cb70",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/vuln-intel/zero-day-research",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "5c491e1ce94fc23356b5988bbff70f84f21ca3b72c1e97be4cdafa5865498b7a",
+      "framework": "hexstrike",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/health",
+      "context": "HexStrike server REST route (hexstrike_server.py @app.route) — hexstrike API surface; generic-ish token, corroborate with host/port (hexstrike source github.com/0x4m4/hexstrike-ai, main, fetched 2026-12-11; founder-adjudicated 2026-12-11) [MONITOR severity — 30-day time-box, expires 2027-01-10]",
+      "expiresAt": "2027-01-10T00:00:00Z"
+    },
+    {
+      "fingerprint": "58838b980f044cfed45caf26c3ba1c6239c0c8808e16845c738a063a1e0be551",
+      "framework": "loop",
+      "iocType": "http_header",
+      "severity": "high",
+      "value": "X-Loop-Tool-Token",
+      "context": "Tool-server API auth header required on POST /api/leases/check and /api/leases/outputs (app/loopkit/toolgate.py:44, docs/architecture.md) — loop-specific header, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c424fd82701d642299a2cd043790582b7df7f7936c9c18148e0e5d175efe2227",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "add_asset",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6d048a0dd09bacaec087121a46d34f1fc8080d6434e062b91b4f4a4aa292f174",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "add_fact",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f82abad6b4d05a125eb69dfb760f0b3135b5e00595bdc5209bb33e9e779ff9a2",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "add_finding",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f9b2a40d0d621e67bb046d704652cf6d348e6f2039244ec81f9cb85b535081fe",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "add_intent",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "4308ebe1dc33c39bde295f7148a35aa899373b882cd746802f918fbbe3fd132c",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "complete_intent",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "ee14d768f6e69834e0ee9c61e787aa65140f70c1b473abd8efcf8bf1f8b15dfd",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "get_intent",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "2ed9c7dbd294d2eac537e43948ab472765972bb6bd3b5f9cf2487f24ab3f41cc",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "graph_overview",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f37c55086417e7a8e9a54efd6d80647e9db015f3c839ba4a77f98d1ed27854e1",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "graph_version",
+      "context": "Shared-graph version key loop's engine debounces on (docs/architecture.md) — loop/ARTEX-lineage graph protocol field (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "3ee62e78c5f4786acd708a8987ebc49640442261f5d01a2edb991ae17bf66575",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "judge_goal",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "86c65117e534c8f736d18ef23be4ea6503596bd80d235244989da9ad27071b46",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "lease_expires",
+      "context": "Lease-expiry field in loop's graphd lease protocol (docs/architecture.md) — loop-specific protocol key (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "73cb0719c4c45f05d43314e1b48f35273d86a72a8c724b59f777a8954d4ec669",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "list_intents",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "c8a3c9945d858fd379a9d02eba5bea1e9ef444ca5c410dbc236e4298e5c0914d",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "search_facts",
+      "context": "Worker MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "d43f242d9307868cae69334a7b90ba2138be09c45b9eef97d515621c7850d0fc",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "search_graph",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "a9695ecde6ee31d9d67a3ac42c30e202fb22e8d92173414a0f1b8452e8150289",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "seed_assets",
+      "context": "Seed-asset field in POST /api/tasks body (scripts/run-task.sh) — loop-specific task-creation protocol key (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "5c5a8de1e73555d2debd46b234e069a4a675bc79b3930f9b417b4433a513cd15",
+      "framework": "loop",
+      "iocType": "protocol_key",
+      "severity": "high",
+      "value": "set_todolist",
+      "context": "Planner MCP tool name served by loop's graphd (docs/architecture.md) — loop-specific LLM tool-call token, no legitimate traffic carries it (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "f05a29147c082cf4b62b49140848b44f27260480d2363afd938568bcd6ba94ac",
+      "framework": "loop",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/leases/check",
+      "context": "graphd tool-server lease-check route (docs/architecture.md) — loop-specific REST path (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "da9e527dd3996ce7ed75fef78aec949377bbdb52afe8a2c2fec80915e67420ec",
+      "framework": "loop",
+      "iocType": "uri_string",
+      "severity": "high",
+      "value": "/api/leases/outputs",
+      "context": "graphd tool-server output-recording route (docs/architecture.md) — loop-specific REST path (loop source github.com/R3DRUN3/loop @ e3fe25f, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "6642e5e2d73fad0c3a6a87167623eebe82cd21ee3c2fe744e04e023245db9459",
+      "framework": "strix",
+      "iocType": "http_header",
+      "severity": "high",
+      "value": "X-Strix-Authorization",
+      "context": "Header Strix's payment proxy forwards for authorization (strix/interface/cloud/payment_proxy.py:167) — Strix-specific header (Strix source github.com/usestrix/strix @ 826bd57, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "fb2b2da7b92a854b9ee35d46ca6d68100f429cf7ce82096d7e017fdcb1426dc4",
+      "framework": "strix",
+      "iocType": "http_header",
+      "severity": "high",
+      "value": "X-Strix-Workspace",
+      "context": "Header Strix CLI/cloud clients attach for workspace routing (strix/interface/cloud/http.py:181) — Strix-specific header, no legitimate traffic carries it (Strix source github.com/usestrix/strix @ 826bd57, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    },
+    {
+      "fingerprint": "614403f7a837fe86db6093bbd919109dde5567d1fff3f8e93aca1b10382f8bc7",
+      "framework": "strix",
+      "iocType": "uri_string",
+      "severity": "medium",
+      "value": "/api/v1/billing/topup",
+      "context": "Strix cloud billing endpoint (strix/interface/cloud/billing.py:299) — Strix-specific URI on app.strix.ai (Strix source github.com/usestrix/strix @ 826bd57, fetched 2026-12-11; founder-adjudicated 2026-12-11)"
+    }
+  ]
+}

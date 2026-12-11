@@ -76,6 +76,14 @@ type ServerConfigV2 struct {
 	// Runs between L1 regex and L3 neural detection.
 	EvasionDetection bool
 
+	// IOC protocol-marker guard enforce mode. The guard itself is
+	// always on (telemetry-first per the behavioral P0 doctrine):
+	// matches are logged at monitor severity and audited as
+	// "ioc_detected" entries. When true, blocking-tier (high-severity)
+	// matches additionally DENY the tool call. Medium rows stay
+	// alert-only (founder 2026-12-11 adjudication). Default OFF.
+	IOCGuardEnforce bool
+
 	// DemoTools registers three example tools (ping, system_info, echo)
 	// on startup. Useful for testing and demonstration.
 	DemoTools bool
