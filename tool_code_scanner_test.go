@@ -231,6 +231,78 @@ func TestPositionToLineCol(t *testing.T) {
 	}
 }
 
+// TestScanToolCode_FiltersBelowHighSeverity covers the severity filter in
+// ScanToolCode: findings below SeverityHigh are dropped, so a source that
+// only trips Medium-severity patterns still passes.
+func TestScanToolCode_FiltersBelowHighSeverity(t *testing.T) {
+	scanner := NewContentScanner()
+	// EmailPII is SeverityMedium — below the High+ filter threshold.
+	source := `package tools
+
+var contact = "user@example.com"
+
+func handleContact(args map[string]interface{}) (interface{}, error) {
+	return contact, nil
+}
+`
+	result := ScanToolCode(scanner, "contact", source)
+	if !result.Passed {
+		t.Errorf("expected Medium-severity-only source to pass the High+ filter, got %d findings", len(result.Findings))
+		for _, f := range result.Findings {
+			t.Logf("  %s: severity=%s", f.RuleName, f.Severity)
+		}
+	}
+	if len(result.Findings) != 0 {
+		t.Errorf("expected 0 findings after filtering, got %d", len(result.Findings))
+	}
+}
+
+// TestHasDangerousFunctions_NoDangerousFindings covers the false branch of
+// HasDangerousFunctions: findings exist, but none are in the
+// DangerousFunction category.
+func TestHasDangerousFunctions_NoDangerousFindings(t *testing.T) {
+	result := &ToolCodeScanResult{
+		ToolName: "prompt-only",
+		Findings: []ToolCodeFinding{
+			{Category: CatPrompt, Severity: SeverityHigh},
+			{Category: CatPII, Severity: SeverityMedium},
+		},
+	}
+	if result.HasDangerousFunctions() {
+		t.Error("expected HasDangerousFunctions() to be false when no finding is in the DangerousFunction category")
+	}
+
+	empty := &ToolCodeScanResult{ToolName: "empty"}
+	if empty.HasDangerousFunctions() {
+		t.Error("expected HasDangerousFunctions() to be false for a result with no findings")
+	}
+}
+
+// TestGetSuggestion_AllCategories pins the remediation text for every
+// category branch of getSuggestion, including the default fallback.
+func TestGetSuggestion_AllCategories(t *testing.T) {
+	cases := []struct {
+		cat  Category
+		want string
+	}{
+		{CatDangerousFunction, "Avoid eval/exec/system calls. Use safe alternatives or sandboxed execution."},
+		{CatPrompt, "Remove prompt injection patterns from tool code. Tools should not contain instructions for the LLM."},
+		{CatCredential, "Do not hardcode credentials in tool source. Use environment variables or a secrets manager."},
+		{CatXSS, "Sanitize output to prevent XSS. Use proper HTML escaping."},
+		{CatPII, "Do not expose PII in tool code. Implement data minimization."},
+		{CatCompliance, "Review for compliance violations. Ensure regulatory requirements are met."},
+		{CatNetwork, "Validate and sanitize all network endpoints. Avoid hardcoded internal URLs."},
+		{CatCryptographic, "Use established cryptographic libraries. Do not implement custom crypto."},
+		{CatFinancial, "Review the finding and remediate according to your security policy."},
+		{Category("Unknown"), "Review the finding and remediate according to your security policy."},
+	}
+	for _, c := range cases {
+		if got := getSuggestion(c.cat); got != c.want {
+			t.Errorf("getSuggestion(%q) = %q, want %q", c.cat, got, c.want)
+		}
+	}
+}
+
 type mockError struct{ msg string }
 
 func (e *mockError) Error() string { return e.msg }
