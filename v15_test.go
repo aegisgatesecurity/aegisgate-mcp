@@ -516,6 +516,12 @@ func TestEvasionDetectorBlocksHighScore(t *testing.T) {
 	}
 	defer srv.Stop()
 
+	// The fabricated session below is not registered with the server's session
+	// manager, so the default RBAC Authorizer rejects the call before it
+	// reaches the evasion pipeline. Clear it so this test exercises the
+	// evasion block path it claims to test.
+	srv.handler.Authorizer = nil
+
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	if err := srv.Start(ctx); err != nil {
@@ -568,6 +574,12 @@ func TestEvasionDetectorLowScoreNotBlocked(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
+
+	// The fabricated session below is not registered with the server's session
+	// manager, so the default RBAC Authorizer rejects the call before it
+	// reaches the evasion pipeline. Clear it so this test exercises the
+	// below-threshold evasion path it claims to test.
+	srv.handler.Authorizer = nil
 
 	conn := &Connection{ID: "evas-low", Session: &Session{ID: "evas-low"}, AgentID: "authenticated"}
 
