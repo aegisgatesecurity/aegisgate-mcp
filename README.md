@@ -3,11 +3,11 @@
 
 # 🛡️ AegisGate MCP
 
-**Secure MCP server framework — 23 layers of defense, zero dependencies.**
+**Secure MCP server framework — 24 layers of defense, zero dependencies.**
 
 *A hardened, zero-dependency MCP server written in pure Go. Build your MCP server on a foundation that has security built in from line one — not bolted on after a breach.*
 
-Apache 2.0 · 23 security layers · 132 regex patterns · Zero CVEs · Zero external module dependencies
+Apache 2.0 · 24 security layers · 132 regex patterns · Zero CVEs · Zero external module dependencies
 
 [![GitHub stars](https://img.shields.io/github/stars/aegisgatesecurity/aegisgate-mcp?style=flat&logo=github&label=Star&color=FFD700&labelColor=181717&logoColor=FFD700)](https://github.com/aegisgatesecurity/aegisgate-mcp)
 **Found AegisGate useful? [Star the repo](https://github.com/aegisgatesecurity/aegisgate-mcp) ⭐ — it helps other teams discover AI security tooling.**
@@ -66,7 +66,7 @@ breach.
 | CVEs | 3 critical in 6 months | Zero. Ever. |
 | License | MIT | Apache 2.0 |
 
-**23 security layers. 132 regex patterns. Zero dependencies. Zero CVEs. Apache 2.0.**
+**24 security layers. 132 regex patterns. Zero dependencies. Zero CVEs. Apache 2.0.**
 
 > Need proxy mode, OAuth, SIEM, or compliance frameworks? See
 > [When to Upgrade to AegisGate Platform](#when-to-upgrade-to-aegisgate-platform)
@@ -78,7 +78,7 @@ breach.
 ## What is AegisGate MCP?
 
 AegisGate MCP is a hardened, zero-dependency MCP server written in pure Go.
-It sits between AI agents and the tools they call, applying **23 layers of
+It sits between AI agents and the tools they call, applying **24 layers of
 defense** to every request — from authentication and RBAC to deterministic threat
 detection and chain analysis.
 
@@ -95,7 +95,7 @@ dependencies so it can run air-gapped.
 | Claim | Where the receipt lives |
 |-------|------------------------|
 | **v1.10.0** | Tagged release; `CHANGELOG.md` |
-| **23 security layers** | Layer table below — each row names its source file |
+| **24 security layers** | Layer table below — each row names its source file |
 | **132 regex patterns** | `scanner.go` — `MustCompile` count (verified) |
 | **Zero module dependencies** | `go.mod` — no `require` directives; all third-party code vendored into `internal/` |
 | **Zero CVEs** | Distroless lite image: `gcr.io/distroless/static-debian12:nonroot`, ~10 MB, 0 CVEs |
@@ -254,7 +254,7 @@ if err != nil {
 
 ## Security Layers
 
-AegisGate MCP applies 23 security layers to every request, in order:
+AegisGate MCP applies 24 security layers to every request, in order:
 
 | # | Layer | Description | Source |
 |---|-------|-------------|--------|
@@ -281,8 +281,9 @@ AegisGate MCP applies 23 security layers to every request, in order:
 | 21 | **NFKC Unicode Normalization** | Maps Unicode compatibility characters to canonical forms before scanning — defeats homoglyph and ligature attacks (full-width `Ｉｇｎｏｒｅ` → `ignore`) | `internal/textnorm/norm/` |
 | 22 | **Tool Poisoning Detection** | Scans tool descriptions and `inputSchema` recursively for prompt injection (34 dangerous function patterns from AegisGate Scanner) at registration time — rejects poisoned tools before they're callable. Maps to OWASP MCP Top 10 M1 | `handler.go` |
 | 23 | **Evasion Detection (L2.5)** | 15 regex patterns detecting encoding (base64, URL, unicode, HTML entities), splitting (zero-width chars, interleaving), obfuscation (leet speak, padding, markup), and semantic evasion (role-play framing, instruction override). Score ≥ 0.8 blocks independently; ≥ 0.3 logs warning. Runs after L1 regex scanning | `internal/evasion/detector.go` |
+| 24 | **IOC Protocol-Marker Guard** | Exact-match detection over a 350-row vendored MCP-protocol IOC subset of the platform adjudicated bundle (hexstrike `@mcp.tool` names / `@app.route` paths, loop graphd protocol keys / `X-Loop-Tool-Token` / lease URIs, strix workspace/auth headers); expiry-aware rows go quiet after `expiresAt`; telemetry-first — matches surface as monitor-severity logs + audit entries, blocking only in enforce mode for high-severity rows (founder 2026-12-11 ruling). Shipped in v1.10.0 | `internal/iocguard/`, `handler.go`, `secured_server.go` |
 
-> The 23 layers include one withdrawn slot (L3, neural detection, withdrawn 2026-11-23). The 22 active layers are all deterministic.
+> The 24 layers include one withdrawn slot (L3, neural detection, withdrawn 2026-11-23). The 23 active layers are all deterministic.
 
 ### Detection Pattern Categories (132 patterns)
 
@@ -753,7 +754,7 @@ AI Agent (Claude, Cursor, custom)
     │
     ▼
 ┌──────────────────┐
-│  AegisGate MCP   │  ← 23 security layers
+│  AegisGate MCP   │  ← 24 security layers
 │  (TLS/mTLS)      │
 └────────┬─────────┘
          │
@@ -841,7 +842,7 @@ is the natural upgrade path:
 
 | Need | AegisGate MCP (free) | AegisGate Platform |
 |---|---|---|
-| Secure MCP server framework | ✅ 23 layers, zero deps | ✅ Embedded MCP server |
+| Secure MCP server framework | ✅ 24 layers, zero deps | ✅ Embedded MCP server |
 | Proxy/gateway mode | ❌ Framework, not proxy | ✅ Sits between clients and all AI services |
 | OAuth 2.0 / OIDC / SSO | ❌ Bearer tokens + API keys | ✅ SAML, OIDC, JWT |
 | SIEM integration | ❌ File-based audit + Prometheus | ✅ Splunk, Elasticsearch, QRadar, Datadog (11 platforms) |
@@ -886,7 +887,7 @@ AegisGate MCP is **open-source software** released under the Apache 2.0 license 
 
 | Edition | License | Features |
 |---------|---------|----------|
-| **Community** | Apache 2.0 | 23 security layers, 132 regex patterns, 4-tier RBAC, tamper-evident audit hash chain, zero external dependencies |
+| **Community** | Apache 2.0 | 24 security layers, 132 regex patterns, 4-tier RBAC, tamper-evident audit hash chain, zero external dependencies |
 
 ### IP Notice
 
