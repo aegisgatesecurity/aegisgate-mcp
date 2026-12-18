@@ -1,0 +1,9 @@
+# AegisGate self-scan configuration (dog-food CI gate)
+fail_on_severity: high
+ignore_paths:
+  - "testdata/"
+  - "tests/"
+  - "test/"
+  - "node_modules/"
+  - ".aegisgate-baseline.json"
+  - ".aegisgate.yml"
