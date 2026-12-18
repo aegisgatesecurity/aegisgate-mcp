@@ -1,0 +1,7 @@
+name: AegisGate self-scan
+on:
+  push:
+  pull_request:
+jobs:
+  self-scan:
+    uses: aegisgatesecurity/.github/.github/workflows/aegisgate-scan.yml@main
