@@ -57,7 +57,7 @@ AegisGate MCP can be imported as a Go package and embedded directly in another a
 
 ```bash
 # Clone the repository
-git clone https://github.com/aegisgate/mcp-security.git
+git clone --branch v1.10.0 https://github.com/aegisgatesecurity/aegisgate-mcp.git
 cd mcp-security
 
 # Build the binary (pure Go: regex/heuristic detection, fully static)
@@ -720,7 +720,7 @@ Air-gapped deployment is a common requirement in environments where the server o
 
 ```bash
 # On a machine with internet access
-git clone https://github.com/aegisgate/mcp-security.git
+git clone --branch v1.10.0 https://github.com/aegisgatesecurity/aegisgate-mcp.git
 cd mcp-security
 
 # Static pure-Go binary (deterministic detection only — ML withdrawn 2026-11-23)
