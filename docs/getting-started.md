@@ -37,7 +37,7 @@ docker --version   # optional
 Clone the repository and build the server binary:
 
 ```bash
-git clone https://github.com/aegisgatesecurity/aegisgate-mcp.git
+git clone --branch v1.10.0 https://github.com/aegisgatesecurity/aegisgate-mcp.git
 cd aegisgate-mcp
 go build -o mcp-server ./cmd/mcp-server
 ```
