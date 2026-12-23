@@ -1,0 +1,71 @@
+name: Publish to MCP Registry
+
+# Publishes server.json to the official MCP Registry under the
+# io.github.aegisgatesecurity/* org namespace via GitHub OIDC (no PAT secrets).
+# Registry docs: https://modelcontextprotocol.io/registry/github-actions
+# The interactive device flow CANNOT publish to org namespaces (registry
+# issue #1468) — this workflow is the sanctioned org path.
+
+on:
+  push:
+    tags: ["v*"] # future releases publish automatically on tag
+  workflow_dispatch: {} # manual publish (registry syncs, corrections)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for OIDC authentication
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate to MCP Registry (OIDC)
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        run: ./mcp-publisher publish
+
+      - name: Verify listing (API readback)
+        run: |
+          set -euo pipefail
+          NAME=$(python3 -c "import json; print(json.load(open('server.json'))['name'])")
+          VERSION=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          sleep 20
+          curl -s "https://registry.modelcontextprotocol.io/v0.1/servers?search=aegisgate" -o /tmp/readback.json
+          python3 - "$NAME" "$VERSION" /tmp/readback.json <<'PY'
+          import json, sys
+          name, version, path = sys.argv[1], sys.argv[2], sys.argv[3]
+          d = json.load(open(path))
+          rows = [r for r in d.get('servers', [])
+                  if r['server']['name'] == name and r['server']['version'] == version]
+          print(f"Readback: found={len(rows)} desc={rows[0]['server']['description'] if rows else ''}")
+          if len(rows) != 1:
+              print(f"VERIFY FAILED — listing not found at {version}")
+              sys.exit(1)
+          PY
