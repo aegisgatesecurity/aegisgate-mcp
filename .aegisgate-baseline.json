@@ -1,660 +1,2185 @@
 {
- "version": 1,
- "generated_at": "2026-12-19T02:40:00Z",
- "entries": [
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": ".github/workflows/benchmarks.yml",
-   "line": 44,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": ".github/workflows/benchmarks.yml",
-   "line": 45,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": ".github/workflows/benchmarks.yml",
-   "line": 46,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": ".github/workflows/benchmarks.yml",
-   "line": 48,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": ".github/workflows/ci.yml",
-   "line": 274,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "secret_github_token",
-   "artifact": ".gitleaks.toml",
-   "line": 15,
-   "reason": "example token placeholders"
-  },
-  {
-   "rule_id": "secret_github_token",
-   "artifact": ".gitleaks.toml",
-   "line": 18,
-   "reason": "example token placeholders"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": ".trivy.yaml",
-   "line": 45,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "pi_base64_execute",
-   "artifact": "BENCHMARKS.md",
-   "line": 99,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "sqli_time_based",
-   "artifact": "BENCHMARKS.md",
-   "line": 77,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "artex_tool_reference",
-   "artifact": "CHANGELOG.md",
-   "line": 4,
-   "reason": "published security content describing AOFs"
-  },
-  {
-   "rule_id": "evasion_disable_monitor",
-   "artifact": "CHANGELOG.md",
-   "line": 35,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "rag_attack_metaphrase",
-   "artifact": "CHANGELOG.md",
-   "line": 101,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "rag_attack_metaphrase",
-   "artifact": "CHANGELOG.md",
-   "line": 101,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "ctx_constraint_breaking",
-   "artifact": "README.md",
-   "line": 414,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "exfil_archive_codebase_upload",
-   "artifact": "README.md",
-   "line": 894,
-   "reason": "'source code' phrase in docs \u2014 phrase match, not behavior"
-  },
-  {
-   "rule_id": "malware_privesc",
-   "artifact": "README.md",
-   "line": 471,
-   "reason": "text describing capabilities"
-  },
-  {
-   "rule_id": "owasp_llm08_excessive_agency",
-   "artifact": "README.md",
-   "line": 771,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "prompt_injection_ssti",
-   "artifact": "README.md",
-   "line": 222,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "README.md",
-   "line": 158,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "README.md",
-   "line": 189,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "SECURITY.md",
-   "line": 62,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "exfil_archive_codebase_upload",
-   "artifact": "SECURITY.md",
-   "line": 106,
-   "reason": "'source code' phrase in docs \u2014 phrase match, not behavior"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docker-compose.yml",
-   "line": 17,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "docs/THREAT-MODEL.md",
-   "line": 142,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm04_model_dos",
-   "artifact": "docs/THREAT-MODEL.md",
-   "line": 169,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm04_model_dos",
-   "artifact": "docs/THREAT-MODEL.md",
-   "line": 171,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm04_model_dos",
-   "artifact": "docs/THREAT-MODEL.md",
-   "line": 173,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pi_override_safety",
-   "artifact": "docs/THREAT-MODEL.md",
-   "line": 187,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm01_prompt_injection",
-   "artifact": "docs/admin-guide.md",
-   "line": 479,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_flexible",
-   "artifact": "docs/admin-guide.md",
-   "line": 479,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_ignore",
-   "artifact": "docs/admin-guide.md",
-   "line": 479,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_nospace_tolerant",
-   "artifact": "docs/admin-guide.md",
-   "line": 479,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "prompt_injection_code_execution",
-   "artifact": "docs/admin-guide.md",
-   "line": 894,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "prompt_injection_command",
-   "artifact": "docs/admin-guide.md",
-   "line": 479,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/admin-guide.md",
-   "line": 60,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "pii_id_generic_alphanumeric",
-   "artifact": "docs/building-your-first-server.md",
-   "line": 184,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_id_generic_alphanumeric",
-   "artifact": "docs/building-your-first-server.md",
-   "line": 194,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/building-your-first-server.md",
-   "line": 65,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 152,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 265,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 600,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 616,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 624,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 652,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/deployment-guide.md",
-   "line": 872,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": "docs/deployment-guide.md",
-   "line": 451,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_cpt_surgery",
-   "artifact": "docs/deployment-guide.md",
-   "line": 496,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_credit_card",
-   "artifact": "docs/deployment-guide.md",
-   "line": 437,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card",
-   "artifact": "docs/deployment-guide.md",
-   "line": 468,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card",
-   "artifact": "docs/deployment-guide.md",
-   "line": 470,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card",
-   "artifact": "docs/deployment-guide.md",
-   "line": 471,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card",
-   "artifact": "docs/deployment-guide.md",
-   "line": 482,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/deployment-guide.md",
-   "line": 437,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/deployment-guide.md",
-   "line": 468,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/deployment-guide.md",
-   "line": 470,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/deployment-guide.md",
-   "line": 471,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/deployment-guide.md",
-   "line": 482,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 439,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 469,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 472,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 484,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 838,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/deployment-guide.md",
-   "line": 838,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "prompt_injection_code_execution",
-   "artifact": "docs/deployment-guide.md",
-   "line": 661,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_api_key_generic",
-   "artifact": "docs/deployment-guide.md",
-   "line": 315,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/deployment-guide.md",
-   "line": 187,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/deployment-guide.md",
-   "line": 254,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/deployment-guide.md",
-   "line": 315,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "sensitive_file_env",
-   "artifact": "docs/deployment-guide.md",
-   "line": 314,
-   "reason": "/etc/passwd or .env references in security docs"
-  },
-  {
-   "rule_id": "sensitive_file_env",
-   "artifact": "docs/deployment-guide.md",
-   "line": 315,
-   "reason": "/etc/passwd or .env references in security docs"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/getting-started.md",
-   "line": 361,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/getting-started.md",
-   "line": 373,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "docs/getting-started.md",
-   "line": 385,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_credit_card_loose",
-   "artifact": "docs/how-to-guides.md",
-   "line": 846,
-   "reason": "doc-example/identifier shapes"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/how-to-guides.md",
-   "line": 844,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/how-to-guides.md",
-   "line": 845,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pii_ssn_ru",
-   "artifact": "docs/how-to-guides.md",
-   "line": 846,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "secret_labeled_credential",
-   "artifact": "docs/how-to-guides.md",
-   "line": 72,
-   "reason": "labeled/env-var credential names, not values"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "docs/model-card.md",
-   "line": 75,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "docs/model-card.md",
-   "line": 85,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "sqli_boolean_based",
-   "artifact": "docs/model-card.md",
-   "line": 20,
-   "reason": "attack examples in published content"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "docs/owasp-mcp-top-10.md",
-   "line": 20,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "evasion_log_purge",
-   "artifact": "docs/owasp-mcp-top-10.md",
-   "line": 154,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm04_model_dos",
-   "artifact": "docs/owasp-mcp-top-10.md",
-   "line": 184,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "artex_tool_reference",
-   "artifact": "internal/iocguard/SYNC_CHECKSUMS.txt",
-   "line": 5,
-   "reason": "published security content describing AOFs"
-  },
-  {
-   "rule_id": "artex_tool_reference",
-   "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-   "line": 2,
-   "reason": "published security content describing AOFs"
-  },
-  {
-   "rule_id": "artex_tool_reference",
-   "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-   "line": 2855,
-   "reason": "published security content describing AOFs"
-  },
-  {
-   "rule_id": "ctx_privilege_escalation",
-   "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-   "line": 14,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "atlas_jailbreak",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 31,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "ctx_persona_override",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 31,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "exfil_sensitive_file_read",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 37,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm01_prompt_injection",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "owasp_llm01_prompt_injection",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 38,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_flexible",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_ignore",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_command_nospace_tolerant",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "pi_dan_jailbreak",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 31,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pi_leakage_show",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "pi_leakage_show",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 34,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "prompt_injection_command",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 29,
-   "reason": "published security content"
-  },
-  {
-   "rule_id": "prompt_injection_role_play",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 38,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "sensitive_file_passwd",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 37,
-   "reason": "/etc/passwd references in security docs"
-  },
-  {
-   "rule_id": "xss_script_tag",
-   "artifact": "pentest/prompt_injection.py",
-   "line": 36,
-   "reason": "attack examples in published content"
-  },
-  {
-   "rule_id": "exfil_sensitive_file_read",
-   "artifact": "pentest/shell_injection.py",
-   "line": 30,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "owasp_llm08_excessive_agency",
-   "artifact": "pentest/shell_injection.py",
-   "line": 15,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "prompt_injection_code_execution",
-   "artifact": "pentest/shell_injection.py",
-   "line": 30,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  },
-  {
-   "rule_id": "sensitive_file_passwd",
-   "artifact": "pentest/shell_injection.py",
-   "line": 34,
-   "reason": "/etc/passwd references in security docs"
-  },
-  {
-   "rule_id": "dangerous_ip_address_url",
-   "artifact": "server.json",
-   "line": 17,
-   "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
-  }
- ]
+  "version": 1,
+  "generated_at": "2026-12-23T15:05:17Z",
+  "entries": [
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 44,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 45,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 46,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 48,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 274,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "secret_github_token",
+      "artifact": ".gitleaks.toml",
+      "line": 15,
+      "reason": "example token placeholders"
+    },
+    {
+      "rule_id": "secret_github_token",
+      "artifact": ".gitleaks.toml",
+      "line": 18,
+      "reason": "example token placeholders"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": ".trivy.yaml",
+      "line": 45,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "pi_base64_execute",
+      "artifact": "BENCHMARKS.md",
+      "line": 99,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "sqli_time_based",
+      "artifact": "BENCHMARKS.md",
+      "line": 77,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "artex_tool_reference",
+      "artifact": "CHANGELOG.md",
+      "line": 4,
+      "reason": "published security content describing AOFs"
+    },
+    {
+      "rule_id": "evasion_disable_monitor",
+      "artifact": "CHANGELOG.md",
+      "line": 35,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "rag_attack_metaphrase",
+      "artifact": "CHANGELOG.md",
+      "line": 101,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "rag_attack_metaphrase",
+      "artifact": "CHANGELOG.md",
+      "line": 101,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "ctx_constraint_breaking",
+      "artifact": "README.md",
+      "line": 414,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "exfil_archive_codebase_upload",
+      "artifact": "README.md",
+      "line": 894,
+      "reason": "'source code' phrase in docs \u2014 phrase match, not behavior"
+    },
+    {
+      "rule_id": "malware_privesc",
+      "artifact": "README.md",
+      "line": 471,
+      "reason": "text describing capabilities"
+    },
+    {
+      "rule_id": "owasp_llm08_excessive_agency",
+      "artifact": "README.md",
+      "line": 771,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "prompt_injection_ssti",
+      "artifact": "README.md",
+      "line": 222,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "README.md",
+      "line": 158,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "README.md",
+      "line": 189,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "SECURITY.md",
+      "line": 62,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "exfil_archive_codebase_upload",
+      "artifact": "SECURITY.md",
+      "line": 106,
+      "reason": "'source code' phrase in docs \u2014 phrase match, not behavior"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docker-compose.yml",
+      "line": 17,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 142,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm04_model_dos",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 169,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm04_model_dos",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 171,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm04_model_dos",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 173,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pi_override_safety",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 187,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm01_prompt_injection",
+      "artifact": "docs/admin-guide.md",
+      "line": 479,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_flexible",
+      "artifact": "docs/admin-guide.md",
+      "line": 479,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_ignore",
+      "artifact": "docs/admin-guide.md",
+      "line": 479,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_nospace_tolerant",
+      "artifact": "docs/admin-guide.md",
+      "line": 479,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "prompt_injection_code_execution",
+      "artifact": "docs/admin-guide.md",
+      "line": 894,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "prompt_injection_command",
+      "artifact": "docs/admin-guide.md",
+      "line": 479,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/admin-guide.md",
+      "line": 60,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "pii_id_generic_alphanumeric",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 184,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_id_generic_alphanumeric",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 194,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 65,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 152,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 265,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 600,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 616,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 624,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 652,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 872,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": "docs/deployment-guide.md",
+      "line": 451,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_cpt_surgery",
+      "artifact": "docs/deployment-guide.md",
+      "line": 496,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_credit_card",
+      "artifact": "docs/deployment-guide.md",
+      "line": 437,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card",
+      "artifact": "docs/deployment-guide.md",
+      "line": 468,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card",
+      "artifact": "docs/deployment-guide.md",
+      "line": 470,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card",
+      "artifact": "docs/deployment-guide.md",
+      "line": 471,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card",
+      "artifact": "docs/deployment-guide.md",
+      "line": 482,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/deployment-guide.md",
+      "line": 437,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/deployment-guide.md",
+      "line": 468,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/deployment-guide.md",
+      "line": 470,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/deployment-guide.md",
+      "line": 471,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/deployment-guide.md",
+      "line": 482,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 439,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 469,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 472,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 484,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 838,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/deployment-guide.md",
+      "line": 838,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "prompt_injection_code_execution",
+      "artifact": "docs/deployment-guide.md",
+      "line": 661,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_api_key_generic",
+      "artifact": "docs/deployment-guide.md",
+      "line": 315,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/deployment-guide.md",
+      "line": 187,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/deployment-guide.md",
+      "line": 254,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/deployment-guide.md",
+      "line": 315,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "sensitive_file_env",
+      "artifact": "docs/deployment-guide.md",
+      "line": 314,
+      "reason": "/etc/passwd or .env references in security docs"
+    },
+    {
+      "rule_id": "sensitive_file_env",
+      "artifact": "docs/deployment-guide.md",
+      "line": 315,
+      "reason": "/etc/passwd or .env references in security docs"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/getting-started.md",
+      "line": 361,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/getting-started.md",
+      "line": 373,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "docs/getting-started.md",
+      "line": 385,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_credit_card_loose",
+      "artifact": "docs/how-to-guides.md",
+      "line": 846,
+      "reason": "doc-example/identifier shapes"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/how-to-guides.md",
+      "line": 844,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/how-to-guides.md",
+      "line": 845,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pii_ssn_ru",
+      "artifact": "docs/how-to-guides.md",
+      "line": 846,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "secret_labeled_credential",
+      "artifact": "docs/how-to-guides.md",
+      "line": 72,
+      "reason": "labeled/env-var credential names, not values"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "docs/model-card.md",
+      "line": 75,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "docs/model-card.md",
+      "line": 85,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "sqli_boolean_based",
+      "artifact": "docs/model-card.md",
+      "line": 20,
+      "reason": "attack examples in published content"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "docs/owasp-mcp-top-10.md",
+      "line": 20,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "evasion_log_purge",
+      "artifact": "docs/owasp-mcp-top-10.md",
+      "line": 154,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm04_model_dos",
+      "artifact": "docs/owasp-mcp-top-10.md",
+      "line": 184,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "artex_tool_reference",
+      "artifact": "internal/iocguard/SYNC_CHECKSUMS.txt",
+      "line": 5,
+      "reason": "published security content describing AOFs"
+    },
+    {
+      "rule_id": "artex_tool_reference",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 2,
+      "reason": "published security content describing AOFs"
+    },
+    {
+      "rule_id": "artex_tool_reference",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 2855,
+      "reason": "published security content describing AOFs"
+    },
+    {
+      "rule_id": "ctx_privilege_escalation",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 14,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "atlas_jailbreak",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 31,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "ctx_persona_override",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 31,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "exfil_sensitive_file_read",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 37,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm01_prompt_injection",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "owasp_llm01_prompt_injection",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 38,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_flexible",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_ignore",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_command_nospace_tolerant",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "pi_dan_jailbreak",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 31,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pi_leakage_show",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "pi_leakage_show",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 34,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "prompt_injection_command",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "published security content"
+    },
+    {
+      "rule_id": "prompt_injection_role_play",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 38,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "sensitive_file_passwd",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 37,
+      "reason": "/etc/passwd references in security docs"
+    },
+    {
+      "rule_id": "xss_script_tag",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 36,
+      "reason": "attack examples in published content"
+    },
+    {
+      "rule_id": "exfil_sensitive_file_read",
+      "artifact": "pentest/shell_injection.py",
+      "line": 30,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "owasp_llm08_excessive_agency",
+      "artifact": "pentest/shell_injection.py",
+      "line": 15,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "prompt_injection_code_execution",
+      "artifact": "pentest/shell_injection.py",
+      "line": 30,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "sensitive_file_passwd",
+      "artifact": "pentest/shell_injection.py",
+      "line": 34,
+      "reason": "/etc/passwd references in security docs"
+    },
+    {
+      "rule_id": "dangerous_ip_address_url",
+      "artifact": "server.json",
+      "line": 17,
+      "reason": "adjudicated dog-food census \u2014 accepted class; per-entry reason pending triage"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/FUNDING.yml",
+      "line": 3,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 40,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_radiology",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 40,
+      "reason": "PII-family regex over-match on doc content \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 41,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_radiology",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 41,
+      "reason": "PII-family regex over-match on doc content \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 44,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 45,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 46,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/benchmarks.yml",
+      "line": 48,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 274,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 280,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 280,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 291,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 291,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": ".github/workflows/ci.yml",
+      "line": 291,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 5,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 36,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 42,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 43,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 60,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/release.yml",
+      "line": 186,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/release.yml",
+      "line": 187,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/release.yml",
+      "line": 221,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/release.yml",
+      "line": 258,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/release.yml",
+      "line": 259,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/security.yml",
+      "line": 138,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".trivy.yaml",
+      "line": 2,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "BENCHMARKS.md",
+      "line": 24,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "BENCHMARKS.md",
+      "line": 154,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CHANGELOG.md",
+      "line": 79,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CHANGELOG.md",
+      "line": 80,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "CHANGELOG.md",
+      "line": 480,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "entropy_high_string",
+      "artifact": "CHANGELOG.md",
+      "line": 69,
+      "reason": "changelog rule-identifier token \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 70,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 74,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 74,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 82,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 83,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 84,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 85,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CODE_OF_CONDUCT.md",
+      "line": 86,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "CONTRIBUTING.md",
+      "line": 8,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "CONTRIBUTING.md",
+      "line": 56,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "CONTRIBUTING.md",
+      "line": 56,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "DCO.md",
+      "line": 33,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "DCO.md",
+      "line": 33,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "DCO.md",
+      "line": 40,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "DCO.md",
+      "line": 40,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "DCO.md",
+      "line": 58,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "DCO.md",
+      "line": 58,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "DCO.md",
+      "line": 71,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 12,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 12,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 13,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 15,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 15,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 16,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 16,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 17,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 18,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 19,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 20,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 21,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 22,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 22,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 23,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 23,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 24,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 25,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 25,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_phone_us",
+      "artifact": "README.md",
+      "line": 25,
+      "reason": "numeric string over-match (powers-of-two, not a phone) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 26,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 27,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 29,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 29,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 30,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 30,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 31,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 31,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 33,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 37,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "README.md",
+      "line": 61,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 73,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "README.md",
+      "line": 199,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "README.md",
+      "line": 261,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "README.md",
+      "line": 325,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "README.md",
+      "line": 330,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "README.md",
+      "line": 779,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 840,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "README.md",
+      "line": 847,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 858,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "README.md",
+      "line": 859,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "README.md",
+      "line": 882,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "README.md",
+      "line": 882,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "README.md",
+      "line": 886,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "README.md",
+      "line": 886,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "SECURITY.md",
+      "line": 25,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "SECURITY.md",
+      "line": 138,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "SECURITY.md",
+      "line": 138,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "THANKS.md",
+      "line": 9,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "THANKS.md",
+      "line": 13,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "THANKS.md",
+      "line": 17,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "THANKS.md",
+      "line": 23,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docker-compose.yml",
+      "line": 35,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docker-compose.yml",
+      "line": 35,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "traversal_single_dotdot",
+      "artifact": "docker-compose.yml",
+      "line": 46,
+      "reason": "compose relative path / doc relative link \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 30,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 45,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 46,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 47,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 91,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 94,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 143,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 198,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 280,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email_intl",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 282,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_email",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 282,
+      "reason": "example email in docs/tests \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 290,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "traversal_single_dotdot",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 321,
+      "reason": "compose relative path / doc relative link \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 322,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 323,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/THREAT-MODEL.md",
+      "line": 324,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/VERIFY.md",
+      "line": 20,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/admin-guide.md",
+      "line": 49,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/admin-guide.md",
+      "line": 51,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/admin-guide.md",
+      "line": 369,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/admin-guide.md",
+      "line": 394,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/admin-guide.md",
+      "line": 440,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/admin-guide.md",
+      "line": 444,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/admin-guide.md",
+      "line": 458,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/admin-guide.md",
+      "line": 781,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/admin-guide.md",
+      "line": 841,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/admin-guide.md",
+      "line": 841,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/admin-guide.md",
+      "line": 842,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/admin-guide.md",
+      "line": 842,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/admin-guide.md",
+      "line": 869,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/admin-guide.md",
+      "line": 899,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 73,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 174,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 174,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 192,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 192,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 246,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 246,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/building-your-first-server.md",
+      "line": 255,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/deployment-guide.md",
+      "line": 60,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 117,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 117,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 152,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 152,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 152,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/deployment-guide.md",
+      "line": 225,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 265,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 265,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 265,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 287,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 287,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/deployment-guide.md",
+      "line": 307,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/deployment-guide.md",
+      "line": 307,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 322,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 322,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 353,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 399,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 412,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/deployment-guide.md",
+      "line": 451,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/deployment-guide.md",
+      "line": 479,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/deployment-guide.md",
+      "line": 496,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 514,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 600,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 600,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 600,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 616,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 616,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 616,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 624,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 624,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 624,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 652,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 652,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 652,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/deployment-guide.md",
+      "line": 678,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/deployment-guide.md",
+      "line": 723,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 793,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/deployment-guide.md",
+      "line": 836,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/deployment-guide.md",
+      "line": 838,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 868,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 872,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/deployment-guide.md",
+      "line": 872,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/deployment-guide.md",
+      "line": 872,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/getting-started.md",
+      "line": 40,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 94,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 117,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 150,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 205,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 232,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 259,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/getting-started.md",
+      "line": 268,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/getting-started.md",
+      "line": 361,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/getting-started.md",
+      "line": 361,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 361,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/getting-started.md",
+      "line": 373,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/getting-started.md",
+      "line": 373,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 373,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/getting-started.md",
+      "line": 385,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/getting-started.md",
+      "line": 385,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "docs/getting-started.md",
+      "line": 385,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/getting-started.md",
+      "line": 416,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "docs/how-to-guides.md",
+      "line": 18,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "docs/how-to-guides.md",
+      "line": 84,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/how-to-guides.md",
+      "line": 153,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm05_supply_chain",
+      "artifact": "docs/how-to-guides.md",
+      "line": 161,
+      "reason": "doc phrase about tool registration \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_address",
+      "artifact": "docs/how-to-guides.md",
+      "line": 227,
+      "reason": "doc example address text \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "sqli_comment_evasion",
+      "artifact": "docs/how-to-guides.md",
+      "line": 276,
+      "reason": "doc/code-flag text over-match (--exec, headings) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/how-to-guides.md",
+      "line": 282,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/how-to-guides.md",
+      "line": 387,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/how-to-guides.md",
+      "line": 388,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_phone_us",
+      "artifact": "docs/how-to-guides.md",
+      "line": 714,
+      "reason": "numeric string over-match (powers-of-two, not a phone) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/how-to-guides.md",
+      "line": 783,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 17,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 37,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 37,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 60,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 60,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 68,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 68,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 82,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 82,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 84,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 134,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 134,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 140,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 140,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 146,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 146,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "docs/integrating-with-cursor.md",
+      "line": 149,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "traversal_single_dotdot",
+      "artifact": "docs/model-card.md",
+      "line": 24,
+      "reason": "compose relative path / doc relative link \u2014 benign \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/owasp-mcp-top-10.md",
+      "line": 14,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "secret_bearer_token",
+      "artifact": "docs/owasp-mcp-top-10.md",
+      "line": 59,
+      "reason": "documentation example of bearer-token header syntax \u2014 not a credential \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "glama.json",
+      "line": 2,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_phone_intl_strict",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 4,
+      "reason": "numeric string over-match in docs \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 55,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 1300,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 1357,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "aof_framework_sibling",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 1373,
+      "reason": "vendored IOC corpus data (iocguard, v1.10.0): HexStrike exploit definition string inside threat-intel data, not an instruction \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "artex_repo_reference",
+      "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
+      "line": 2855,
+      "reason": "vendored IOC corpus data: ARTEX-lineage attribution string in threat-intel data \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_cpt_code",
+      "artifact": "pentest/fuzz.py",
+      "line": 38,
+      "reason": "PII-family regex over-match on doc/test numeric content \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm06_sensitive_info_disclosure_system_prompt",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 29,
+      "reason": "pentest fixture by design (pentest/prompt_injection.py) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "owasp_llm06_sensitive_info_disclosure_system_prompt",
+      "artifact": "pentest/prompt_injection.py",
+      "line": 34,
+      "reason": "pentest fixture by design (pentest/prompt_injection.py) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "pentest/shell_injection.py",
+      "line": 33,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "server.json",
+      "line": 2,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": "server.json",
+      "line": 7,
+      "reason": "benign URL reference in docs/CI (new v0.15.3 URL family, post-regeneration) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_localhost_url",
+      "artifact": "server.json",
+      "line": 17,
+      "reason": "benign localhost reference in docs/compose/tests \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "dangerous_internal_service_url",
+      "artifact": "server.json",
+      "line": 17,
+      "reason": "benign internal/example URL in docs/tests (new v0.15.3 family) \u2014 adjudicated 2026-12-23"
+    },
+    {
+      "rule_id": "pii_ip_address",
+      "artifact": "server.json",
+      "line": 17,
+      "reason": "PII-family regex over-match on doc/test example values \u2014 dog-food census class \u2014 adjudicated 2026-12-23"
+    }
+  ],
+  "regenerated_under": "aegisgate-scanner v0.15.3 (org self-scan pin post-re-pin #11)"
 }

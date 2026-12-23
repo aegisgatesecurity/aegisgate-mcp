@@ -57,11 +57,15 @@ jobs:
           NAME=$(python3 -c "import json; print(json.load(open('server.json'))['name'])")
           VERSION=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
           sleep 20
-          RESULT=$(curl -s "https://registry.modelcontextprotocol.io/v0.1/servers?search=aegisgate" | \
-            python3 -c "
-          import json,sys
-          d = json.load(sys.stdin)
-          rows = [r for r in d.get('servers',[]) if r['server']['name']=='$NAME' and r['server']['version']=='$VERSION']
-          print(json.dumps({'found': len(rows), 'desc': rows[0]['server']['description'] if rows else ''}))")
-          echo "Readback: $RESULT"
-          echo "$RESULT" | grep -q '"found": 1' || { echo "VERIFY FAILED — listing not found at $VERSION"; exit 1; }
+          curl -s "https://registry.modelcontextprotocol.io/v0.1/servers?search=aegisgate" -o /tmp/readback.json
+          python3 - "$NAME" "$VERSION" /tmp/readback.json <<'PY'
+          import json, sys
+          name, version, path = sys.argv[1], sys.argv[2], sys.argv[3]
+          d = json.load(open(path))
+          rows = [r for r in d.get('servers', [])
+                  if r['server']['name'] == name and r['server']['version'] == version]
+          print(f"Readback: found={len(rows)} desc={rows[0]['server']['description'] if rows else ''}")
+          if len(rows) != 1:
+              print(f"VERIFY FAILED — listing not found at {version}")
+              sys.exit(1)
+          PY
