@@ -54,4 +54,13 @@ When we withdrew our ML detection claims (2026-11-23), we documented it:
 discoverable the same way — check whether a security tool documents its own
 withdrawals before you trust its current claims.
 
+## 7. Compare the listing's date with the repo's latest release
+
+A registry listing is a snapshot a publisher took once. The repository is
+the living record. Check the listing's version and updated date against
+the repo's latest release — if the listing is older, assume its claims are
+older too. (Our own listing was 73 days and two versions behind the repo
+while carrying a claim we had already withdrawn; the date delta was visible
+the whole time.)
+
 — AegisGate Security · "Secure every AI interaction. Prove it."
