@@ -2,16 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.aegisgatesecurity/aegisgate-mcp",
   "title": "AegisGate MCP",
-  "description": "Secure MCP server framework with 23 security layers, 79 detection patterns, and deterministic threat detection. Zero deps. (ML withdrawn 2026-11-23 — see docs/ML-WITHDRAWN.md)",
+  "description": "Secure MCP server framework: 24 security layers, 132 deterministic detection patterns. Zero deps.",
   "repository": {
     "url": "https://github.com/aegisgatesecurity/aegisgate-mcp",
     "source": "github"
   },
-  "version": "1.8.1",
+  "version": "1.10.0",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/aegisgatesecurity/aegisgate-mcp:1.8.1",
+      "identifier": "ghcr.io/aegisgatesecurity/aegisgate-mcp:1.10.0",
       "transport": {
         "type": "streamable-http",
         "url": "http://0.0.0.0:8081/mcp"
