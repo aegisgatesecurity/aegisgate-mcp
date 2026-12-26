@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T15:24:18.279982847Z",
+  "generated_at": "2026-12-26T16:12:10.120462631Z",
   "entries": [
     {
       "rule_id": "dangerous_hardcoded_url_http",
@@ -125,7 +125,17 @@
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 60
+      "line": 67
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 72
+    },
+    {
+      "rule_id": "dangerous_hardcoded_url_http",
+      "artifact": ".github/workflows/publish-mcp-registry.yml",
+      "line": 89
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
