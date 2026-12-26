@@ -24,11 +24,11 @@ publishing forks, no separate "official" second repo.
 
 ## 3. Pin the OCI digest, not just the tag
 
-The registry offers `ghcr.io/aegisgatesecurity/aegisgate-mcp:1.10.0`.
+The registry offers `ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.0`.
 Verify what you pulled:
 
 ```sh
-docker manifest inspect ghcr.io/aegisgatesecurity/aegisgate-mcp:1.10.0
+docker manifest inspect ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.0
 ```
 
 Compare the digest against the same command run by anyone else — identical
