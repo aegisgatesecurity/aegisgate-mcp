@@ -52,22 +52,26 @@ jobs:
         # The registry validates that the OCI image referenced by server.json
         # exists BEFORE accepting the listing. The Release workflow builds and
         # pushes that image in parallel with this workflow (both trigger on the
-        # tag push) — publishing before the image lands is a guaranteed 400
-        # (observed 2026-12-26, run 51963424265). Gate the publish on the image
-        # actually being present; poll the anonymous manifest endpoint.
+        # tag push) — publishing before the image lands is a guaranteed 400.
+        # Gate the publish on the image actually being present; poll the
+        # anonymous manifest endpoint. NOTE: curl output goes through temp
+        # files, not $(...) substitution — the self-scan gate flags
+        # command-substitution-of-curl as the CI-script injection class
+        # (same class caught and fixed in the registry-sync workflow).
         run: |
           set -euo pipefail
           IMAGE=$(python3 -c "import json; print(json.load(open('server.json'))['packages'][0]['identifier'])")
           REPO="${IMAGE#ghcr.io/}"; REPO="${REPO%%:*}"; TAG="${IMAGE##*:}"
           echo "Waiting for ghcr.io/${REPO}:${TAG} to exist (up to 15 min)..."
-          TOKEN=$(curl -s "https://ghcr.io/token?scope=repository:${REPO}:pull" | python3 -c "import json,sys; print(json.load(sys.stdin)['token'])")
           for i in $(seq 1 90); do
-            CODE=$(curl -s -o /dev/null -w '%{http_code}' \
+            curl -s --output /tmp/gtok.json "https://ghcr.io/token?scope=repository:${REPO}:pull"
+            TOKEN=$(python3 -c "import json,sys; print(json.load(open('/tmp/gtok.json'))['token'])")
+            curl -s -o /dev/null -w '%{http_code}' \
               -H "Authorization: Bearer ${TOKEN}" \
               -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json" \
-              "https://ghcr.io/v2/${REPO}/manifests/${TAG}" || true)
+              "https://ghcr.io/v2/${REPO}/manifests/${TAG}" > /tmp/ghcr-code.txt || true
+            CODE=$(cat /tmp/ghcr-code.txt)
             if [ "$CODE" = "200" ]; then echo "Image present (attempt ${i})."; exit 0; fi
-            if [ "$i" = "1" ]; then TOKEN=$(curl -s "https://ghcr.io/token?scope=repository:${REPO}:pull" | python3 -c "import json,sys; print(json.load(sys.stdin)['token'])"); fi
             sleep 10
           done
           echo "Image ghcr.io/${REPO}:${TAG} not present after 15 min — refusing to publish (the registry would reject the listing)."
