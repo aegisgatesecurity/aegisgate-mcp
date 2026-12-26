@@ -30,7 +30,7 @@ import (
 // ============================================================
 
 func TestToolExecutionTimeout(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ExecTimeout = 100 * time.Millisecond
 
 	handler.Registry.Register("slow-tool", "Slow tool", 10, nil)
@@ -65,7 +65,7 @@ func TestToolExecutionTimeout(t *testing.T) {
 }
 
 func TestToolExecutionSucceedsBeforeTimeout(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ExecTimeout = 5 * time.Second
 
 	handler.Registry.Register("fast-tool", "Fast tool", 10, nil)
@@ -95,7 +95,7 @@ func TestToolExecutionSucceedsBeforeTimeout(t *testing.T) {
 }
 
 func TestToolExecutionNoTimeout(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	handler.Registry.Register("no-timeout-tool", "No timeout", 10, nil)
 	handler.Registry.RegisterHandler("no-timeout-tool", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
@@ -123,7 +123,7 @@ func TestToolExecutionNoTimeout(t *testing.T) {
 
 func TestToolExecutionTimeoutAuditLog(t *testing.T) {
 	auditLogger, _ := NewAuditLogger("", 100)
-	handler := NewRequestHandler(nil, auditLogger, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), auditLogger, nil)
 	handler.ExecTimeout = 50 * time.Millisecond
 
 	handler.Registry.Register("slow", "Slow", 10, nil)
@@ -1038,7 +1038,7 @@ func TestRedactionInResponseScan(t *testing.T) {
 	}
 
 	// Bypass RBAC/policy authorizer for this test
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("echo", "Echo tool", 10, nil)
 	srv.RegisterToolHandler("echo", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {

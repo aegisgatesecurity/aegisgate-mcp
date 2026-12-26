@@ -141,7 +141,7 @@ func TestDemoToolEchoMissingMessage(t *testing.T) {
 // ============================================================
 
 func TestNotificationsInitializedNoID(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion,
@@ -155,7 +155,7 @@ func TestNotificationsInitializedNoID(t *testing.T) {
 }
 
 func TestNotificationsInitializedWithID(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion,
@@ -176,7 +176,7 @@ func TestNotificationsInitializedWithID(t *testing.T) {
 // ============================================================
 
 func TestInitializeParsesClientInfo(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 
 	params, _ := json.Marshal(map[string]interface{}{
@@ -215,7 +215,7 @@ func TestInitializeParsesClientInfo(t *testing.T) {
 }
 
 func TestInitializeWithoutClientInfo(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 
 	req := &JSONRPCRequest{
@@ -297,7 +297,7 @@ func TestCallToolWithMissingRequiredParam(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil // bypass auth for unit test
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through) // bypass auth for unit test
 
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 
@@ -344,7 +344,7 @@ func TestCallToolWithAllRequiredParams(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil // bypass auth for unit test
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through) // bypass auth for unit test
 
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 

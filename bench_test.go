@@ -36,8 +36,8 @@ func fastNano() int64 {
 // This is the baseline for all other benchmarks — any regression here
 // affects every request the server processes.
 func BenchmarkPing(b *testing.B) {
-	handler := NewRequestHandler(nil, nil, nil)
-	handler.Authorizer = nil
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
+	handler.Authorizer = allowAllAuthorizer()
 	handler.Registry.Register("ping", "ping tool", 10, nil)
 	handler.Registry.RegisterHandler("ping", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "pong", nil
@@ -57,7 +57,7 @@ func BenchmarkPing(b *testing.B) {
 // BenchmarkInitialize measures the cost of an initialize request,
 // including clientInfo parsing and capability advertisement.
 func BenchmarkInitialize(b *testing.B) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	conn := &Connection{ID: "bench", Session: &Session{ID: "bench"}}
 
@@ -75,7 +75,7 @@ func BenchmarkInitialize(b *testing.B) {
 
 // BenchmarkToolsList measures the cost of listing registered tools.
 func BenchmarkToolsList(b *testing.B) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("tool1", "Tool 1", 10, nil)
 	handler.Registry.Register("tool2", "Tool 2", 20, nil)
 	handler.Registry.Register("tool3", "Tool 3", 30, nil)
@@ -103,8 +103,8 @@ func BenchmarkAuthMiddleware(b *testing.B) {
 	}
 	authMgr := NewAuthManager(authCfg)
 
-	handler := NewRequestHandler(nil, nil, nil)
-	handler.Authorizer = nil
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
+	handler.Authorizer = allowAllAuthorizer()
 	handler.Registry.Register("ping", "ping", 10, nil)
 	handler.Registry.RegisterHandler("ping", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "pong", nil

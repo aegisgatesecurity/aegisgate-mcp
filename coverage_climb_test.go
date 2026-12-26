@@ -108,7 +108,7 @@ func TestRedactSkipsOverlappingRanges(t *testing.T) {
 // hardcodes context.Background(), so this defensive branch is exercised via
 // a direct handleCallTool call with a pre-cancelled context.
 func TestHandleCallToolCancelledContext(t *testing.T) {
-	h := &RequestHandler{Registry: NewToolRegistry()}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer(), Registry: NewToolRegistry()}
 	err := h.Registry.RegisterHandler("blocker", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		<-ctx.Done()
 		// Keep resultCh unready so the select deterministically picks Done.
@@ -146,7 +146,7 @@ func TestHandleCallToolCancelledContext(t *testing.T) {
 // TestHandleCallToolUnmarshalableResult covers handler.go's json.Marshal
 // failure branch when a tool returns a value that cannot be encoded.
 func TestHandleCallToolUnmarshalableResult(t *testing.T) {
-	h := &RequestHandler{Registry: NewToolRegistry()}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer(), Registry: NewToolRegistry()}
 	err := h.Registry.RegisterHandler("nan_tool", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return math.NaN(), nil
 	})
@@ -177,6 +177,7 @@ func TestHandleCallToolUnmarshalableResult(t *testing.T) {
 func TestEvasionBelowThresholdLoggedNotBlocked(t *testing.T) {
 	logs := captureLogs(t)
 	h := &RequestHandler{
+		Authorizer:      allowAllAuthorizer(),
 		Registry:        NewToolRegistry(),
 		EvasionDetector: evasion.NewEvasionDetector(),
 	}
@@ -220,7 +221,7 @@ func TestEvasionBelowThresholdLoggedNotBlocked(t *testing.T) {
 // TestHandleReadResourceNotFound covers handler.go's resource-read error
 // branch: reading an unregistered URI returns an invalid-params error.
 func TestHandleReadResourceNotFound(t *testing.T) {
-	h := &RequestHandler{ResourceReg: NewResourceRegistry()}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer(), ResourceReg: NewResourceRegistry()}
 
 	req := climbReq("resources/read", map[string]interface{}{"uri": "resource://missing"}, 4)
 	resp := h.HandleRequest(climbConn(), req)
@@ -242,7 +243,7 @@ func TestHandleReadResourceNotFound(t *testing.T) {
 // TestHandleUnsubscribeEmptyURI covers handler.go's empty-uri validation in
 // resources/unsubscribe.
 func TestHandleUnsubscribeEmptyURI(t *testing.T) {
-	h := &RequestHandler{}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer()}
 
 	req := climbReq("resources/unsubscribe", map[string]interface{}{"uri": ""}, 5)
 	resp := h.HandleRequest(climbConn(), req)
@@ -282,7 +283,7 @@ func climbCompletion(t *testing.T, resp *JSONRPCResponse) map[string]interface{}
 // TestPromptCompletionNilPromptRegistry covers handler.go's nil-PromptReg
 // branch of completion/complete (ref/prompt): an empty completion is returned.
 func TestPromptCompletionNilPromptRegistry(t *testing.T) {
-	h := &RequestHandler{}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer()}
 
 	req := climbReq("completion/complete", map[string]interface{}{
 		"ref":      map[string]interface{}{"type": "ref/prompt", "name": "missing-prompt"},
@@ -305,7 +306,7 @@ func TestPromptCompletionNilPromptRegistry(t *testing.T) {
 // TestResourceCompletionNilResourceRegistry covers handler.go's nil-ResourceReg
 // branch of completion/complete (ref/resource): an empty completion is returned.
 func TestResourceCompletionNilResourceRegistry(t *testing.T) {
-	h := &RequestHandler{}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer()}
 
 	req := climbReq("completion/complete", map[string]interface{}{
 		"ref": map[string]interface{}{"type": "ref/resource", "uri": "res://missing"},
@@ -340,7 +341,7 @@ func TestResourceCompletionCapsAt100(t *testing.T) {
 		}
 	}
 
-	h := &RequestHandler{ResourceReg: reg}
+	h := &RequestHandler{Authorizer: allowAllAuthorizer(), ResourceReg: reg}
 	req := climbReq("completion/complete", map[string]interface{}{
 		"ref": map[string]interface{}{"type": "ref/resource", "uri": "res://"},
 	}, 8)

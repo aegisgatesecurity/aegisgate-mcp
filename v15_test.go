@@ -189,7 +189,7 @@ func TestPerToolRateOverrideNotInMap(t *testing.T) {
 // TestCompletionPromptValidatesPromptExists verifies that prompt
 // completion rejects unknown prompts.
 func TestCompletionPromptValidatesPromptExists(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	params, _ := json.Marshal(map[string]interface{}{
 		"ref":      map[string]interface{}{"type": "ref/prompt", "name": "nonexistent"},
 		"argument": map[string]interface{}{"name": "topic", "value": "sec"},
@@ -207,7 +207,7 @@ func TestCompletionPromptValidatesPromptExists(t *testing.T) {
 // TestCompletionPromptValidatesArgument verifies that prompt completion
 // rejects undefined arguments.
 func TestCompletionPromptValidatesArgument(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	if err := handler.PromptReg.Register("code-review", "Code review prompt", []PromptArgument{
 		{Name: "language", Description: "Programming language", Required: true},
 	}, func(ctx context.Context, args map[string]string) (*GetPromptResult, error) {
@@ -231,7 +231,7 @@ func TestCompletionPromptValidatesArgument(t *testing.T) {
 // TestCompletionPromptValidArgument verifies that prompt completion
 // with a valid prompt and argument returns empty completions.
 func TestCompletionPromptValidArgument(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	if err := handler.PromptReg.Register("code-review", "Code review prompt", []PromptArgument{
 		{Name: "language", Description: "Programming language", Required: true},
 	}, func(ctx context.Context, args map[string]string) (*GetPromptResult, error) {
@@ -265,7 +265,7 @@ func TestCompletionPromptValidArgument(t *testing.T) {
 // TestCompletionResourceMatchesURI verifies resource completion matches
 // partial URIs against registered resources.
 func TestCompletionResourceMatchesURI(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	dummyHandler := func(ctx context.Context, uri string) (*ResourceContent, error) {
 		return &ResourceContent{URI: uri, Text: "content"}, nil
 	}
@@ -298,7 +298,7 @@ func TestCompletionResourceMatchesURI(t *testing.T) {
 
 // TestCompletionResourceNoMatch verifies empty completions when no URIs match.
 func TestCompletionResourceNoMatch(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	dummyHandler := func(ctx context.Context, uri string) (*ResourceContent, error) {
 		return &ResourceContent{URI: uri, Text: "content"}, nil
 	}
@@ -322,7 +322,7 @@ func TestCompletionResourceNoMatch(t *testing.T) {
 
 // TestCompletionUnknownRefType verifies unknown ref types are rejected.
 func TestCompletionUnknownRefType(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	params, _ := json.Marshal(map[string]interface{}{
 		"ref":      map[string]interface{}{"type": "ref/unknown"},
 		"argument": map[string]interface{}{"name": "x", "value": "y"},
@@ -360,7 +360,7 @@ func TestTemplatePrefix(t *testing.T) {
 // TestElicitInputNoCallback verifies ElicitInput returns error when no
 // callback is wired.
 func TestElicitInputNoCallback(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_, err := handler.ElicitInput(&ElicitationParams{
 		Message: "Enter your API key",
 	})
@@ -375,7 +375,7 @@ func TestElicitInputNoCallback(t *testing.T) {
 // TestElicitInputWithCallback verifies ElicitInput calls the callback
 // and returns the result.
 func TestElicitInputWithCallback(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ElicitationCallback = func(params *ElicitationParams) (*ElicitationResult, error) {
 		if params.Message != "Enter your name" {
 			t.Errorf("unexpected message: %s", params.Message)
@@ -408,7 +408,7 @@ func TestElicitInputWithCallback(t *testing.T) {
 
 // TestElicitInputClientDeclines verifies the callback can return decline.
 func TestElicitInputClientDeclines(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ElicitationCallback = func(params *ElicitationParams) (*ElicitationResult, error) {
 		return &ElicitationResult{Action: "decline"}, nil
 	}
@@ -520,7 +520,7 @@ func TestEvasionDetectorBlocksHighScore(t *testing.T) {
 	// manager, so the default RBAC Authorizer rejects the call before it
 	// reaches the evasion pipeline. Clear it so this test exercises the
 	// evasion block path it claims to test.
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -579,7 +579,7 @@ func TestEvasionDetectorLowScoreNotBlocked(t *testing.T) {
 	// manager, so the default RBAC Authorizer rejects the call before it
 	// reaches the evasion pipeline. Clear it so this test exercises the
 	// below-threshold evasion path it claims to test.
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	conn := &Connection{ID: "evas-low", Session: &Session{ID: "evas-low"}, AgentID: "authenticated"}
 

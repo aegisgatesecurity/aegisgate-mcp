@@ -1,4 +1,14 @@
 # Changelog
+## [1.11.0] - 2026-12-26 — code_execute Family Completeness + Fail-Closed Nil Authorizer
+
+- **`code_execute` audit (founder-GO'd 2026-12-26)** — pinned the enforcement posture of `code_execute_go/py/js` + `shell_command` at the tool boundary (8-test suite, `audit_codeexec_approval_test.go`): the tools are **absent, not gated** — no registration, no handler, no execution path exists in the standalone server; the platform's `toolauth` RequireApproval layer was never ported and is not needed for tools that cannot run. Fail-closed verified on three independent pins: empty session ID denied at the authorizer; the only auto-registered agent is RoleRestricted (cannot execute any code-execution variant); privileged role denied on all four dangerous tools.
+- **Risk-model consistency fix** (`rbac.go`): `code_execute_js` was missing from the medium-risk map — it scored risk 10 while `code_execute_go`/`_py` scored 50. Same tool class, divergent scores; now uniform at 50 (AUDIT-4).
+- **Chain-analyzer blindspot fix** (`guardrails.go`): the privilege-escalation detector's `highRiskTools` omitted the entire `code_execute` family — a `file_read → code_execute` escalation sequence was not flagged. The full family is now in the map (AUDIT-5).
+- **Fail-closed nil authorizer** (`handler.go`): a `RequestHandler` constructed without a `ToolAuthorizer` now **denies all `tools/call`** with an explicit error instead of executing unauthenticated. The shipped server was never exposed (it wires `PolicyAuthorizer`→`RBAC` unconditionally); this closes the library-level seam for every downstream consumer (AUDIT-8). Test suites now wire an explicit `allowAllAuthorizer()` helper (145 call sites) — permissive assumptions in tests are now visible, not inherited.
+- **Documented seams held by pins**: explicit per-tool grants override role defaults (standard RBAC explicit-grant semantics; sibling tools verified not to leak through a grant); empty policy engine + RBAC fallback + no session = deny.
+
+Gate: `go test .` green (full suite, 2 runs); 8 audit pins passing. 2 commits since v1.10.0 (98f69fe, 621ae67).
+
 ## [1.10.0] - 2026-12-11 — MCP Guards Itself: Vendored Protocol-Class IOC Guard (iocguard)
 
 - **`internal/iocguard` — vendored MCP-protocol IOC subset + expiry-aware guard** (#95, 6da0a9b): the MCP/HTTP-protocol-class rows of the platform adjudicated bundle (`pkg/ioc/data/artex-adjudicated-2026-12-11.json`, platform main @ 302fc622, 2,224 adjudicated) vendored as a checksum-guarded copy — **350 rows** (hexstrike 329: 150 `@mcp.tool` names, 156 `@app.route` paths, agent-class/port/env/header rows; loop 18: 15 graphd protocol keys + `X-Loop-Tool-Token` + lease URIs; strix 3: `X-Strix-Workspace`/`X-Strix-Authorization` + billing route). Deterministic in-repo extraction (`ExtractSubset`), expiry-aware exact-match guard (expired rows ignored at check time).

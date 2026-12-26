@@ -360,31 +360,42 @@ func (h *RequestHandler) handleCallTool(ctx context.Context, conn *Connection, r
 		}
 	}
 
-	// Authorize
-	if h.Authorizer != nil {
-		authz, err := h.Authorizer.Authorize(ctx, &AuthorizationCall{
-			Name:       toolName,
-			Parameters: toolParams,
-			SessionID:  sessionID,
-			AgentID:    agentID,
-		})
-		if err != nil {
-			slog.Error("authorization error", "error", err)
-			return h.handleToolResult(req.ID, "Authorization error", true)
+	// Authorize — fail-closed: a handler constructed without an authorizer
+	// denies ALL tool calls. The shipped server always wires
+	// PolicyAuthorizer→RBAC (secured_server.go); library consumers must do
+	// the same or get deny-by-default, never silent pass-through.
+	if h.Authorizer == nil {
+		if h.AuditLogger != nil {
+			h.AuditLogger.Log(ctx, &AuditEntry{
+				Type: "tool_denied", SessionID: sessionID, AgentID: agentID,
+				ToolName: toolName, Error: "no authorizer configured",
+			})
 		}
-		if !authz.Allowed {
-			if h.AuditLogger != nil {
-				h.AuditLogger.Log(ctx, &AuditEntry{
-					Type: "tool_denied", SessionID: sessionID, AgentID: agentID,
-					ToolName: toolName, Error: authz.Reason,
-				})
-			}
-			msg := "Tool call denied"
-			if authz.Reason != "" {
-				msg += ": " + authz.Reason
-			}
-			return h.handleToolResult(req.ID, msg, true)
+		return h.handleToolResult(req.ID,
+			"Tool call denied: no authorizer configured (fail-closed) — wire a ToolAuthorizer when constructing the RequestHandler", true)
+	}
+	authz, err := h.Authorizer.Authorize(ctx, &AuthorizationCall{
+		Name:       toolName,
+		Parameters: toolParams,
+		SessionID:  sessionID,
+		AgentID:    agentID,
+	})
+	if err != nil {
+		slog.Error("authorization error", "error", err)
+		return h.handleToolResult(req.ID, "Authorization error", true)
+	}
+	if !authz.Allowed {
+		if h.AuditLogger != nil {
+			h.AuditLogger.Log(ctx, &AuditEntry{
+				Type: "tool_denied", SessionID: sessionID, AgentID: agentID,
+				ToolName: toolName, Error: authz.Reason,
+			})
 		}
+		msg := "Tool call denied"
+		if authz.Reason != "" {
+			msg += ": " + authz.Reason
+		}
+		return h.handleToolResult(req.ID, msg, true)
 	}
 
 	// Validate parameters against the tool's inputSchema (required fields)

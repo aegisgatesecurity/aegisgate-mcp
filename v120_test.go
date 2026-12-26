@@ -29,7 +29,7 @@ func TestProtocolVersion2025(t *testing.T) {
 }
 
 func TestInitializeReturnsProtocolVersion2025(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion,
 		Method:  "initialize",
@@ -124,7 +124,7 @@ func TestResourceRegistryReadNotFound(t *testing.T) {
 }
 
 func TestHandleListResourcesWithRegistered(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_ = handler.ResourceReg.Register("file:///config", "Config", "Server config", "application/json",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: `{"key":"value"}`, MimeType: "application/json"}, nil
@@ -147,7 +147,7 @@ func TestHandleListResourcesWithRegistered(t *testing.T) {
 }
 
 func TestHandleReadResourceWithRegistered(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_ = handler.ResourceReg.Register("file:///test", "Test", "", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "hello world"}, nil
@@ -171,7 +171,7 @@ func TestHandleReadResourceWithRegistered(t *testing.T) {
 }
 
 func TestHandleReadResourceMissingURI(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "resources/read", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -265,7 +265,7 @@ func TestPromptRegistryGetNotFound(t *testing.T) {
 }
 
 func TestHandleListPromptsWithRegistered(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_ = handler.PromptReg.Register("code_review", "Code review prompt", []PromptArgument{
 		{Name: "language", Description: "Programming language", Required: true},
 	}, func(ctx context.Context, args map[string]string) (*GetPromptResult, error) {
@@ -289,7 +289,7 @@ func TestHandleListPromptsWithRegistered(t *testing.T) {
 }
 
 func TestHandleGetPromptWithRegistered(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_ = handler.PromptReg.Register("greeting", "Greeting", nil,
 		func(ctx context.Context, args map[string]string) (*GetPromptResult, error) {
 			return &GetPromptResult{
@@ -312,7 +312,7 @@ func TestHandleGetPromptWithRegistered(t *testing.T) {
 }
 
 func TestHandleGetPromptMissingName(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "prompts/get", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -479,7 +479,7 @@ func httpPostWithSession(t *testing.T, addr, sessionID, body string) *http.Respo
 }
 
 func TestStreamableHTTPInitialize(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -518,7 +518,7 @@ func TestStreamableHTTPInitialize(t *testing.T) {
 }
 
 func TestStreamableHTTPMethodNotAllowed(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -544,7 +544,7 @@ func TestStreamableHTTPMethodNotAllowed(t *testing.T) {
 }
 
 func TestStreamableHTTPPing(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -566,7 +566,7 @@ func TestStreamableHTTPPing(t *testing.T) {
 }
 
 func TestStreamableHTTPNotification(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -589,7 +589,7 @@ func TestStreamableHTTPNotification(t *testing.T) {
 }
 
 func TestStreamableHTTPParseError(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -611,7 +611,7 @@ func TestStreamableHTTPParseError(t *testing.T) {
 }
 
 func TestStreamableHTTPToolsList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register a tool
 	_ = handler.Registry.Register("ping", "Returns pong", 10, map[string]interface{}{"type": "object"})
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
@@ -652,7 +652,7 @@ func TestStreamableHTTPToolsList(t *testing.T) {
 // ============================================================
 
 func TestStreamableHTTPSessionRequired(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -672,7 +672,7 @@ func TestStreamableHTTPSessionRequired(t *testing.T) {
 }
 
 func TestStreamableHTTPInvalidSession(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -692,7 +692,7 @@ func TestStreamableHTTPInvalidSession(t *testing.T) {
 }
 
 func TestStreamableHTTPDeleteSession(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -730,7 +730,7 @@ func TestStreamableHTTPDeleteSession(t *testing.T) {
 }
 
 func TestStreamableHTTPDeleteWithoutSession(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -756,7 +756,7 @@ func TestStreamableHTTPDeleteWithoutSession(t *testing.T) {
 }
 
 func TestStreamableHTTPSessionPersistsAcrossRequests(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -786,7 +786,7 @@ func TestStreamableHTTPSessionPersistsAcrossRequests(t *testing.T) {
 }
 
 func TestStreamableHTTPSubscribe(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.Register("test://resource", "test", "test resource", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "test"}, nil
@@ -871,7 +871,7 @@ func readSSEBody(t *testing.T, resp *http.Response) string {
 }
 
 func TestStreamableHTTPSSEInitialize(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -907,7 +907,7 @@ func TestStreamableHTTPSSEInitialize(t *testing.T) {
 }
 
 func TestStreamableHTTPSSEPing(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -943,7 +943,7 @@ func TestStreamableHTTPSSEPing(t *testing.T) {
 }
 
 func TestStreamableHTTPSSENotification(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -975,7 +975,7 @@ func TestStreamableHTTPSSENotification(t *testing.T) {
 }
 
 func TestStreamableHTTPSSEToolsList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	_ = handler.Registry.Register("test_tool", "A test tool", 10, map[string]interface{}{"type": "object"})
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
@@ -1009,7 +1009,7 @@ func TestStreamableHTTPSSEToolsList(t *testing.T) {
 }
 
 func TestStreamableHTTPSSESessionRequired(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1029,7 +1029,7 @@ func TestStreamableHTTPSSESessionRequired(t *testing.T) {
 }
 
 func TestStreamableHTTPAcceptJSONStillWorks(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1183,7 +1183,7 @@ func TestServeWithOptionsHTTPIntegration(t *testing.T) {
 // ============================================================
 
 func TestHandleReadResourceWithRegisteredHandler(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.Register("file:///test2", "Test2", "Test resource 2", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "hello", MimeType: "text/plain"}, nil
@@ -1206,7 +1206,7 @@ func TestHandleReadResourceWithRegisteredHandler(t *testing.T) {
 // ============================================================
 
 func TestHandleGetPromptWithArguments(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.PromptReg.Register("greeting2", "Greeting 2", []PromptArgument{
 		{Name: "name", Required: true},
 	}, func(ctx context.Context, args map[string]string) (*GetPromptResult, error) {
@@ -1237,7 +1237,7 @@ func TestHandleGetPromptWithArguments(t *testing.T) {
 // ============================================================
 
 func TestScanSchemaForPoisoningNested(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Tool with nested schema containing injection in enum default
 	err := handler.Registry.RegisterWithScanning(
 		"nested_tool",
@@ -1289,7 +1289,7 @@ func TestSecuredServerScanToolForPoisoningClean(t *testing.T) {
 // ============================================================
 
 func TestInitializeCapabilities(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{Method: "initialize", Params: json.RawMessage(`{"clientInfo":{"name":"test","version":"1.0"}}`), ID: 1}
 	resp := handler.HandleRequest(nil, req)
 	if resp == nil || resp.Error != nil {
@@ -1333,7 +1333,7 @@ func TestInitializeCapabilities(t *testing.T) {
 }
 
 func TestNotificationsCancelled(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// notifications/cancelled is a notification (no ID) → should return nil
 	req := &JSONRPCRequest{Method: "notifications/cancelled", Params: json.RawMessage(`{"requestId":"abc123"}`)}
 	resp := handler.HandleRequest(nil, req)
@@ -1343,7 +1343,7 @@ func TestNotificationsCancelled(t *testing.T) {
 }
 
 func TestPaginationToolsSmallList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register 3 tools — under page size, should return all with no nextCursor
 	for i := 0; i < 3; i++ {
 		name := fmt.Sprintf("tool_%d", i)
@@ -1367,7 +1367,7 @@ func TestPaginationToolsSmallList(t *testing.T) {
 }
 
 func TestPaginationToolsLargeList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register 150 tools — exceeds DefaultPageSize (100)
 	for i := 0; i < 150; i++ {
 		name := fmt.Sprintf("tool_%d", i)
@@ -1408,7 +1408,7 @@ func TestPaginationToolsLargeList(t *testing.T) {
 }
 
 func TestPaginationResourcesLargeList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register 150 resources
 	for i := 0; i < 150; i++ {
 		uri := fmt.Sprintf("test://resource_%d", i)
@@ -1435,7 +1435,7 @@ func TestPaginationResourcesLargeList(t *testing.T) {
 }
 
 func TestPaginationPromptsLargeList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register 150 prompts
 	for i := 0; i < 150; i++ {
 		name := fmt.Sprintf("prompt_%d", i)
@@ -1462,7 +1462,7 @@ func TestPaginationPromptsLargeList(t *testing.T) {
 }
 
 func TestPaginationCursorBeyondEnd(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("only_tool", "test", 10, nil)
 	// Request cursor way beyond end
 	req := &JSONRPCRequest{Method: "tools/list", Params: json.RawMessage(`{"cursor":"9999"}`), ID: 1}
@@ -1480,7 +1480,7 @@ func TestPaginationCursorBeyondEnd(t *testing.T) {
 }
 
 func TestPaginationInvalidCursor(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("tool_a", "test", 10, nil)
 	// Invalid cursor should be treated as offset 0
 	req := &JSONRPCRequest{Method: "tools/list", Params: json.RawMessage(`{"cursor":"not-a-number"}`), ID: 1}
@@ -1504,7 +1504,7 @@ func TestPaginationInvalidCursor(t *testing.T) {
 // TestNotifyListChanged verifies that NotifyListChanged calls the
 // notification callback with the correct method.
 func TestNotifyListChanged(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	var calledMethod string
 	handler.NotifyCallback = func(method string, params interface{}) {
 		calledMethod = method
@@ -1525,7 +1525,7 @@ func TestNotifyListChanged(t *testing.T) {
 
 // TestNotifyListChangedNoCallback verifies that nil callback doesn't panic.
 func TestNotifyListChangedNoCallback(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// NotifyCallback is nil — should be a no-op
 	handler.NotifyListChanged("tools")
 	// No panic = pass
@@ -1533,7 +1533,7 @@ func TestNotifyListChangedNoCallback(t *testing.T) {
 
 // TestResourceSubscriptionLifecycle tests subscribe → notify → unsubscribe.
 func TestResourceSubscriptionLifecycle(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.Register("test://doc", "doc", "test doc", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "content"}, nil
@@ -1596,7 +1596,7 @@ func TestResourceSubscriptionLifecycle(t *testing.T) {
 
 // TestSubscribeNonexistentResource verifies subscribe rejects unknown URIs.
 func TestSubscribeNonexistentResource(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	currentSessionID.Set("test-session")
 	defer func() { currentSessionID.Set("") }()
 
@@ -1620,7 +1620,7 @@ func TestSubscribeNonexistentResource(t *testing.T) {
 
 // TestSubscribeMissingURI verifies subscribe requires a URI parameter.
 func TestSubscribeMissingURI(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	currentSessionID.Set("test-session")
 	defer func() { currentSessionID.Set("") }()
 
@@ -1641,7 +1641,7 @@ func TestSubscribeMissingURI(t *testing.T) {
 
 // TestResourceTemplatesList verifies resources/templates/list returns registered templates.
 func TestResourceTemplatesList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.RegisterTemplate(
 		"file:///projects/{projectName}/docs/{docName}",
 		"Project Documentation",
@@ -1676,7 +1676,7 @@ func TestResourceTemplatesList(t *testing.T) {
 
 // TestResourceTemplatesListEmpty verifies templates/list returns empty when no templates.
 func TestResourceTemplatesListEmpty(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion,
 		Method:  "resources/templates/list",
@@ -1762,7 +1762,7 @@ func TestSecuredServerRegisterResourceTemplate(t *testing.T) {
 // are delivered as SSE events to connected clients through the full stack:
 // handler → broadcastNotification → SSE connection → client reads data event.
 func TestSSENotificationDelivery(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1851,7 +1851,7 @@ func TestSSENotificationDelivery(t *testing.T) {
 // registerSSEConn, unregisterSSEConn, and broadcastNotification delivery
 // through a GET-based stream (not POST).
 func TestSSEGetStream(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1940,7 +1940,7 @@ func TestSSEGetStream(t *testing.T) {
 // TestSSEGetStreamNoSession verifies that GET /mcp without a session ID
 // returns 400 Bad Request.
 func TestSSEGetStreamNoSession(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1967,7 +1967,7 @@ func TestSSEGetStreamNoSession(t *testing.T) {
 // TestSSEGetStreamInvalidSession verifies that GET /mcp with an invalid
 // session ID returns 404 Not Found.
 func TestSSEGetStreamInvalidSession(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -1995,7 +1995,7 @@ func TestSSEGetStreamInvalidSession(t *testing.T) {
 // TestBroadcastNotificationNoConnections verifies that broadcastNotification
 // does not panic when there are no active SSE connections.
 func TestBroadcastNotificationNoConnections(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -2016,7 +2016,7 @@ func TestBroadcastNotificationNoConnections(t *testing.T) {
 // broadcastNotification do not race on the SSE ResponseWriter. The sseConn
 // mutex serializes writes. Run with -race to verify.
 func TestBroadcastNotificationConcurrent(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
 		return handler.HandleRequest(conn, req)
 	})
@@ -2092,7 +2092,7 @@ func TestSSEServerWriteTimeoutZero(t *testing.T) {
 }
 
 func TestUnsubscribeWithoutSubscribe(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.Register("test://resource", "test", "test", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "test"}, nil

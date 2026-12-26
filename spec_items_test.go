@@ -17,7 +17,7 @@ import (
 // ============================================================
 
 func TestResourcesList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "resources/list", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil || resp.Error != nil {
@@ -33,7 +33,7 @@ func TestResourcesList(t *testing.T) {
 }
 
 func TestResourcesRead(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "resources/read", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -45,7 +45,7 @@ func TestResourcesRead(t *testing.T) {
 }
 
 func TestResourcesSubscribe(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	// Register a resource so subscribe can find it
 	handler.ResourceReg.Register("test://resource", "test", "test resource", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
@@ -70,7 +70,7 @@ func TestResourcesSubscribe(t *testing.T) {
 }
 
 func TestResourcesUnsubscribe(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.ResourceReg.Register("test://resource", "test", "test resource", "text/plain",
 		func(ctx context.Context, uri string) (*ResourceContent, error) {
 			return &ResourceContent{URI: uri, Text: "test"}, nil
@@ -104,7 +104,7 @@ func TestResourcesUnsubscribe(t *testing.T) {
 }
 
 func TestPromptsList(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "prompts/list", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil || resp.Error != nil {
@@ -120,7 +120,7 @@ func TestPromptsList(t *testing.T) {
 }
 
 func TestPromptsGet(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "prompts/get", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -136,7 +136,7 @@ func TestPromptsGet(t *testing.T) {
 // ============================================================
 
 func TestLoggingSetLevel(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	params, _ := json.Marshal(map[string]interface{}{"level": "debug"})
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion,
@@ -154,7 +154,7 @@ func TestLoggingSetLevel(t *testing.T) {
 }
 
 func TestLoggingSetLevelNoParams(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "logging/setLevel", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil || resp.Error != nil {
@@ -167,7 +167,7 @@ func TestLoggingSetLevelNoParams(t *testing.T) {
 // ============================================================
 
 func TestCompletionComplete(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "completion/complete", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil || resp.Error != nil {
