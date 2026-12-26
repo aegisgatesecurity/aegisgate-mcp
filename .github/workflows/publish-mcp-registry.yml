@@ -77,7 +77,35 @@ jobs:
           echo "Image ghcr.io/${REPO}:${TAG} not present after 15 min — refusing to publish (the registry would reject the listing)."
           exit 1
 
+      - name: Check if version already published (idempotent re-publish)
+        # Re-publishing an existing version gets a 400 version_already_exists,
+        # which fails the run and alarms the CI watch — even though the state
+        # is exactly what we wanted. Query the registry first: if the version
+        # is already listed, skip the publish step; the verify readback still
+        # runs and proves the listing is correct.
+        id: dupcheck
+        run: |
+          set -euo pipefail
+          NAME=$(python3 -c "import json; print(json.load(open('server.json'))['name'])")
+          VERSION=$(python3 -c "import json; print(json.load(open('server.json'))['version'])")
+          ENC=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" "$NAME")
+          curl -s --output /tmp/vers.json "https://registry.modelcontextprotocol.io/v0.1/servers/${ENC}/versions"
+          if python3 - "$NAME" "$VERSION" <<'PY'
+          import json, sys
+          name, version = sys.argv[1], sys.argv[2]
+          d = json.load(open('/tmp/vers.json'))
+          found = any(s.get('server', {}).get('version') == version for s in d.get('servers', []))
+          sys.exit(0 if found else 1)
+          PY
+          then
+            echo "Version ${VERSION} already published — skipping publish, verifying listing."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish server to MCP Registry
+        if: steps.dupcheck.outputs.published != 'true'
         run: ./mcp-publisher publish
 
       - name: Verify listing (API readback)
