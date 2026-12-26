@@ -238,7 +238,7 @@ func TestStdioTransportContextCancel(t *testing.T) {
 func TestHealthServerHealthz(t *testing.T) {
 	srv := &SecuredMCPServer{
 		config:  DefaultServerConfig(),
-		handler: NewRequestHandler(nil, nil, nil),
+		handler: NewRequestHandler(allowAllAuthorizer(), nil, nil),
 	}
 	hs := newHealthServer("127.0.0.1:0", srv)
 	ctx, cancel := context.WithCancel(context.Background())
@@ -279,7 +279,7 @@ func TestHealthServerHealthz(t *testing.T) {
 func TestHealthServerReadyz(t *testing.T) {
 	srv := &SecuredMCPServer{
 		config:  DefaultServerConfig(),
-		handler: NewRequestHandler(nil, nil, nil),
+		handler: NewRequestHandler(allowAllAuthorizer(), nil, nil),
 	}
 	hs := newHealthServer("127.0.0.1:0", srv)
 	ctx, cancel := context.WithCancel(context.Background())

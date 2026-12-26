@@ -201,7 +201,7 @@ func TestServerGapBatchLastSeenUpdate(t *testing.T) {
 // batch dispatch branch that routes each batch item through the configured
 // *RequestHandler when no HandleFunc is set.
 func TestServerGapBatchDispatchWithHandler(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	srv := NewServer(&ServerConfig{
 		Address:      "127.0.0.1:0",
 		Handler:      handler,

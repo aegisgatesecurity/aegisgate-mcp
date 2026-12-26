@@ -36,7 +36,7 @@ const maxFuzzInputSize = 1 << 20 // 1 MiB
 // ---------------------------------------------------------------------------
 
 func FuzzHandleRequest(f *testing.F) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	// Seed corpus — valid, edge-case, and malformed-but-valid-JSON inputs.
 	f.Add([]byte(`{"jsonrpc":"2.0","method":"initialize","id":1}`))
@@ -100,7 +100,7 @@ func FuzzHandleRequestWithAuth(f *testing.F) {
 	}
 	authMgr := NewAuthManager(authCfg)
 
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	// Wire auth middleware around handler.
 	inner := func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
@@ -164,8 +164,8 @@ func FuzzHandleRequestWithAuth(f *testing.F) {
 // ---------------------------------------------------------------------------
 
 func FuzzHandleRequestWithScanner(f *testing.F) {
-	handler := NewRequestHandler(nil, nil, nil)
-	handler.Authorizer = nil
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
+	handler.Authorizer = allowAllAuthorizer()
 
 	// Register a tool that returns a fixed string; the scanner will
 	// inspect it for every fuzz input.

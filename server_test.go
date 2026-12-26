@@ -16,7 +16,7 @@ import (
 // --- Server TCP layer ---
 
 func TestServerStartAndStop(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	srv := NewServer(&ServerConfig{
 		Address: "127.0.0.1:0",
 		Handler: handler,
@@ -59,7 +59,7 @@ func TestServerStartListenError(t *testing.T) {
 }
 
 func TestServerHandleConnectionWithHandler(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	srv := NewServer(&ServerConfig{
 		Address:      "127.0.0.1:0",
 		Handler:      handler,
@@ -188,7 +188,7 @@ func TestServerNoHandler(t *testing.T) {
 func TestServerMalformedJSON(t *testing.T) {
 	srv := NewServer(&ServerConfig{
 		Address:      "127.0.0.1:0",
-		Handler:      NewRequestHandler(nil, nil, nil),
+		Handler:      NewRequestHandler(allowAllAuthorizer(), nil, nil),
 		ReadTimeout:  2 * time.Second,
 		WriteTimeout: 2 * time.Second,
 		IdleTimeout:  5 * time.Second,
@@ -225,7 +225,7 @@ func TestServerMalformedJSON(t *testing.T) {
 func TestServerIdleTimeout(t *testing.T) {
 	srv := NewServer(&ServerConfig{
 		Address:      "127.0.0.1:0",
-		Handler:      NewRequestHandler(nil, nil, nil),
+		Handler:      NewRequestHandler(allowAllAuthorizer(), nil, nil),
 		ReadTimeout:  200 * time.Millisecond,
 		WriteTimeout: 2 * time.Second,
 		IdleTimeout:  300 * time.Millisecond, // very short idle
@@ -760,7 +760,7 @@ func TestExtractResponseTextNonResult(t *testing.T) {
 func TestServerAddressFormat(t *testing.T) {
 	srv := NewServer(&ServerConfig{
 		Address: "127.0.0.1:0",
-		Handler: NewRequestHandler(nil, nil, nil),
+		Handler: NewRequestHandler(allowAllAuthorizer(), nil, nil),
 	})
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

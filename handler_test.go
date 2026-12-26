@@ -13,7 +13,7 @@ import (
 // --- RequestHandler dispatch ---
 
 func TestHandleRequestInitialize(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "initialize", ID: 1}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp.Error != nil {
@@ -39,7 +39,7 @@ func TestHandleRequestInitialize(t *testing.T) {
 }
 
 func TestHandleRequestPing(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "ping", ID: 2}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp.Error != nil {
@@ -51,7 +51,7 @@ func TestHandleRequestPing(t *testing.T) {
 }
 
 func TestHandleRequestListTools(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("tool1", "desc", 10, nil)
 	handler.Registry.Register("tool2", "desc", 20, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "tools/list", ID: 3}
@@ -75,7 +75,7 @@ func TestHandleRequestListTools(t *testing.T) {
 }
 
 func TestHandleRequestMethodNotFound(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "unknown/method", ID: 4}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp.Error == nil {
@@ -90,7 +90,7 @@ func TestHandleRequestMethodNotFound(t *testing.T) {
 }
 
 func TestHandleCallToolSuccess(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("echo", "echo tool", 10, nil)
 	handler.Registry.RegisterHandler("echo", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "echo: hello", nil
@@ -119,7 +119,7 @@ func TestHandleCallToolSuccess(t *testing.T) {
 }
 
 func TestHandleCallToolNotFound(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	params, _ := json.Marshal(map[string]interface{}{"name": "nonexistent"})
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "tools/call", Params: params, ID: 6}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
@@ -138,7 +138,7 @@ func TestHandleCallToolNotFound(t *testing.T) {
 }
 
 func TestHandleCallToolHandlerError(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("fail", "failing tool", 10, nil)
 	handler.Registry.RegisterHandler("fail", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return nil, &json.SyntaxError{Offset: 0}
@@ -157,7 +157,7 @@ func resp_err(name string) *JSONRPCRequest {
 }
 
 func TestHandleCallToolWithNilConn(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("safe", "safe tool", 5, nil)
 	handler.Registry.RegisterHandler("safe", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "ok", nil
@@ -172,7 +172,7 @@ func TestHandleCallToolWithNilConn(t *testing.T) {
 }
 
 func TestHandleCallToolWithNilParams(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	handler.Registry.Register("safe", "safe tool", 5, nil)
 	handler.Registry.RegisterHandler("safe", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "ok", nil
@@ -189,7 +189,7 @@ func TestHandleCallToolWithAuditLogger(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewAuditLogger: %v", err)
 	}
-	handler := NewRequestHandler(nil, auditLogger, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), auditLogger, nil)
 	handler.Registry.Register("audited", "audited tool", 5, nil)
 	handler.Registry.RegisterHandler("audited", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
 		return "ok", nil

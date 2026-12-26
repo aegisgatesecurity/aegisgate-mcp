@@ -28,7 +28,7 @@ func TestStructuredToolResultIsJSON(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 	params, _ := json.Marshal(map[string]interface{}{"name": "system_info"})
@@ -70,7 +70,7 @@ func TestStringToolResultUnchanged(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 	params, _ := json.Marshal(map[string]interface{}{"name": "ping"})
@@ -183,7 +183,7 @@ func TestStdioValidationWiredIn(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Register a tool that receives a string parameter
 	srv.RegisterTool("exec_cmd", "Execute a command", 50, map[string]interface{}{
@@ -230,7 +230,7 @@ func TestStdioValidationAllowsSafeParams(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	conn := &Connection{ID: "c1", Session: &Session{ID: "c1"}}
 	// echo with a safe message
@@ -261,7 +261,7 @@ func TestMaxSessionsEnforced(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	defer srv.Stop()
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Fill up sessions with 2 tool calls (each creates a session in guardrails)
 	conn1 := &Connection{ID: "c1", Session: &Session{ID: "s1"}}
@@ -303,7 +303,7 @@ func TestMaxSessionsEnforced(t *testing.T) {
 // ============================================================
 
 func TestResponseIDZeroPreserved(t *testing.T) {
-	handler := NewRequestHandler(nil, nil, nil)
+	handler := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "ping", ID: float64(0)}
 	resp := handler.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 

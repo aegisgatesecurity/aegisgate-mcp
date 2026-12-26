@@ -44,7 +44,7 @@ func TestLevelFilterHandlerWithGroup(t *testing.T) {
 // ============================================================
 
 func TestCovMaxHandleCallToolNilResult(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.Registry.Register("nil_tool", "Returns nil", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
 	})
@@ -60,7 +60,7 @@ func TestCovMaxHandleCallToolNilResult(t *testing.T) {
 }
 
 func TestHandleCallToolErrorResult(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.Registry.Register("err_tool", "Returns error", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
 	})
@@ -76,7 +76,7 @@ func TestHandleCallToolErrorResult(t *testing.T) {
 }
 
 func TestHandleCallToolMapResult(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.Registry.Register("map_tool", "Returns map", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
 	})
@@ -92,7 +92,7 @@ func TestHandleCallToolMapResult(t *testing.T) {
 }
 
 func TestHandleCallToolNoParams(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "tools/call", ID: 1}
 	resp := h.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -105,7 +105,7 @@ func TestHandleCallToolNoParams(t *testing.T) {
 // ============================================================
 
 func TestHandleReadResourceNoParams(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "resources/read", ID: 1}
 	resp := h.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -118,7 +118,7 @@ func TestHandleReadResourceNoParams(t *testing.T) {
 // ============================================================
 
 func TestHandleCompleteInvalidParams(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{
 		JSONRPC: JSONRPCVersion, Method: "completion/complete", ID: 1,
 		Params: json.RawMessage(`{invalid json`),
@@ -130,7 +130,7 @@ func TestHandleCompleteInvalidParams(t *testing.T) {
 }
 
 func TestHandleCompleteUnknownRefType(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	params, _ := json.Marshal(map[string]interface{}{
 		"ref":      map[string]interface{}{"type": "ref/unknown"},
 		"argument": map[string]interface{}{"name": "x", "value": "y"},
@@ -147,7 +147,7 @@ func TestHandleCompleteUnknownRefType(t *testing.T) {
 // ============================================================
 
 func TestCovMaxHandleResourceCompletionWithTemplates(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.ResourceReg.RegisterTemplate("file:///{path}", "File", "File resource", "text/plain")
 
 	params, _ := json.Marshal(map[string]interface{}{
@@ -224,7 +224,7 @@ func TestResponseScanBlocked(t *testing.T) {
 	cfg := DefaultServerConfig()
 	cfg.AuthToken = ""
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("leak", "Leaks PII", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
@@ -256,7 +256,7 @@ func TestResponseScanRedactEnabled(t *testing.T) {
 	cfg.BlockOnXSS = false
 	cfg.BlockOnPromptInject = false
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("redact_test", "Contains PII", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
@@ -332,7 +332,7 @@ func TestRegisterDemoToolsAndExecute(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	if err := RegisterDemoTools(srv); err != nil {
 		t.Fatalf("RegisterDemoTools: %v", err)
@@ -716,7 +716,7 @@ func TestCheckToolRateLimitBlocked(t *testing.T) {
 	cfg := DefaultServerConfig()
 	cfg.MaxCallsPerToolPerSession = 2
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("limited", "Limited tool", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
@@ -775,7 +775,7 @@ func TestTCPBatchParseError(t *testing.T) {
 	cfg.Address = "127.0.0.1:0"
 	cfg.AuthToken = ""
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -806,7 +806,7 @@ func TestTCPSingleParseError(t *testing.T) {
 	cfg.Address = "127.0.0.1:0"
 	cfg.AuthToken = ""
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -838,7 +838,7 @@ func TestTCPSingleParseError(t *testing.T) {
 // ============================================================
 
 func TestHandleCallToolTimeout(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.ExecTimeout = 100 * time.Millisecond
 	h.Registry.Register("timeout_tool", "Times out", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
@@ -861,7 +861,7 @@ func TestHandleCallToolTimeout(t *testing.T) {
 
 func TestCovMaxHandleCallToolWithAuditLogger(t *testing.T) {
 	logger := &countingAuditLogger{}
-	h := NewRequestHandler(nil, logger, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), logger, nil)
 	h.Registry.Register("audited", "Audited tool", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
 	})
@@ -1193,7 +1193,7 @@ func TestCovMaxResponseScanLargeOutput(t *testing.T) {
 	cfg := DefaultServerConfig()
 	cfg.AuthToken = ""
 	srv, _ := NewSecuredMCPServer(cfg)
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("big", "Returns large output", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
@@ -1309,7 +1309,7 @@ func TestCovMaxCreateSessionExistingID(t *testing.T) {
 
 // handler.go: handleCallTool with tool that returns struct
 func TestCovMaxHandleCallToolStructResult(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	type Result struct {
 		Name  string `json:"name"`
 		Value int    `json:"value"`
@@ -1330,7 +1330,7 @@ func TestCovMaxHandleCallToolStructResult(t *testing.T) {
 
 // handler.go: handleListTools with cursor
 func TestCovMaxHandleListToolsWithCursor(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	for i := 0; i < 30; i++ {
 		name := fmt.Sprintf("tool_%d", i)
 		h.Registry.Register(name, "Tool "+name, 10, map[string]interface{}{

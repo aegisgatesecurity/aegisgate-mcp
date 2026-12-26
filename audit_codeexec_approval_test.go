@@ -7,6 +7,7 @@ package mcpsecurity
 import (
 	"context"
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
@@ -37,6 +38,25 @@ func TestAudit_CodeExecuteNoApprovalMechanism(t *testing.T) {
 		if string(b) == "" {
 			t.Error("unreachable")
 		}
+	}
+}
+
+// AUDIT-8 (FIXED 2026-12-26): nil authorizer now fails CLOSED — handler.go
+// denies all tools/call with an explicit error instead of pass-through.
+// Library consumers must wire a ToolAuthorizer; tests use allowAllAuthorizer().
+func TestAudit_NilAuthorizerFailsClosed(t *testing.T) {
+	h := &RequestHandler{Registry: NewToolRegistry()}
+	_ = h.Registry.RegisterHandler("echo", func(ctx context.Context, params map[string]interface{}) (interface{}, error) {
+		return params["message"], nil
+	})
+	conn := &Connection{AgentID: "authenticated"}
+	resp := h.HandleRequest(conn, &JSONRPCRequest{
+		JSONRPC: JSONRPCVersion, ID: 1, Method: "tools/call",
+		Params: []byte(`{"name":"echo","arguments":{"message":"hi"}}`),
+	})
+	body, _ := json.Marshal(resp)
+	if !strings.Contains(string(body), "no authorizer configured") {
+		t.Errorf("AUDIT-8 FAIL: nil authorizer did not fail closed: %s", body)
 	}
 }
 

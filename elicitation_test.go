@@ -281,7 +281,7 @@ func TestTCPElicitationEndToEnd(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	t.Cleanup(func() { srv.auditLogger.Close() })
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Register a tool that uses elicitation
 	elicitDone := make(chan *ElicitationResult, 1)
@@ -404,7 +404,7 @@ func TestTCPElicitationDecline(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	t.Cleanup(func() { srv.auditLogger.Close() })
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("ask_perm", "Ask permission", 20, map[string]interface{}{
 		"type": "object",
@@ -509,7 +509,7 @@ func TestHTTPElicitationNoSSEConnection(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	t.Cleanup(func() { srv.auditLogger.Close() })
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Set up an elicitation callback that simulates no SSE connection
 	srv.SetElicitationCallback(func(params *ElicitationParams) (*ElicitationResult, error) {
@@ -545,7 +545,7 @@ func TestConnectionElicitFunc(t *testing.T) {
 		return &ElicitationResult{Action: "accept", Content: map[string]interface{}{"answer": 42}}, nil
 	}
 
-	handler := &RequestHandler{}
+	handler := &RequestHandler{Authorizer: allowAllAuthorizer()}
 	currentElicitFn.Set(conn.ElicitFunc)
 	defer currentElicitFn.Set(nil)
 
@@ -611,7 +611,7 @@ func TestStdioElicitationEndToEnd(t *testing.T) {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
 	t.Cleanup(func() { srv.auditLogger.Close() })
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Register a tool that uses elicitation
 	srv.RegisterTool("ask_value", "Ask for a value", 20, map[string]interface{}{

@@ -605,7 +605,7 @@ func TestHandleResourceCompletionWithTemplates(t *testing.T) {
 }
 
 func TestHandleResourceCompletionNilRegistry(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	resp := h.handleResourceCompletion(1, "", "test://")
 	if resp == nil || resp.Error != nil {
 		t.Error("expected empty success response when ResourceReg is nil")
@@ -794,7 +794,7 @@ func newTestServer(t *testing.T) *SecuredMCPServer {
 	}
 	// Disable RBAC authorizer for unit tests — we're testing individual
 	// security layers (STDIO, evasion, input scanner), not RBAC.
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 	t.Cleanup(func() { srv.auditLogger.Close() })
 	return srv
 }

@@ -32,7 +32,7 @@ func iocTestHandler(t *testing.T, enforce bool) (*RequestHandler, *captureAudit)
 	}
 	guard.SetEnforce(enforce)
 	audit := &captureAudit{}
-	h := NewRequestHandler(nil, audit, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), audit, nil)
 	h.IOCGuard = guard
 	return h, audit
 }
@@ -124,7 +124,7 @@ func TestIOCGuardBenignToolCallUnflagged(t *testing.T) {
 
 func TestIOCGuardNilGuardDisabled(t *testing.T) {
 	// Zero-value handler (IOCGuard nil) must behave exactly as before.
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	resp := h.HandleRequest(nil, iocToolCallReq(t, "ai_generate_payload"))
 	if resp == nil {
 		t.Fatal("no response")

@@ -104,7 +104,7 @@ func TestLogLevelThreadSafe(t *testing.T) {
 }
 
 func TestLogLevelViaRPC(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	setLogLevel("info")
 
 	// Set to error via RPC
@@ -127,7 +127,7 @@ func TestLogLevelViaRPC(t *testing.T) {
 // ============================================================
 
 func TestProgressTokenParsing(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.Registry.Register("slow_tool", "Slow tool", 10, map[string]interface{}{
 		"type":       "object",
 		"properties": map[string]interface{}{},
@@ -155,7 +155,7 @@ func TestProgressTokenParsing(t *testing.T) {
 }
 
 func TestProgressNotificationSent(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.ExecTimeout = 30 * time.Second
 
 	var notifMu sync.Mutex
@@ -217,7 +217,7 @@ func TestProgressNotificationSent(t *testing.T) {
 }
 
 func TestProgressNoTokenNoNotification(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	h.ExecTimeout = 5 * time.Second
 
 	var notifCount int
@@ -260,7 +260,7 @@ func TestProgressNoTokenNoNotification(t *testing.T) {
 // ============================================================
 
 func TestHandleBatchRequest(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	batch := []JSONRPCRequest{
 		{JSONRPC: JSONRPCVersion, Method: "ping", ID: 1},
@@ -279,7 +279,7 @@ func TestHandleBatchRequest(t *testing.T) {
 }
 
 func TestHandleBatchRequestWithNotifications(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	batch := []JSONRPCRequest{
 		{JSONRPC: JSONRPCVersion, Method: "ping", ID: 1},
@@ -294,7 +294,7 @@ func TestHandleBatchRequestWithNotifications(t *testing.T) {
 }
 
 func TestHandleBatchRequestAllNotifications(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 
 	batch := []JSONRPCRequest{
 		{JSONRPC: JSONRPCVersion, Method: "notifications/initialized"},
@@ -314,7 +314,7 @@ func TestBatchTCP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
@@ -372,7 +372,7 @@ func TestBatchStdio(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Create a stdio transport manually
 	transport := &stdioTransport{
@@ -422,7 +422,7 @@ func TestBatchHTTP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Create and start the streamable HTTP transport
 	transport := newStreamableHTTPTransport("127.0.0.1:0", func(conn *Connection, req *JSONRPCRequest) *JSONRPCResponse {
@@ -494,7 +494,7 @@ func TestCurrentSessionIDSetTCP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	// Track the sessionID seen during tool execution
 	var seenSessionID string
@@ -567,7 +567,7 @@ func TestCurrentSessionIDSetStdio(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	var seenSessionID string
 	var sidMu sync.Mutex
@@ -623,7 +623,7 @@ func TestCurrentSessionIDSetStdio(t *testing.T) {
 // ============================================================
 
 func TestRootsListEmpty(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	req := &JSONRPCRequest{JSONRPC: JSONRPCVersion, Method: "roots/list", ID: 1}
 	resp := h.HandleRequest(&Connection{ID: "c1", Session: &Session{ID: "c1"}}, req)
 	if resp == nil {
@@ -646,7 +646,7 @@ func TestRootsListEmpty(t *testing.T) {
 }
 
 func TestRootsListViaBatch(t *testing.T) {
-	h := NewRequestHandler(nil, nil, nil)
+	h := NewRequestHandler(allowAllAuthorizer(), nil, nil)
 	batch := []JSONRPCRequest{
 		{JSONRPC: JSONRPCVersion, Method: "ping", ID: 1},
 		{JSONRPC: JSONRPCVersion, Method: "roots/list", ID: 2},
@@ -687,7 +687,7 @@ func TestProgressNotificationViaTCP(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewSecuredMCPServer: %v", err)
 	}
-	srv.handler.Authorizer = nil
+	srv.handler.Authorizer = allowAllAuthorizer() // explicit: disable RBAC for unit tests (was nil pass-through)
 
 	srv.RegisterTool("slow_tcp", "Slow tool for TCP progress test", 10, map[string]interface{}{
 		"type": "object", "properties": map[string]interface{}{}, "required": []interface{}{},
