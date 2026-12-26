@@ -228,7 +228,7 @@ func (a *RBACAuthorizer) Authorize(ctx context.Context, call *AuthorizationCall)
 
 func calculateRiskScore(toolName string, role AgentRole) int {
 	highRisk := map[string]bool{"shell_command": true, "code_execute": true, "db_query": true, "file_delete": true}
-	mediumRisk := map[string]bool{"file_write": true, "http_request": true, "code_execute_go": true, "code_execute_py": true}
+	mediumRisk := map[string]bool{"file_write": true, "http_request": true, "code_execute_go": true, "code_execute_py": true, "code_execute_js": true}
 
 	base := 10
 	if highRisk[toolName] {

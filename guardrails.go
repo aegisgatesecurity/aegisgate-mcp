@@ -419,7 +419,7 @@ func (c *ChainAnalyzer) analyze(calls []string) *ChainResult {
 	}
 
 	// Detect privilege escalation: low-risk → high-risk
-	highRiskTools := map[string]bool{"shell_command": true, "file_delete": true, "db_query": true}
+	highRiskTools := map[string]bool{"shell_command": true, "file_delete": true, "db_query": true, "code_execute": true, "code_execute_go": true, "code_execute_py": true, "code_execute_js": true}
 	for i := 1; i < len(calls); i++ {
 		if highRiskTools[calls[i]] && !highRiskTools[calls[i-1]] {
 			result.Flags = append(result.Flags, "privilege_escalation")
