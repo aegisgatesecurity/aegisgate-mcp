@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T16:07:49.572815747Z",
+  "generated_at": "2026-12-26T16:12:10.120462631Z",
   "entries": [
     {
       "rule_id": "dangerous_hardcoded_url_http",
