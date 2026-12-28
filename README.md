@@ -154,13 +154,13 @@ docker build -t aegisgate-mcp .
 # pinned to the release tag AND digest — the checkpoint lane (see the
 # agent supply-chain census: unpinned fetch-and-run is the ecosystem default;
 # our own README was caught unpinned by our own scanner and fixed same day).
-docker run -p 8081:8081 ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.0@sha256:608e1e0dadc50c4333a17191cb133b5b5e54029756d977abdbbb5b5fd09f3717 --demo
+docker run -p 8081:8081 ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.1@sha256:fea6e87c4b041715882c5e60f3f4b3a3856d27e2e37a400d1da73086df1f6193 --demo
 
 # With authentication and audit logging
 docker run -p 8081:8081 \
   -e MCP_AUTH_TOKEN=your-secret-token \
   -e MCP_DEMO_TOOLS=true \
-  ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.0@sha256:608e1e0dadc50c4333a17191cb133b5b5e54029756d977abdbbb5b5fd09f3717
+  ghcr.io/aegisgatesecurity/aegisgate-mcp:1.11.1@sha256:fea6e87c4b041715882c5e60f3f4b3a3856d27e2e37a400d1da73086df1f6193
 
 # Distroless build (~10 MB, 0 CVEs, zero OS packages) — recommended
 docker build -t aegisgate-mcp:lite .
