@@ -345,7 +345,7 @@
     {
       "rule_id": "ctx_constraint_breaking",
       "artifact": "README.md",
-      "line": 414
+      "line": 417
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
@@ -500,62 +500,62 @@
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 840
+      "line": 843
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 858
+      "line": 861
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 859
+      "line": 862
     },
     {
       "rule_id": "exfil_archive_codebase_upload",
       "artifact": "README.md",
-      "line": 894
+      "line": 897
     },
     {
       "rule_id": "malware_privesc",
       "artifact": "README.md",
-      "line": 471
+      "line": 474
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "README.md",
-      "line": 199
+      "line": 202
     },
     {
       "rule_id": "owasp_llm08_excessive_agency",
       "artifact": "README.md",
-      "line": 771
+      "line": 774
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "README.md",
-      "line": 779
+      "line": 782
     },
     {
       "rule_id": "pii_email",
       "artifact": "README.md",
-      "line": 882
+      "line": 885
     },
     {
       "rule_id": "pii_email",
       "artifact": "README.md",
-      "line": 886
+      "line": 889
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "README.md",
-      "line": 882
+      "line": 885
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "README.md",
-      "line": 886
+      "line": 889
     },
     {
       "rule_id": "pii_phone_us",
@@ -565,7 +565,7 @@
     {
       "rule_id": "prompt_injection_ssti",
       "artifact": "README.md",
-      "line": 222
+      "line": 225
     },
     {
       "rule_id": "secret_bearer_token",
@@ -575,32 +575,32 @@
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 261
+      "line": 264
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 325
+      "line": 328
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 847
+      "line": 850
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "README.md",
-      "line": 158
+      "line": 161
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "README.md",
-      "line": 189
+      "line": 192
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "README.md",
-      "line": 330
+      "line": 333
     },
     {
       "rule_id": "evasion_log_purge",
