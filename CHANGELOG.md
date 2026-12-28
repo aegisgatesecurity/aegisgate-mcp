@@ -1,4 +1,10 @@
 # Changelog
+## [1.11.1] - 2026-12-28
+
+### Documentation
+- README install instructions pinned to release tag + image digest (self-directed census receipt: our own distribution-layer census caught the docs unpinned; fixed same day). Baseline line-anchored entries shifted +3 to match the new document layout.
+- server.json version + image identifier bumped to 1.11.1.
+
 ## [1.11.0] - 2026-12-26 — code_execute Family Completeness + Fail-Closed Nil Authorizer
 
 - **`code_execute` audit (founder-GO'd 2026-12-26)** — pinned the enforcement posture of `code_execute_go/py/js` + `shell_command` at the tool boundary (8-test suite, `audit_codeexec_approval_test.go`): the tools are **absent, not gated** — no registration, no handler, no execution path exists in the standalone server; the platform's `toolauth` RequireApproval layer was never ported and is not needed for tools that cannot run. Fail-closed verified on three independent pins: empty session ID denied at the authorizer; the only auto-registered agent is RoleRestricted (cannot execute any code-execution variant); privileged role denied on all four dangerous tools.
