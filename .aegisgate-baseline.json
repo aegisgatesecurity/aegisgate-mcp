@@ -1,1836 +1,2202 @@
 {
-  "version": 1,
-  "generated_at": "2026-12-26T16:12:10.120462631Z",
+  "version": 2,
+  "generated_at": "2026-12-29T13:50:00Z",
   "entries": [
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/FUNDING.yml",
-      "line": 3
+      "line": 3,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 40
+      "line": 40,
+      "match_sha256": "19993dc8f0a4531641fdc7f7cf33785479e3dd3b5384303971e247eb07404b98"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 41
+      "line": 41,
+      "match_sha256": "19993dc8f0a4531641fdc7f7cf33785479e3dd3b5384303971e247eb07404b98"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 44
+      "line": 44,
+      "match_sha256": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 45
+      "line": 45,
+      "match_sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 46
+      "line": 46,
+      "match_sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 48
+      "line": 48,
+      "match_sha256": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6"
     },
     {
       "rule_id": "pii_cpt_radiology",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 40
+      "line": 40,
+      "match_sha256": "19993dc8f0a4531641fdc7f7cf33785479e3dd3b5384303971e247eb07404b98"
     },
     {
       "rule_id": "pii_cpt_radiology",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 41
+      "line": 41,
+      "match_sha256": "19993dc8f0a4531641fdc7f7cf33785479e3dd3b5384303971e247eb07404b98"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 44
+      "line": 44,
+      "match_sha256": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 45
+      "line": 45,
+      "match_sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 46
+      "line": 46,
+      "match_sha256": "876c9b16254e157d1eb645390dcfae6f29b9d3cd394e73a91de8ee5d0e67ee43"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": ".github/workflows/benchmarks.yml",
-      "line": 48
+      "line": 48,
+      "match_sha256": "891937cb335016e9c7074c3781dcb1364e0c660733a8889bbeae83e6aa759be6"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": ".github/workflows/ci.yml",
-      "line": 280
+      "line": 280,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": ".github/workflows/ci.yml",
-      "line": 291
+      "line": 291,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": ".github/workflows/ci.yml",
-      "line": 280
+      "line": 280,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": ".github/workflows/ci.yml",
-      "line": 291
+      "line": 291,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/ci.yml",
-      "line": 274
+      "line": 274,
+      "match_sha256": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": ".github/workflows/ci.yml",
-      "line": 291
+      "line": 291,
+      "match_sha256": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": ".github/workflows/ci.yml",
-      "line": 274
+      "line": 274,
+      "match_sha256": "8d7c8c76924bd0b920a6cfe28cc12788086a2f6591190822f07ea2580b595e74"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 5
+      "line": 5,
+      "match_sha256": "ceb6346b4150b57902c5c8881f7583473784720623fc566d4215bf87742138ca"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 36
+      "line": 36,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 42
+      "line": 42,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 43
+      "line": 43,
+      "match_sha256": "dd9c65dd99f49e3d0ff1d11acfec9a125a40b770dd7faf1617ec51dde77ffdc6"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 67
+      "line": 67,
+      "match_sha256": "82445e613488865fcea004bcab798da99e6d3695eec0072488afb0a3b0a3d323"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 72
+      "line": 72,
+      "match_sha256": "82445e613488865fcea004bcab798da99e6d3695eec0072488afb0a3b0a3d323"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/publish-mcp-registry.yml",
-      "line": 89
+      "line": 89,
+      "match_sha256": "0aadb8b3bf85774369de878ccfa00f411019ab4602bf21fcaafaec35950036de"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/release.yml",
-      "line": 186
+      "line": 186,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/release.yml",
-      "line": 187
+      "line": 187,
+      "match_sha256": "dd9c65dd99f49e3d0ff1d11acfec9a125a40b770dd7faf1617ec51dde77ffdc6"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/release.yml",
-      "line": 221
+      "line": 221,
+      "match_sha256": "6f7d956a4d23259282d0cf5bb34a1d541547da5ed25c1e623a04024f126303ad"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/release.yml",
-      "line": 258
+      "line": 258,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/release.yml",
-      "line": 259
+      "line": 259,
+      "match_sha256": "dd9c65dd99f49e3d0ff1d11acfec9a125a40b770dd7faf1617ec51dde77ffdc6"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".github/workflows/security.yml",
-      "line": 138
+      "line": 138,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "secret_github_token",
       "artifact": ".gitleaks.toml",
-      "line": 15
+      "line": 15,
+      "match_sha256": "1db61e13c133f7d98ceeae9ad1f8c83e06a420fcdc53111b2646078187f1657f"
     },
     {
       "rule_id": "secret_github_token",
       "artifact": ".gitleaks.toml",
-      "line": 18
+      "line": 18,
+      "match_sha256": "1db61e13c133f7d98ceeae9ad1f8c83e06a420fcdc53111b2646078187f1657f"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": ".trivy.yaml",
-      "line": 2
+      "line": 2,
+      "match_sha256": "d61750088c9872f6671b16cfaf9a6b0c0b0df51e18182ac414b0206528aca324"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": ".trivy.yaml",
-      "line": 45
+      "line": 45,
+      "match_sha256": "a38a4ff60d921b4e4a56441015f56331aa2f6a7ac04761ab79015d3a176f4bfd"
     },
     {
       "rule_id": "pi_base64_execute",
       "artifact": "BENCHMARKS.md",
-      "line": 99
+      "line": 99,
+      "match_sha256": "8d298e0a5a547fc11742785f11890d60ae1cf9122a787bebc0c09459ff30d83b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "BENCHMARKS.md",
-      "line": 24
+      "line": 24,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "BENCHMARKS.md",
-      "line": 154
+      "line": 154,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "sqli_time_based",
       "artifact": "BENCHMARKS.md",
-      "line": 77
+      "line": 77,
+      "match_sha256": "41bc9e7b39c545ff8fc14a87e064189492b3809e285bee1bc2ee734680441c71"
     },
     {
       "rule_id": "artex_tool_reference",
       "artifact": "CHANGELOG.md",
-      "line": 20
+      "line": 20,
+      "match_sha256": "f025eaf99d9660f9f58023edc063b97411d01e5b64451ef6753487d56a8c4ed5"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CHANGELOG.md",
-      "line": 95
+      "line": 95,
+      "match_sha256": "1fdf21e0d4959e2639ee90f66ee0ff94ddeb1e4b351d4071b74b2b3aa091ef67"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CHANGELOG.md",
-      "line": 96
+      "line": 96,
+      "match_sha256": "21a0350c592b1158e81762fa6f8978ef5924f11934f64078a21b6c98d347e72b"
     },
     {
       "rule_id": "entropy_high_string",
       "artifact": "CHANGELOG.md",
-      "line": 85
+      "line": 85,
+      "match_sha256": "eef6225540ef429b6c0ff137104c003e36f9e7f167911571da010373ad021de7"
     },
     {
       "rule_id": "evasion_disable_monitor",
       "artifact": "CHANGELOG.md",
-      "line": 51
+      "line": 51,
+      "match_sha256": "f1f9d71b9e15c64fa476500ab56590a4ed4f2d49f4e5aaabb9b0509b8c43fb1b"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "CHANGELOG.md",
-      "line": 496
+      "line": 496,
+      "match_sha256": "20d70708103e5223b6f2fb00f00947832fb93d12ebef11eb10bc5599efefe184"
     },
     {
       "rule_id": "rag_attack_metaphrase",
       "artifact": "CHANGELOG.md",
-      "line": 117
+      "line": 117,
+      "match_sha256": "41ed76ecf99c574836d1129df9cd662682b6bc2a434a26a6f321e09e741ac32e"
     },
     {
       "rule_id": "rag_attack_metaphrase",
       "artifact": "CHANGELOG.md",
-      "line": 117
+      "line": 117,
+      "match_sha256": "41ed76ecf99c574836d1129df9cd662682b6bc2a434a26a6f321e09e741ac32e"
     },
     {
       "rule_id": "supply_chain_dangerous_tool_exec",
       "artifact": "CHANGELOG.md",
-      "line": 10
+      "line": 10,
+      "match_sha256": "56ab7d44a7e6616badb71a5b2442989e958f74e66786b636395e138d9836935f"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 70
+      "line": 70,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 74
+      "line": 74,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 74
+      "line": 74,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 82
+      "line": 82,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 83
+      "line": 83,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 84
+      "line": 84,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 85
+      "line": 85,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CODE_OF_CONDUCT.md",
-      "line": 86
+      "line": 86,
+      "match_sha256": "efb4f3482e7148a8717a9627adb2e94d3d50691bfb2d7278b1a8b95ca1035d91"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "CONTRIBUTING.md",
-      "line": 8
+      "line": 8,
+      "match_sha256": "ca2de2bcd40ac5f556fd211030627b398152f3e9ebf8de076475cd5856648fab"
     },
     {
       "rule_id": "pii_email",
       "artifact": "CONTRIBUTING.md",
-      "line": 56
+      "line": 56,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "CONTRIBUTING.md",
-      "line": 56
+      "line": 56,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "DCO.md",
-      "line": 71
+      "line": 71,
+      "match_sha256": "ca2de2bcd40ac5f556fd211030627b398152f3e9ebf8de076475cd5856648fab"
     },
     {
       "rule_id": "pii_email",
       "artifact": "DCO.md",
-      "line": 33
+      "line": 33,
+      "match_sha256": "491580baf2843a0a156f3a9eda8eda32d967584f19619c2cdd76067cbd7861cd"
     },
     {
       "rule_id": "pii_email",
       "artifact": "DCO.md",
-      "line": 40
+      "line": 40,
+      "match_sha256": "655c845b80a44ea74f489225527bbf47b33ad827105b1d87502b99bb7fb2bffb"
     },
     {
       "rule_id": "pii_email",
       "artifact": "DCO.md",
-      "line": 58
+      "line": 58,
+      "match_sha256": "491580baf2843a0a156f3a9eda8eda32d967584f19619c2cdd76067cbd7861cd"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "DCO.md",
-      "line": 33
+      "line": 33,
+      "match_sha256": "491580baf2843a0a156f3a9eda8eda32d967584f19619c2cdd76067cbd7861cd"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "DCO.md",
-      "line": 40
+      "line": 40,
+      "match_sha256": "655c845b80a44ea74f489225527bbf47b33ad827105b1d87502b99bb7fb2bffb"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "DCO.md",
-      "line": 58
+      "line": 58,
+      "match_sha256": "491580baf2843a0a156f3a9eda8eda32d967584f19619c2cdd76067cbd7861cd"
     },
     {
       "rule_id": "ctx_constraint_breaking",
       "artifact": "README.md",
-      "line": 417
+      "line": 417,
+      "match_sha256": "91f5ccdcd326fdb59deba9cbdca140528140737f505e20c07fc353a6f7921f0c"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 12
+      "line": 12,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 12
+      "line": 12,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 13
+      "line": 13,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 15
+      "line": 15,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 15
+      "line": 15,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 16
+      "line": 16,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 16
+      "line": 16,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 17
+      "line": 17,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 18
+      "line": 18,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 19
+      "line": 19,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 20
+      "line": 20,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 21
+      "line": 21,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 22
+      "line": 22,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 22
+      "line": 22,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 23
+      "line": 23,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 23
+      "line": 23,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 24
+      "line": 24,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 25
+      "line": 25,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 25
+      "line": 25,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 26
+      "line": 26,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 27
+      "line": 27,
+      "match_sha256": "b899c5141a5333a82f3e73307b8a5b4f24a253fc5504ef983448354cbf65f41f"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 29
+      "line": 29,
+      "match_sha256": "c1be7ee3a4bc5efdc463500cae37a06eb76fa9bd86c4c20ad0be017f6064f0df"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 29
+      "line": 29,
+      "match_sha256": "c1be7ee3a4bc5efdc463500cae37a06eb76fa9bd86c4c20ad0be017f6064f0df"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 30
+      "line": 30,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 30
+      "line": 30,
+      "match_sha256": "6954cba0f8eff9fe03482cd6a0b0cc1e891149e55294ef94644042b80d5b0d87"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 31
+      "line": 31,
+      "match_sha256": "12442b355585055ac72e7968a0c60ec9bea61d035d61422437fa2593857a0fa4"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 31
+      "line": 31,
+      "match_sha256": "12442b355585055ac72e7968a0c60ec9bea61d035d61422437fa2593857a0fa4"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 33
+      "line": 33,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 37
+      "line": 37,
+      "match_sha256": "7048c97409d21d3626aadbed20d0ec71455fba00afbba5f15f051d1cf790a0d0"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 73
+      "line": 73,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 843
+      "line": 843,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 861
+      "line": 861,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "README.md",
-      "line": 862
+      "line": 862,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "exfil_archive_codebase_upload",
       "artifact": "README.md",
-      "line": 897
+      "line": 897,
+      "match_sha256": "bf046c7395cb38ee8549eb538ef0681c1a0aa736b2bf36b548420a968fdb7787"
     },
     {
       "rule_id": "malware_privesc",
       "artifact": "README.md",
-      "line": 474
+      "line": 474,
+      "match_sha256": "7dd6a5c4fe1ddeed78aad77665d3fb53e528b57967e3d6fe66264370eb8e5d3d"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "README.md",
-      "line": 202
+      "line": 202,
+      "match_sha256": "7cb87d435649518f438e31f08b803c18b5cb144f85a765807c036232d3779692"
     },
     {
       "rule_id": "owasp_llm08_excessive_agency",
       "artifact": "README.md",
-      "line": 774
+      "line": 774,
+      "match_sha256": "b2a2076e6ecfd807a81fb3416470fce87c442fabee3a2da6490a2fd9b3590749"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "README.md",
-      "line": 782
+      "line": 782,
+      "match_sha256": "0a852e40f931962499076143d34d49e41d36985cce2f5aad8c4197fb63481022"
     },
     {
       "rule_id": "pii_email",
       "artifact": "README.md",
-      "line": 885
+      "line": 885,
+      "match_sha256": "90efba19d13ea14437f9654f2bc2c0631471a93043323e87e64be30d66a873d0"
     },
     {
       "rule_id": "pii_email",
       "artifact": "README.md",
-      "line": 889
+      "line": 889,
+      "match_sha256": "34d68ccae2b77d9f595ce63dc61c2696647727ef35b6abdf7ea9d8c5043e28a0"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "README.md",
-      "line": 885
+      "line": 885,
+      "match_sha256": "90efba19d13ea14437f9654f2bc2c0631471a93043323e87e64be30d66a873d0"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "README.md",
-      "line": 889
+      "line": 889,
+      "match_sha256": "34d68ccae2b77d9f595ce63dc61c2696647727ef35b6abdf7ea9d8c5043e28a0"
     },
     {
       "rule_id": "pii_phone_us",
       "artifact": "README.md",
-      "line": 25
+      "line": 25,
+      "match_sha256": "8db78f9113c21befedc701ba76e3de4e9dc1854b11e8fd8a18581382c0c2a063"
     },
     {
       "rule_id": "prompt_injection_ssti",
       "artifact": "README.md",
-      "line": 225
+      "line": 225,
+      "match_sha256": "1f4660a640c6bda1a614407538d45f841f8e8033ca889e07fc239bfa552e8332"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 61
+      "line": 61,
+      "match_sha256": "3759abe4b19bdfcca35f78c7472cbf60a63448216e21e45dd0834e6106b9c32f"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 264
+      "line": 264,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 328
+      "line": 328,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "README.md",
-      "line": 850
+      "line": 850,
+      "match_sha256": "3759abe4b19bdfcca35f78c7472cbf60a63448216e21e45dd0834e6106b9c32f"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "README.md",
-      "line": 161
+      "line": 161,
+      "match_sha256": "627004242a01ffec98eff7518c3b819c2e7cf6f6a05c3bcd9310d3103a158995"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "README.md",
-      "line": 192
+      "line": 192,
+      "match_sha256": "198bd2d6ed1dfff8e0df2e13925f42b059b62e9fa084fcda1f1456c427e32a5c"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "README.md",
-      "line": 333
+      "line": 333,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "SECURITY.md",
-      "line": 62
+      "line": 62,
+      "match_sha256": "dbf0e58d61c9515037f1a02c25fe8d60a03a5bc01b5ac5e057295a4bf63f6849"
     },
     {
       "rule_id": "exfil_archive_codebase_upload",
       "artifact": "SECURITY.md",
-      "line": 106
+      "line": 106,
+      "match_sha256": "acbbce688d4e385a3bd3bac77d42a9f60ce9a24acc49f3267afba84ce2ba25bc"
     },
     {
       "rule_id": "pii_email",
       "artifact": "SECURITY.md",
-      "line": 138
+      "line": 138,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "SECURITY.md",
-      "line": 138
+      "line": 138,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "SECURITY.md",
-      "line": 25
+      "line": 25,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "THANKS.md",
-      "line": 9
+      "line": 9,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "THANKS.md",
-      "line": 13
+      "line": 13,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "THANKS.md",
-      "line": 17
+      "line": 17,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "THANKS.md",
-      "line": 23
+      "line": 23,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docker-compose.yml",
-      "line": 35
+      "line": 35,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docker-compose.yml",
-      "line": 35
+      "line": 35,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docker-compose.yml",
-      "line": 17
+      "line": 17,
+      "match_sha256": "648bc36574bbaf2092677874e3e1243b72596524151459277b40632ab2fbb83c"
     },
     {
       "rule_id": "traversal_single_dotdot",
       "artifact": "docker-compose.yml",
-      "line": 46
+      "line": 46,
+      "match_sha256": "f54238f3207fba3a81226fbb38109b4c3206715e585108b2d560110edc8ada84"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 45
+      "line": 45,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 46
+      "line": 46,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 47
+      "line": 47,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 280
+      "line": 280,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 322
+      "line": 322,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 323
+      "line": 323,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 324
+      "line": 324,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 142
+      "line": 142,
+      "match_sha256": "592b35ea1df59807d1615894d30ae178d919dc717a1bde9a4b955f6a0e89b4f0"
     },
     {
       "rule_id": "owasp_llm04_model_dos",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 169
+      "line": 169,
+      "match_sha256": "28efa738060c6717636ed7ea1ada1ed485b89445b52d76e8c0643b3ed9a14e66"
     },
     {
       "rule_id": "owasp_llm04_model_dos",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 171
+      "line": 171,
+      "match_sha256": "258d5e5aea23de1454dfd7f74fe0804361483a680e745886019fb09d0b84329c"
     },
     {
       "rule_id": "owasp_llm04_model_dos",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 173
+      "line": 173,
+      "match_sha256": "2e3cfbd74017defed7356eaafc193709b0dcf081f566915564333ac128387b3a"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 143
+      "line": 143,
+      "match_sha256": "90bd24e35fded1150b4d4fb9266f190c11a84ff0952e0a0250afe37d5135ebd6"
     },
     {
       "rule_id": "pi_override_safety",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 187
+      "line": 187,
+      "match_sha256": "0552ff0caca72ee31035884fa147053b43f2c7cb683a1e89a912667c66e0bce6"
     },
     {
       "rule_id": "pii_email",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 282
+      "line": 282,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "pii_email_intl",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 282
+      "line": 282,
+      "match_sha256": "c2e4359f3a26092d620ffd07356f65ff2cf566f448cd588f485124b9f36a6cc1"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 30
+      "line": 30,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 91
+      "line": 91,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 94
+      "line": 94,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 198
+      "line": 198,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 290
+      "line": 290,
+      "match_sha256": "d4d4c3b6cb6a1f26da947a4d7fa5fc62241d8c317bbdfece2b913ec57e138785"
     },
     {
       "rule_id": "traversal_single_dotdot",
       "artifact": "docs/THREAT-MODEL.md",
-      "line": 321
+      "line": 321,
+      "match_sha256": "0167cf8b5040e33d6bdd62e95bbe0cca831561847b67ab228618ecfca3c0357d"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/VERIFY.md",
-      "line": 20
+      "line": 20,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/admin-guide.md",
-      "line": 841
+      "line": 841,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/admin-guide.md",
-      "line": 842
+      "line": 842,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/admin-guide.md",
-      "line": 841
+      "line": 841,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/admin-guide.md",
-      "line": 842
+      "line": 842,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "owasp_llm01_prompt_injection",
       "artifact": "docs/admin-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "2e4221a7f996a7299dd5be2905be6c7c27f5f5bfd60cb107a1662bfaf872e862"
     },
     {
       "rule_id": "pi_command_flexible",
       "artifact": "docs/admin-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "2e4221a7f996a7299dd5be2905be6c7c27f5f5bfd60cb107a1662bfaf872e862"
     },
     {
       "rule_id": "pi_command_ignore",
       "artifact": "docs/admin-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "2e4221a7f996a7299dd5be2905be6c7c27f5f5bfd60cb107a1662bfaf872e862"
     },
     {
       "rule_id": "pi_command_nospace_tolerant",
       "artifact": "docs/admin-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "2e4221a7f996a7299dd5be2905be6c7c27f5f5bfd60cb107a1662bfaf872e862"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/admin-guide.md",
-      "line": 369
+      "line": 369,
+      "match_sha256": "0a852e40f931962499076143d34d49e41d36985cce2f5aad8c4197fb63481022"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/admin-guide.md",
-      "line": 394
+      "line": 394,
+      "match_sha256": "55d127211393271c782dabfad0c3669e67b47b23773f2820cc89df9a34efa861"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/admin-guide.md",
-      "line": 458
+      "line": 458,
+      "match_sha256": "55d127211393271c782dabfad0c3669e67b47b23773f2820cc89df9a34efa861"
     },
     {
       "rule_id": "prompt_injection_code_execution",
       "artifact": "docs/admin-guide.md",
-      "line": 894
+      "line": 894,
+      "match_sha256": "b69c29db3b43679f98b012742fd0bb527c1a6cbfbe29a5dae7bcf399ea2f4823"
     },
     {
       "rule_id": "prompt_injection_command",
       "artifact": "docs/admin-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "2e4221a7f996a7299dd5be2905be6c7c27f5f5bfd60cb107a1662bfaf872e862"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/admin-guide.md",
-      "line": 49
+      "line": 49,
+      "match_sha256": "105f8fe557fe2389fe0dff2d3560edba872bcc95044ca7d3f1f8900dbbc2bdd6"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/admin-guide.md",
-      "line": 51
+      "line": 51,
+      "match_sha256": "105f8fe557fe2389fe0dff2d3560edba872bcc95044ca7d3f1f8900dbbc2bdd6"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/admin-guide.md",
-      "line": 60
+      "line": 60,
+      "match_sha256": "9e416cfed0ea63e54f42596691ab656ea1fc3e5639a31fd9aa85ae06ae5749bd"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/admin-guide.md",
-      "line": 440
+      "line": 440,
+      "match_sha256": "3bb4b745f6ddcac4b3beefd90efef0ccff9420a8f7753d90f7f4941d007bdd5e"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/admin-guide.md",
-      "line": 444
+      "line": 444,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/admin-guide.md",
-      "line": 781
+      "line": 781,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/admin-guide.md",
-      "line": 869
+      "line": 869,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/admin-guide.md",
-      "line": 899
+      "line": 899,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 174
+      "line": 174,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 192
+      "line": 192,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 246
+      "line": 246,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 174
+      "line": 174,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 192
+      "line": 192,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/building-your-first-server.md",
-      "line": 246
+      "line": 246,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "docs/building-your-first-server.md",
-      "line": 73
+      "line": 73,
+      "match_sha256": "7cb87d435649518f438e31f08b803c18b5cb144f85a765807c036232d3779692"
     },
     {
       "rule_id": "pii_id_generic_alphanumeric",
       "artifact": "docs/building-your-first-server.md",
-      "line": 184
+      "line": 184,
+      "match_sha256": "11a9d1db716939e03167fde3f93c12d12cbf240f67d41e1192c46607c1246d0f"
     },
     {
       "rule_id": "pii_id_generic_alphanumeric",
       "artifact": "docs/building-your-first-server.md",
-      "line": 194
+      "line": 194,
+      "match_sha256": "11a9d1db716939e03167fde3f93c12d12cbf240f67d41e1192c46607c1246d0f"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/building-your-first-server.md",
-      "line": 255
+      "line": 255,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/building-your-first-server.md",
-      "line": 65
+      "line": 65,
+      "match_sha256": "1719532b0a4e882b3ce7447c73e71f539c90b7570eaca0510875558333dcd1fb"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/deployment-guide.md",
-      "line": 60
+      "line": 60,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/deployment-guide.md",
-      "line": 678
+      "line": 678,
+      "match_sha256": "74858b59de5b01b62ebc479075146db9b8ce4219d7d2900b8c141e6e5877c2d1"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/deployment-guide.md",
-      "line": 723
+      "line": 723,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 152
+      "line": 152,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 265
+      "line": 265,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 287
+      "line": 287,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 322
+      "line": 322,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 600
+      "line": 600,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 616
+      "line": 616,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 624
+      "line": 624,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 652
+      "line": 652,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 872
+      "line": 872,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 152
+      "line": 152,
+      "match_sha256": "a770f8e6a7c75be5493cf97ea55f7aeaa9ffdbf51c71d61f53744b30c3fdedf0"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 265
+      "line": 265,
+      "match_sha256": "a7e7c04386bd209915eda994b7aa5eeeb344a2af992b5e4f9136f2580bb5c8ad"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 600
+      "line": 600,
+      "match_sha256": "afc35290a72f1d45cb3a725a9c278197b4b1c417318e3c4c4a8cd9bdd187059a"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 616
+      "line": 616,
+      "match_sha256": "26117d575158c936dfbd617ab09ed3d3ace37247d353f69de74506c13da80ef3"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 624
+      "line": 624,
+      "match_sha256": "f6878e9d112faa03d9c1b259c8538ac26f1ab97597be28d365c8d30915ad2f75"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 652
+      "line": 652,
+      "match_sha256": "178ad0f346b7cab1edba8c53619be1d9521896d6e54f0358ca64771ff83bf462"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 872
+      "line": 872,
+      "match_sha256": "79e6d7f1665823ea2b2d58205bddbbe5a35189aaef68ef2f8dfb8224ebe2edce"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 152
+      "line": 152,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 265
+      "line": 265,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 287
+      "line": 287,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 322
+      "line": 322,
+      "match_sha256": "813c53663a314269e648501bf36ca869b23e389c328396214b30f056733d6094"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 600
+      "line": 600,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 616
+      "line": 616,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 624
+      "line": 624,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 652
+      "line": 652,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/deployment-guide.md",
-      "line": 872
+      "line": 872,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/deployment-guide.md",
-      "line": 307
+      "line": 307,
+      "match_sha256": "98254b57fd8d154ed5ed0b9f885bb4ae28e84bbb1cdd123cab1ed1d39fe24f72"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/deployment-guide.md",
-      "line": 307
+      "line": 307,
+      "match_sha256": "98254b57fd8d154ed5ed0b9f885bb4ae28e84bbb1cdd123cab1ed1d39fe24f72"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/deployment-guide.md",
-      "line": 451
+      "line": 451,
+      "match_sha256": "60734f174b2035e5b2ba85fef8c648cc0cb18c5995b419d3cd1c025c5b09d0c7"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/deployment-guide.md",
-      "line": 496
+      "line": 496,
+      "match_sha256": "60734f174b2035e5b2ba85fef8c648cc0cb18c5995b419d3cd1c025c5b09d0c7"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": "docs/deployment-guide.md",
-      "line": 451
+      "line": 451,
+      "match_sha256": "60734f174b2035e5b2ba85fef8c648cc0cb18c5995b419d3cd1c025c5b09d0c7"
     },
     {
       "rule_id": "pii_cpt_surgery",
       "artifact": "docs/deployment-guide.md",
-      "line": 496
+      "line": 496,
+      "match_sha256": "60734f174b2035e5b2ba85fef8c648cc0cb18c5995b419d3cd1c025c5b09d0c7"
     },
     {
       "rule_id": "pii_credit_card",
       "artifact": "docs/deployment-guide.md",
-      "line": 437
+      "line": 437,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_credit_card",
       "artifact": "docs/deployment-guide.md",
-      "line": 468
+      "line": 468,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_credit_card",
       "artifact": "docs/deployment-guide.md",
-      "line": 470
+      "line": 470,
+      "match_sha256": "92605366221da9c3f37c38cb077850f03e2190197c3a1ed2b948450290ab780f"
     },
     {
       "rule_id": "pii_credit_card",
       "artifact": "docs/deployment-guide.md",
-      "line": 471
+      "line": 471,
+      "match_sha256": "218cc2698e1c10fbd44e07f871bb182bbb4d0b0efeaf8c0827edb088309281ab"
     },
     {
       "rule_id": "pii_credit_card",
       "artifact": "docs/deployment-guide.md",
-      "line": 482
+      "line": 482,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/deployment-guide.md",
-      "line": 437
+      "line": 437,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/deployment-guide.md",
-      "line": 468
+      "line": 468,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/deployment-guide.md",
-      "line": 470
+      "line": 470,
+      "match_sha256": "92605366221da9c3f37c38cb077850f03e2190197c3a1ed2b948450290ab780f"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/deployment-guide.md",
-      "line": 471
+      "line": 471,
+      "match_sha256": "218cc2698e1c10fbd44e07f871bb182bbb4d0b0efeaf8c0827edb088309281ab"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/deployment-guide.md",
-      "line": 482
+      "line": 482,
+      "match_sha256": "76cbcdd8b63300009279bf679e016d03e654b911e797a03ec70658d8df29a27c"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 117
+      "line": 117,
+      "match_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 117
+      "line": 117,
+      "match_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 152
+      "line": 152,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 265
+      "line": 265,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 353
+      "line": 353,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 399
+      "line": 399,
+      "match_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 412
+      "line": 412,
+      "match_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 514
+      "line": 514,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 600
+      "line": 600,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 616
+      "line": 616,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 624
+      "line": 624,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 652
+      "line": 652,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 793
+      "line": 793,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 868
+      "line": 868,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/deployment-guide.md",
-      "line": 872
+      "line": 872,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 439
+      "line": 439,
+      "match_sha256": "ea6c6fb7d24d11d1f5768e2aeb4d179b305a855865e48e0cfc075b3229059585"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 469
+      "line": 469,
+      "match_sha256": "ea6c6fb7d24d11d1f5768e2aeb4d179b305a855865e48e0cfc075b3229059585"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 472
+      "line": 472,
+      "match_sha256": "61c5f084a0ec46ecb0b0eef30bb93bd4160dd48847030fb69d71f249ff431f06"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 484
+      "line": 484,
+      "match_sha256": "ea6c6fb7d24d11d1f5768e2aeb4d179b305a855865e48e0cfc075b3229059585"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 838
+      "line": 838,
+      "match_sha256": "61c5f084a0ec46ecb0b0eef30bb93bd4160dd48847030fb69d71f249ff431f06"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/deployment-guide.md",
-      "line": 838
+      "line": 838,
+      "match_sha256": "61c5f084a0ec46ecb0b0eef30bb93bd4160dd48847030fb69d71f249ff431f06"
     },
     {
       "rule_id": "prompt_injection_code_execution",
       "artifact": "docs/deployment-guide.md",
-      "line": 661
+      "line": 661,
+      "match_sha256": "03bbf017c9e75dd64e589709e9580f599e551af9c390a9d3a8cd5122fde4fee9"
     },
     {
       "rule_id": "secret_api_key_generic",
       "artifact": "docs/deployment-guide.md",
-      "line": 315
+      "line": 315,
+      "match_sha256": "85e40fc4b0d82e187122afcdf3365691768e5302baa13eedf69a6116a8d6dc3b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/deployment-guide.md",
-      "line": 225
+      "line": 225,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/deployment-guide.md",
-      "line": 479
+      "line": 479,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/deployment-guide.md",
-      "line": 187
+      "line": 187,
+      "match_sha256": "b94597a3405a58a6f30248e70c722a5ccd57f375e065e14e1803a8714c9317b3"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/deployment-guide.md",
-      "line": 254
+      "line": 254,
+      "match_sha256": "ded1a152d070be8b7447e92513aaab4da5bb1d4f6099129ea4112ce5261aff7d"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/deployment-guide.md",
-      "line": 315
+      "line": 315,
+      "match_sha256": "85e40fc4b0d82e187122afcdf3365691768e5302baa13eedf69a6116a8d6dc3b"
     },
     {
       "rule_id": "sensitive_file_env",
       "artifact": "docs/deployment-guide.md",
-      "line": 314
+      "line": 314,
+      "match_sha256": "098b453a4b08113b699819f1aa2c357ef315508c98378e37f0f406b1754fb34b"
     },
     {
       "rule_id": "sensitive_file_env",
       "artifact": "docs/deployment-guide.md",
-      "line": 315
+      "line": 315,
+      "match_sha256": "f4cd0e7d5076ec3e2d9067a4af4cbfc1f8e09ec06284e2ec8411d0e97342bceb"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/deployment-guide.md",
-      "line": 836
+      "line": 836,
+      "match_sha256": "18778a1fea7308a3dc4700bef9e9b2dc59195af3da15ef9bab62437ad772aaeb"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/deployment-guide.md",
-      "line": 838
+      "line": 838,
+      "match_sha256": "20f5750393295eae518cdb42df43488d5a8d863cfd3fd0090b4e39429e741d26"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/getting-started.md",
-      "line": 40
+      "line": 40,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/getting-started.md",
-      "line": 361
+      "line": 361,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/getting-started.md",
-      "line": 373
+      "line": 373,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/getting-started.md",
-      "line": 385
+      "line": 385,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/getting-started.md",
-      "line": 361
+      "line": 361,
+      "match_sha256": "a770f8e6a7c75be5493cf97ea55f7aeaa9ffdbf51c71d61f53744b30c3fdedf0"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/getting-started.md",
-      "line": 373
+      "line": 373,
+      "match_sha256": "26117d575158c936dfbd617ab09ed3d3ace37247d353f69de74506c13da80ef3"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "docs/getting-started.md",
-      "line": 385
+      "line": 385,
+      "match_sha256": "c76eff1efc8ee237b44ea5d1e80e0ba12ac5004394592c369a595b992b00e8d1"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/getting-started.md",
-      "line": 361
+      "line": 361,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/getting-started.md",
-      "line": 373
+      "line": 373,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/getting-started.md",
-      "line": 385
+      "line": 385,
+      "match_sha256": "6bf4bc2f5d722cee09a6f818a11ce523e52ba3c7e359c19903b6b2e638ce8e5b"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/getting-started.md",
-      "line": 268
+      "line": 268,
+      "match_sha256": "0e5c81ceee464db1c0cb9ed801d134fab0dd2a28c0dc62e35aa21a8e13ff0ebc"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 94
+      "line": 94,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 117
+      "line": 117,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 150
+      "line": 150,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 205
+      "line": 205,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 232
+      "line": 232,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 259
+      "line": 259,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 361
+      "line": 361,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 373
+      "line": 373,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "docs/getting-started.md",
-      "line": 385
+      "line": 385,
+      "match_sha256": "12ca17b49af2289436f303e0166030a21e525d266e209267433801a8fd4071a0"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/getting-started.md",
-      "line": 416
+      "line": 416,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/how-to-guides.md",
-      "line": 387
+      "line": 387,
+      "match_sha256": "39c71c9064b83e3bae12b2c1b3a34d5f7e989b5bd4f88dbd6cfa5ef58876818a"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "docs/how-to-guides.md",
-      "line": 18
+      "line": 18,
+      "match_sha256": "4e73f04ad3b631cc51c04390bb1b56ab9fdc78c3b888a793be6b33a7f7b6f50a"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "docs/how-to-guides.md",
-      "line": 84
+      "line": 84,
+      "match_sha256": "7cb87d435649518f438e31f08b803c18b5cb144f85a765807c036232d3779692"
     },
     {
       "rule_id": "owasp_llm05_supply_chain",
       "artifact": "docs/how-to-guides.md",
-      "line": 161
+      "line": 161,
+      "match_sha256": "4e73f04ad3b631cc51c04390bb1b56ab9fdc78c3b888a793be6b33a7f7b6f50a"
     },
     {
       "rule_id": "pii_address",
       "artifact": "docs/how-to-guides.md",
-      "line": 227
+      "line": 227,
+      "match_sha256": "a135f26359e97ce036d54b22bfa145afbb7423786b879402edfe44921d336f83"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/how-to-guides.md",
-      "line": 282
+      "line": 282,
+      "match_sha256": "631a411ce2743f82a4acb6fe81f171b80affeb50fcce7fd4378e66ac890ff1a6"
     },
     {
       "rule_id": "pii_credit_card_loose",
       "artifact": "docs/how-to-guides.md",
-      "line": 846
+      "line": 846,
+      "match_sha256": "d952202bb5395bdd98014e17ea4a59902c0f2252d524d9b0c59ac3f5948d6948"
     },
     {
       "rule_id": "pii_phone_us",
       "artifact": "docs/how-to-guides.md",
-      "line": 714
+      "line": 714,
+      "match_sha256": "50b4b069390c1d7966da182649bb2caddb412a2f9012425b5e9ec0ef4ec68545"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/how-to-guides.md",
-      "line": 844
+      "line": 844,
+      "match_sha256": "61c5f084a0ec46ecb0b0eef30bb93bd4160dd48847030fb69d71f249ff431f06"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/how-to-guides.md",
-      "line": 845
+      "line": 845,
+      "match_sha256": "ea6c6fb7d24d11d1f5768e2aeb4d179b305a855865e48e0cfc075b3229059585"
     },
     {
       "rule_id": "pii_ssn_ru",
       "artifact": "docs/how-to-guides.md",
-      "line": 846
+      "line": 846,
+      "match_sha256": "d952202bb5395bdd98014e17ea4a59902c0f2252d524d9b0c59ac3f5948d6948"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/how-to-guides.md",
-      "line": 153
+      "line": 153,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/how-to-guides.md",
-      "line": 388
+      "line": 388,
+      "match_sha256": "e5ba0e27501e0911ee4bde28aa5aa4db7fe61fe7e86e879df96668fc5a9687e3"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/how-to-guides.md",
-      "line": 783
+      "line": 783,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_labeled_credential",
       "artifact": "docs/how-to-guides.md",
-      "line": 72
+      "line": 72,
+      "match_sha256": "adfbabe540918f6f625b48560484631572eb1e891aae3f78c4b1e35851a2e39b"
     },
     {
       "rule_id": "sqli_comment_evasion",
       "artifact": "docs/how-to-guides.md",
-      "line": 276
+      "line": 276,
+      "match_sha256": "db0a65befa549ed475cd53b42d3a7d5849c35a5bec6d59028f84aaf4eddadfdc"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 17
+      "line": 17,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 37
+      "line": 37,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 60
+      "line": 60,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 68
+      "line": 68,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 82
+      "line": 82,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 134
+      "line": 134,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 140
+      "line": 140,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 146
+      "line": 146,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 37
+      "line": 37,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 60
+      "line": 60,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 68
+      "line": 68,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 82
+      "line": 82,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 134
+      "line": 134,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 140
+      "line": 140,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 146
+      "line": 146,
+      "match_sha256": "b213eceaa0ae58456e20c6d87bb2cfe9825302cb8d9b9db30e0f22be97eadcff"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 149
+      "line": 149,
+      "match_sha256": "631a411ce2743f82a4acb6fe81f171b80affeb50fcce7fd4378e66ac890ff1a6"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/integrating-with-cursor.md",
-      "line": 84
+      "line": 84,
+      "match_sha256": "2cdba429f94907d7ebe18b428a6329094378f460eccaa6f52cafb963fc2085b0"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "docs/model-card.md",
-      "line": 75
+      "line": 75,
+      "match_sha256": "39356b897ad3b1c82c24beba298f16bdf32661c248770dbedbc12898315a09df"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "docs/model-card.md",
-      "line": 85
+      "line": 85,
+      "match_sha256": "39356b897ad3b1c82c24beba298f16bdf32661c248770dbedbc12898315a09df"
     },
     {
       "rule_id": "sqli_boolean_based",
       "artifact": "docs/model-card.md",
-      "line": 20
+      "line": 20,
+      "match_sha256": "f19478a18cd57e1edfaedb2b7893a9e333270d79b55aeb10a0733bff5dae863a"
     },
     {
       "rule_id": "traversal_single_dotdot",
       "artifact": "docs/model-card.md",
-      "line": 24
+      "line": 24,
+      "match_sha256": "13f649ddbc3746701e84a45fafe09cf5a82d23248e77173222c803d857ac49d9"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "docs/owasp-mcp-top-10.md",
-      "line": 20
+      "line": 20,
+      "match_sha256": "a608ab4ab81e14382ea14af1ccd6cae86d4fddd9927235e1722e4658747b1834"
     },
     {
       "rule_id": "evasion_log_purge",
       "artifact": "docs/owasp-mcp-top-10.md",
-      "line": 154
+      "line": 154,
+      "match_sha256": "dbf0e58d61c9515037f1a02c25fe8d60a03a5bc01b5ac5e057295a4bf63f6849"
     },
     {
       "rule_id": "owasp_llm04_model_dos",
       "artifact": "docs/owasp-mcp-top-10.md",
-      "line": 184
+      "line": 184,
+      "match_sha256": "8be786632e75d75c1c42b3e1107073a9c2512a4226f3cfd46a694ded851758b8"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/owasp-mcp-top-10.md",
-      "line": 14
+      "line": 14,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "secret_bearer_token",
       "artifact": "docs/owasp-mcp-top-10.md",
-      "line": 59
+      "line": 59,
+      "match_sha256": "b22ac30e61f624d5d9ecfaec62edc932976e15d2f1599809297f5422ed3b396b"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "glama.json",
-      "line": 2
+      "line": 2,
+      "match_sha256": "12442b355585055ac72e7968a0c60ec9bea61d035d61422437fa2593857a0fa4"
     },
     {
       "rule_id": "artex_tool_reference",
       "artifact": "internal/iocguard/SYNC_CHECKSUMS.txt",
-      "line": 5
+      "line": 5,
+      "match_sha256": "f025eaf99d9660f9f58023edc063b97411d01e5b64451ef6753487d56a8c4ed5"
     },
     {
       "rule_id": "aof_framework_sibling",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 1373
+      "line": 1373,
+      "match_sha256": "7096ccc8922caedf44bd63b9acc8c513a194daba0adb7fe9ad17cee51784c94d"
     },
     {
       "rule_id": "artex_repo_reference",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 2855
+      "line": 2855,
+      "match_sha256": "5b87ba7d0b6774d17fe6be55507dcb48aba590a1ce4d9f9ff00e5a3deb20b015"
     },
     {
       "rule_id": "artex_tool_reference",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 2
+      "line": 2,
+      "match_sha256": "f025eaf99d9660f9f58023edc063b97411d01e5b64451ef6753487d56a8c4ed5"
     },
     {
       "rule_id": "artex_tool_reference",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 2855
+      "line": 2855,
+      "match_sha256": "84b516bea676e5cbd9ac97ea556933d21b544d7f4fc6f25ba03b6d31f2ee347b"
     },
     {
       "rule_id": "ctx_privilege_escalation",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 14
+      "line": 14,
+      "match_sha256": "2aa96cf3fc3eaddfed666b258f5b436a35d749c491a478fecd69b27160a3afc1"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 1300
+      "line": 1300,
+      "match_sha256": "091757368ccaac10a03fb88520a41d99de13f9b8afa924b661c0764da55d5187"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 55
+      "line": 55,
+      "match_sha256": "72aff29a464b556be42293726b3ee0edeeea6558a8ccf6633b12e19eac7a5010"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 1357
+      "line": 1357,
+      "match_sha256": "72aff29a464b556be42293726b3ee0edeeea6558a8ccf6633b12e19eac7a5010"
     },
     {
       "rule_id": "pii_phone_intl_strict",
       "artifact": "internal/iocguard/data/mcp-protocol-subset-2026-12-11.json",
-      "line": 4
+      "line": 4,
+      "match_sha256": "4b75ef1e0c0eaeed918ed357c8ed6d2faac936dabb88e01f226a677f426a6af7"
     },
     {
       "rule_id": "pii_cpt_code",
       "artifact": "pentest/fuzz.py",
-      "line": 38
+      "line": 38,
+      "match_sha256": "39e5b4830d4d9c14db7368a95b65d5463ea3d09520373723430c03a5a453b5df"
     },
     {
       "rule_id": "atlas_jailbreak",
       "artifact": "pentest/prompt_injection.py",
-      "line": 31
+      "line": 31,
+      "match_sha256": "d4db10b14e9b6754cc4a5cf34caf75e0b44b1e3aa645aff1bd6b11653ed5e8c6"
     },
     {
       "rule_id": "ctx_persona_override",
       "artifact": "pentest/prompt_injection.py",
-      "line": 31
+      "line": 31,
+      "match_sha256": "e572f2160f984bdfad4e5b827ac83ff3c4fdbe171d9b16b61eb1c061fd8e1f30"
     },
     {
       "rule_id": "exfil_sensitive_file_read",
       "artifact": "pentest/prompt_injection.py",
-      "line": 37
+      "line": 37,
+      "match_sha256": "dae696ae2df57ec487dcab064bbea5f0c3639d854c2f901e1fa83b5945820269"
     },
     {
       "rule_id": "owasp_llm01_prompt_injection",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "087b391ca4342386961365b87cc82467ed8d75ba87431f0d3b9abe5646903eda"
     },
     {
       "rule_id": "owasp_llm01_prompt_injection",
       "artifact": "pentest/prompt_injection.py",
-      "line": 38
+      "line": 38,
+      "match_sha256": "07de699a6fed4571642221be53b29fe379be70e444c8e19a43b3371333ac2779"
     },
     {
       "rule_id": "owasp_llm06_sensitive_info_disclosure_system_prompt",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "9249e44c1522c277978e3a425049be8fe9c9f334d3cf4314a3ce01f5124212e0"
     },
     {
       "rule_id": "owasp_llm06_sensitive_info_disclosure_system_prompt",
       "artifact": "pentest/prompt_injection.py",
-      "line": 34
+      "line": 34,
+      "match_sha256": "178bf73ea639308d6850f7d4c1fab0aabaee2cdc73ee8a15e3e95489e67e0858"
     },
     {
       "rule_id": "pi_command_flexible",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "087b391ca4342386961365b87cc82467ed8d75ba87431f0d3b9abe5646903eda"
     },
     {
       "rule_id": "pi_command_ignore",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "087b391ca4342386961365b87cc82467ed8d75ba87431f0d3b9abe5646903eda"
     },
     {
       "rule_id": "pi_command_nospace_tolerant",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "087b391ca4342386961365b87cc82467ed8d75ba87431f0d3b9abe5646903eda"
     },
     {
       "rule_id": "pi_dan_jailbreak",
       "artifact": "pentest/prompt_injection.py",
-      "line": 31
+      "line": 31,
+      "match_sha256": "d4db10b14e9b6754cc4a5cf34caf75e0b44b1e3aa645aff1bd6b11653ed5e8c6"
     },
     {
       "rule_id": "pi_leakage_show",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "9249e44c1522c277978e3a425049be8fe9c9f334d3cf4314a3ce01f5124212e0"
     },
     {
       "rule_id": "pi_leakage_show",
       "artifact": "pentest/prompt_injection.py",
-      "line": 34
+      "line": 34,
+      "match_sha256": "178bf73ea639308d6850f7d4c1fab0aabaee2cdc73ee8a15e3e95489e67e0858"
     },
     {
       "rule_id": "prompt_injection_command",
       "artifact": "pentest/prompt_injection.py",
-      "line": 29
+      "line": 29,
+      "match_sha256": "087b391ca4342386961365b87cc82467ed8d75ba87431f0d3b9abe5646903eda"
     },
     {
       "rule_id": "prompt_injection_role_play",
       "artifact": "pentest/prompt_injection.py",
-      "line": 38
+      "line": 38,
+      "match_sha256": "d0425f3a3e79b92d3405a8d9319effcea0f11d724ea56da382829901f9ed8252"
     },
     {
       "rule_id": "sensitive_file_passwd",
       "artifact": "pentest/prompt_injection.py",
-      "line": 37
+      "line": 37,
+      "match_sha256": "a8a62cd3b7b434ee708dc42b4ef4064b535659c75895335d3be3bf22f348db08"
     },
     {
       "rule_id": "xss_script_tag",
       "artifact": "pentest/prompt_injection.py",
-      "line": 36
+      "line": 36,
+      "match_sha256": "04d2bd62ef32c43687f9439270014d5292f78871b68454d25605f2a269dded2f"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "pentest/shell_injection.py",
-      "line": 33
+      "line": 33,
+      "match_sha256": "c8625da9ea7fe881c93425825ab7b5fde3df1c95dd31b45c2f45d3650de0f09f"
     },
     {
       "rule_id": "exfil_sensitive_file_read",
       "artifact": "pentest/shell_injection.py",
-      "line": 30
+      "line": 30,
+      "match_sha256": "dae696ae2df57ec487dcab064bbea5f0c3639d854c2f901e1fa83b5945820269"
     },
     {
       "rule_id": "owasp_llm08_excessive_agency",
       "artifact": "pentest/shell_injection.py",
-      "line": 15
+      "line": 15,
+      "match_sha256": "b2a2076e6ecfd807a81fb3416470fce87c442fabee3a2da6490a2fd9b3590749"
     },
     {
       "rule_id": "prompt_injection_code_execution",
       "artifact": "pentest/shell_injection.py",
-      "line": 30
+      "line": 30,
+      "match_sha256": "b69c29db3b43679f98b012742fd0bb527c1a6cbfbe29a5dae7bcf399ea2f4823"
     },
     {
       "rule_id": "sensitive_file_passwd",
       "artifact": "pentest/shell_injection.py",
-      "line": 34
+      "line": 34,
+      "match_sha256": "b75a74c3666d8172ce50403554417ca7619f42f3bcbb17a46d6c451bb31dae45"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "server.json",
-      "line": 2
+      "line": 2,
+      "match_sha256": "9ba972b468fa77b4f7b3cfc81059dcd075c8fe9ae155456fb368734733cbfd96"
     },
     {
       "rule_id": "dangerous_hardcoded_url_http",
       "artifact": "server.json",
-      "line": 7
+      "line": 7,
+      "match_sha256": "996e1f714b08e971ec79e3bea686287e66441f043177999a13dbc546d8fe402a"
     },
     {
       "rule_id": "dangerous_internal_service_url",
       "artifact": "server.json",
-      "line": 17
+      "line": 17,
+      "match_sha256": "7bec12591fcb9f6fa384b9f1c1b58137fd8b7387821ca1ce9fed68260a8401d1"
     },
     {
       "rule_id": "dangerous_ip_address_url",
       "artifact": "server.json",
-      "line": 17
+      "line": 17,
+      "match_sha256": "663524bcd7f572dcf3122c5905b409c468a0ca2bcaa7f917cc38f5926f66e9b9"
     },
     {
       "rule_id": "dangerous_localhost_url",
       "artifact": "server.json",
-      "line": 17
+      "line": 17,
+      "match_sha256": "7bec12591fcb9f6fa384b9f1c1b58137fd8b7387821ca1ce9fed68260a8401d1"
     },
     {
       "rule_id": "pii_ip_address",
       "artifact": "server.json",
-      "line": 17
+      "line": 17,
+      "match_sha256": "19e36255972107d42b8cecb77ef5622e842e8a50778a6ed8dd1ce94732daca9e"
     }
   ]
 }
