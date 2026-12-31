@@ -14,7 +14,7 @@ Apache 2.0 · 24 security layers · 132 regex patterns · Zero CVEs · Zero exte
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8?logo=go)](https://golang.org/)
-[![Version](https://img.shields.io/badge/Version-1.11.0-blue.svg)](#changelog)
+[![Version](https://img.shields.io/github/v/release/aegisgatesecurity/aegisgate-mcp)](#changelog)
 [![Coverage](https://img.shields.io/badge/Coverage-90%25%2B_per--package-brightgreen.svg)](#test-coverage)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-success.svg)](#what-is-aegisgate-mcp)
 [![Docker](https://img.shields.io/badge/Docker-Distroless_0_CVEs-blue.svg)](#docker)
